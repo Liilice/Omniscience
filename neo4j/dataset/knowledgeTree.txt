@@ -1,0 +1,1275 @@
+Natural Sciences: 
+    Physics: 
+        Classical Mechanics
+
+        Thermodynamics
+
+        Electromagnetism
+
+        Quantum Mechanics
+
+        Relativity
+
+        Nuclear Physics
+
+        Particle Physics
+
+        Astrophysics
+
+        Condensed Matter Physics
+
+        Optics
+
+        Acoustics
+
+        Plasma Physics
+
+        Biophysics
+
+        Statistical Mechanics
+
+        Fluid Dynamics
+
+        Geophysics
+
+        Medical Physics
+
+        High-Energy Physics
+
+        Computational Physics
+
+        Chaos Theory
+
+        Material Physics
+
+        Field Theory
+
+        Electronics and Circuit Design
+
+        Energy Physics
+
+        Cosmology
+
+    Chemistry: 
+        Organic Chemistry
+
+        Inorganic Chemistry
+
+        Physical Chemistry
+
+        Analytical Chemistry
+
+        Biochemistry
+
+        Environmental Chemistry
+
+        Industrial Chemistry
+
+        Theoretical Chemistry
+
+        Medicinal Chemistry
+
+        Polymer Chemistry
+
+        Surface Chemistry
+
+        Electrochemistry
+
+        Nuclear Chemistry
+
+        Materials Chemistry
+
+        Green Chemistry
+
+        Forensic Chemistry
+
+        Food Chemistry
+
+        Chemical Kinetics
+
+        Quantum Chemistry
+
+        Photochemistry
+
+        Catalysis
+
+        Environmental Toxicology
+
+        Supramolecular Chemistry
+
+        Chemical Thermodynamics
+
+        Crystallography
+
+    Biology: 
+        Cell Biology
+
+        Genetics
+
+        Evolutionary Biology
+
+        Microbiology
+
+        Zoology
+
+        Botany
+
+        Ecology
+
+        Molecular Biology
+
+        Biochemistry
+
+        Anatomy
+
+        Physiology
+
+        Immunology
+
+        Developmental Biology
+
+        Marine Biology
+
+        Neuroscience
+
+        Paleobiology
+
+        Virology
+
+        Mycology
+
+        Parasitology
+
+        Biophysics
+
+        Systems Biology
+
+        Agricultural Biology
+
+        Synthetic Biology
+
+        Evolutionary Genetics
+
+        Conservation Biology
+        
+    Geology: 
+        Mineralogy
+
+        Petrology
+
+        Sedimentology
+
+        Structural Geology
+
+        Geomorphology
+
+        Volcanology
+
+        Seismology
+
+        Paleontology
+
+        Stratigraphy
+
+        Geochronology
+
+        Hydrogeology
+
+        Economic Geology
+
+        Environmental Geology
+
+        Geophysics
+
+        Geochemistry
+
+        Marine Geology
+
+        Planetary Geology
+
+        Engineering Geology
+
+        Glaciology
+
+        Tectonics
+
+        Soil Geology
+
+        Crystallography
+
+        Historical Geology
+
+        Coal and Petroleum Geology
+
+        Climatology and Paleoclimatology
+
+    Astronomy: 
+        Stellar Astronomy
+
+        Galactic Astronomy
+
+        Planetary Science
+
+        Cosmology
+
+        Astrobiology
+
+        Radio Astronomy
+
+        Optical Astronomy
+
+        Infrared Astronomy
+
+        X-ray Astronomy
+
+        Exoplanetary Studies
+
+        Astrochemistry
+
+        Space Weather
+
+        Black Hole Studies
+
+        Dark Matter and Dark Energy
+
+        Space Exploration
+
+        Theoretical Astronomy
+
+        Gravitational Wave Astronomy
+
+        Solar Physics
+        
+        Lunar Science
+
+        Observational Techniques
+
+        Computational Astronomy
+
+        Instrumentation Design
+
+        High-Energy Astrophysics
+
+        Variable Star Studies
+
+        Historical Astronomy
+
+    Ecology: 
+        Ecosystem Ecology
+
+        Population Ecology
+
+        Community Ecology
+
+        Behavioral Ecology
+
+        Conservation Ecology
+
+        Landscape Ecology
+
+        Aquatic Ecology
+
+        Terrestrial Ecology
+
+        Urban Ecology
+
+        Trophic Ecology
+
+        Restoration Ecology
+
+        Evolutionary Ecology
+
+        Microbial Ecology
+
+        Forest Ecology
+
+        Grassland Ecology
+
+        Wetland Ecology
+
+        Marine Ecology
+
+        Soil Ecology
+
+        Climate Change Ecology
+
+        Invasive Species Ecology
+
+        Agroecology
+
+        Species Interaction Studies
+
+        Pollination Ecology
+
+        Disease Ecology
+
+        Ecological Modeling
+
+    Meteorology: 
+        Weather Forecasting
+
+        Climatology
+
+        Tropical Meteorology
+
+        Atmospheric Dynamics
+
+        Synoptic Meteorology
+
+        Mesoscale Meteorology
+
+        Severe Weather Studies
+
+        Cloud Physics
+
+        Precipitation Processes
+
+        Wind Patterns and Jet Streams
+
+        Storm Systems and Cyclones
+
+        Aerosol Physics
+
+        Numerical Weather Prediction
+
+        Boundary Layer Meteorology
+
+        Atmospheric Chemistry
+
+        Urban Meteorology
+
+        Ocean-Atmosphere Interaction
+
+        Hydrometeorology
+
+        Polar Meteorology
+
+        Aviation Meteorology
+
+        Seasonal Climate Variability
+
+        Global Warming and Climate Change
+
+        Satellite Meteorology
+
+        Radar Meteorology
+
+        Historical Weather Analysis
+
+    Oceanography: 
+        Physical Oceanography
+
+        Chemical Oceanography
+
+        Biological Oceanography
+
+        Geological Oceanography
+
+        Marine Ecosystems
+
+        Ocean Currents and Circulation
+
+        Tides and Waves
+
+        Coastal Processes
+
+        Deep-Sea Exploration
+
+        Coral Reef Studies
+
+        Marine Biogeochemistry
+
+        Sea Level Changes
+
+        Polar Oceanography
+
+        Marine Pollution
+
+        Fisheries Oceanography
+
+        Marine Biodiversity
+
+        Ocean-Atmosphere Interactions
+
+        Plankton Ecology
+
+        Sediment Transport
+
+        Hydrothermal Vents
+
+        Marine Geophysics
+
+        Ocean Modeling
+
+        Marine Renewable Energy
+
+        Ocean Acidification
+
+        Historical Oceanography
+
+    Paleontology: 
+        Vertebrate Paleontology
+
+        Invertebrate Paleontology
+
+        Micropaleontology
+
+        Paleobotany
+
+        Palynology
+
+        Paleoecology
+
+        Taphonomy
+
+        Biostratigraphy
+
+        Ichnology
+
+        Paleoclimatology
+
+        Evolutionary Paleontology
+
+        Functional Morphology
+
+        Fossilization Processes
+
+        Paleobiogeography
+
+        Paleoenvironment Reconstruction
+
+        Mass Extinction Events
+
+        Dinosaur Studies
+
+        Molecular Paleontology
+
+        Human Paleontology
+
+        Cenozoic Era Studies
+
+        Mesozoic Era Studies
+
+        Paleozoic Era Studies
+
+        Precambrian Paleontology
+
+        Fossil Preparation Techniques
+
+        Historical Paleontology
+
+    Environmental Science: 
+        Ecosystem Services
+
+        Climate Change Studies
+
+        Pollution Control
+
+        Biodiversity Conservation
+
+        Environmental Toxicology
+
+        Renewable Energy Systems
+
+        Waste Management
+
+        Sustainable Development
+
+        Environmental Policy and Law
+
+        Water Resource Management
+
+        Soil Conservation
+
+        Deforestation and Land Use
+
+        Environmental Impact Assessment
+
+        Atmospheric Pollution Studies
+
+        Marine Environmental Science
+
+        Urban Environmental Management
+
+        Ecological Restoration
+
+        Green Technology
+
+        Natural Disaster Management
+
+        Carbon Sequestration
+
+        Environmental Monitoring and Modeling
+
+        Hydrological Cycles
+
+        Global Warming Mitigation
+
+        Human-Environment Interactions
+
+        Sustainable Agriculture
+
+    Botany: 
+        Plant Physiology
+
+        Plant Anatomy
+
+        Plant Taxonomy
+
+        Plant Ecology
+
+        Plant Genetics
+
+        Plant Biochemistry
+
+        Photosynthesis
+
+        Plant Reproduction
+
+        Medicinal Plants
+
+        Economic Botany
+
+        Ethnobotany
+
+        Phytopathology
+
+        Agricultural Botany
+
+        Horticulture
+
+        Forestry
+
+        Aquatic Plants
+
+        Bryology (Study of Mosses)
+
+        Pteridology (Study of Ferns)
+
+        Paleobotany
+
+        Seed Biology
+
+        Plant Biotechnology
+
+        Plant Morphology
+
+        Crop Science
+
+        Tropical Botany
+
+        Plant Conservation
+
+    Zoology: 
+        Animal Physiology
+        
+        Animal Anatomy
+
+        Ethology (Animal Behavior)
+
+        Animal Taxonomy
+
+        Evolutionary Zoology
+
+        Marine Zoology
+
+        Wildlife Biology
+
+        Entomology (Study of Insects)
+
+        Ornithology (Study of Birds)
+
+        Herpetology (Study of Reptiles and Amphibians)
+
+        Mammalogy (Study of Mammals)
+
+        Ichthyology (Study of Fish)
+
+        Parasitology
+
+        Zoogeography
+
+        Animal Genetics
+
+        Animal Ecology
+
+        Comparative Anatomy
+
+        Developmental Zoology
+
+        Paleozoology
+
+        Veterinary Zoology
+
+        Conservation Biology
+
+        Endocrinology in Animals
+
+        Aquatic Zoology
+
+        Animal Behavior and Communication
+
+        Zoological Research Methods
+
+    Genetics: 
+        Molecular Genetics
+
+        Population Genetics
+
+        Quantitative Genetics
+
+        Genomics
+
+        Epigenetics
+
+        Human Genetics
+
+        Medical Genetics
+
+        Behavioral Genetics
+
+        Evolutionary Genetics
+
+        Genetic Engineering
+
+        Plant Genetics
+
+        Animal Genetics
+
+        Microbial Genetics
+
+        Cytogenetics
+
+        Developmental Genetics
+
+        Functional Genomics
+
+        Comparative Genomics
+
+        Pharmacogenomics
+
+        CRISPR and Gene Editing
+
+        Gene Therapy
+
+        Mitochondrial Genetics
+
+        Gene Regulation
+
+        Bioinformatics in Genetics
+
+        Synthetic Genetics
+
+        Ethical Issues in Genetics
+
+    Microbiology: 
+        Bacteriology
+
+        Virology
+
+        Mycology (Study of Fungi)
+
+        Parasitology
+
+        Microbial Ecology
+
+        Medical Microbiology
+
+        Immunology
+
+        Food Microbiology
+
+        Industrial Microbiology
+
+        Environmental Microbiology
+
+        Pathogenic Microbiology
+
+        Microbial Genetics
+
+        Molecular Microbiology
+
+        Bioremediation
+
+        Microbial Physiology
+
+        Antimicrobial Resistance
+
+        Biofilm Studies
+
+        Fermentation Technology
+
+        Probiotics and Prebiotics
+
+        Microbiome Research
+
+        Biotechnology Applications
+
+        Microbial Evolution
+
+        Virome Studies
+
+        Microbial Diversity
+
+        Astromicrobiology
+
+    Biochemistry: 
+        Enzymology
+
+        Protein Structure and Function
+
+        Metabolism
+
+        Carbohydrate Biochemistry
+
+        Lipid Biochemistry
+
+        Nucleic Acids and DNA/RNA
+
+        Molecular Biology
+
+        Cell Signaling and Signal Transduction
+
+        Biochemical Genetics
+
+        Hormonal Biochemistry
+
+        Bioenergetics
+
+        Metabolic Pathways
+
+        Structural Biology
+
+        Neurobiochemistry
+
+        Immune Biochemistry
+
+        Clinical Biochemistry
+
+        Pharmacological Biochemistry
+
+        Biochemical Techniques
+
+        Vitamin and Coenzyme Biochemistry
+
+        Toxicological Biochemistry
+
+        Biotechnology Applications
+
+        Biomolecular Interactions
+
+        Systems Biochemistry
+
+        Synthetic Biochemistry
+
+        Comparative Biochemistry
+
+    Astrophysics: 
+        Stellar Structure and Evolution
+
+        Galactic Dynamics
+
+        Black Hole Physics
+
+        Cosmology and the Big Bang
+
+        High-Energy Astrophysics
+
+        Exoplanetary Astrophysics
+
+        Neutron Stars and Pulsars
+
+        Dark Matter Studies
+
+        Dark Energy Research
+
+        Gravitational Waves
+
+        Astrophysical Fluid Dynamics
+
+        Magnetohydrodynamics (MHD)
+
+        Radiation Processes in Astrophysics
+
+        Relativistic Astrophysics
+
+        Star Formation
+
+        Accretion Disks
+
+        Interstellar Medium (ISM)
+
+        Cosmic Microwave Background (CMB)
+
+        Astroparticle Physics
+
+        Nucleosynthesis
+
+        Astrophysical Jets
+
+        Supernova Studies
+
+        Gamma-ray Bursts
+
+        Astrobiology and Habitability
+
+        Computational Astrophysics
+
+    Hydrology: 
+        Surface Water Hydrology
+
+        Groundwater Hydrology
+
+        Watershed Management
+
+        Hydroclimatology
+
+        Urban Hydrology
+
+        Hydrogeology
+
+        Flood Analysis and Management
+
+        Irrigation Hydrology
+
+        Snow and Ice Hydrology
+
+        Wetlands Hydrology
+
+        Water Quality Assessment
+
+        Hydrological Modeling
+
+        River Basin Management
+
+        Aquifer Recharge Studies
+
+        Water Pollution Studies
+
+        Hydraulic Engineering
+
+        Climate Change and Water Resources
+
+        Ecohydrology
+
+        Drought Analysis
+
+        Sediment Transport
+
+        Water-Energy Nexus
+        
+        Reservoir and Dam Management
+
+        Groundwater Contamination
+
+        Hydrometeorology
+
+        Transboundary Water Resource Management
+
+    Seismology: 
+        Earthquake Mechanics
+
+        Seismic Wave Propagation
+
+        Plate Tectonics
+
+        Fault Dynamics
+
+        Seismic Hazard Assessment
+
+        Earthquake Prediction Models
+
+        Volcanic Seismology
+
+        Seismotectonics
+
+        Seismic Risk Mitigation
+
+        Geophysical Survey Methods
+
+        Seismic Instrumentation
+
+        Microseism Studies
+
+        Seismic Tomography
+
+        Induced Seismicity
+
+        Aftershock Analysis
+
+        Deep Earth Seismology
+
+        Crustal Deformation
+
+        Subduction Zone Studies
+
+        Seismic Anisotropy
+
+        Seismic Data Processing
+
+        Building and Infrastructure Seismic Safety
+
+        Oceanic Seismology
+
+        Seismic Reflection and Refraction
+
+        Historical Earthquake Analysis
+
+        Seismology in Early Warning Systems
+
+    Evolutionary Biology: 
+        Natural Selection
+
+        Speciation
+        
+        Genetic Drift
+
+        Adaptation Mechanisms
+
+        Phylogenetics
+
+        Population Genetics
+
+        Evolutionary Developmental Biology (Evo-Devo)
+
+        Molecular Evolution
+
+        Co-evolution
+
+        Sexual Selection
+
+        Evolutionary Ecology
+
+        Paleogenomics
+
+        Fossil Record Analysis
+
+        Human Evolution
+
+        Macroevolution
+
+        Microevolution
+
+        Evolutionary Genetics
+
+        Behavioral Evolution
+
+        Convergent Evolution
+
+        Divergent Evolution
+
+        Horizontal Gene Transfer
+
+        Hybridization in Evolution
+
+        Extinction Events
+
+        Evolution of Complex Traits
+
+        Cultural Evolution
+
+    Toxicology: 
+        Environmental Toxicology
+
+        Medical Toxicology
+
+        Forensic Toxicology
+
+        Industrial Toxicology
+
+        Pharmacotoxicology
+
+        Ecotoxicology
+
+        Neurotoxicology
+
+        Reproductive Toxicology
+
+        Developmental Toxicology
+
+        Genotoxicology
+
+        Chemical Risk Assessment
+
+        Toxicokinetics
+
+        Toxicodynamics
+
+        Pesticide Toxicology
+
+        Nanotoxicology
+
+        Food Toxicology
+
+        Radiation Toxicology
+
+        Aquatic Toxicology
+
+        Occupational Toxicology
+
+        Biomonitoring
+
+        Bioaccumulation and Biomagnification
+
+        Toxic Substance Regulation
+
+        Mechanistic Toxicology
+
+        Clinical Toxicology
+
+        Toxin Antidote Development
+
+    Biophysics: 
+        Molecular Biophysics
+
+        Protein Folding and Dynamics
+
+        Biophysical Techniques
+
+        Cellular Biophysics
+
+        Membrane Biophysics
+
+        Biophotonics
+
+        Structural Biology
+
+        Biomechanics
+
+        Neurobiophysics
+
+        Bioenergetics
+
+        Quantum Biology
+
+        Computational Biophysics
+
+        Single-Molecule Biophysics
+
+        Systems Biophysics
+
+        Thermodynamics in Biological Systems
+
+        Electrophysiology
+
+        Biomolecular Interactions
+
+        Synthetic Biophysics
+
+        Nanobiophysics
+
+        Photobiology
+
+        Biopolymer Physics
+
+        Molecular Motors and Mechanobiology
+
+        Biophysical Imaging Techniques
+
+        Hydrodynamics in Biological Systems
+
+        Biophysical Modeling and Simulations
+
+    Geochemistry: 
+        Isotope Geochemistry
+
+        Organic Geochemistry
+
+        Environmental Geochemistry
+
+        Aqueous Geochemistry
+
+        Mineral Chemistry
+
+        Trace Element Geochemistry
+
+        Radiogenic Isotope Geochemistry
+
+        Stable Isotope Geochemistry
+
+        Geochemical Thermodynamics
+
+        Petrochemical Analysis
+
+        Soil Geochemistry
+
+        Volcanic Geochemistry
+
+        Sedimentary Geochemistry
+
+        Atmospheric Geochemistry
+
+        Hydrothermal Geochemistry
+
+        Marine Geochemistry
+
+        Geochemical Prospecting
+
+        Planetary Geochemistry
+
+        Biogeochemistry
+
+        Metamorphic Geochemistry
+
+        Ore Deposit Geochemistry
+
+        Geochemical Modeling
+        
+        Geochemical Cycles
+
+        Pollution Geochemistry
+
+        Geochemistry of Natural Resources
+
+    Climatology: 
+        Climate Systems and Dynamics
+
+        Global Warming
+
+        Paleoclimatology
+
+        Atmospheric Circulation Patterns
+
+        Ocean-Atmosphere Interactions
+
+        Monsoon Systems
+
+        Polar Climatology
+
+        Tropical Climatology
+
+        Urban Climatology
+
+        Climate Change Modeling
+
+        Greenhouse Gas Studies
+
+        Hydroclimatology
+
+        Drought and Desertification
+
+        Extreme Weather Events
+
+        Climate Variability
+
+        Cryospheric Studies
+
+        Radiative Forcing
+
+        Bioclimatology
+
+        Climate Impact Assessment
+
+        Anthropogenic Climate Change
+
+        Aerosols and Climate
+
+        Climate Policy and Governance
+
+        Renewable Energy and Climate
+
+        Carbon Budgeting
+
+        Mitigation and Adaptation Strategies
+
+    Mineralogy: 
+        Crystallography
+
+        Physical Properties of Minerals
+
+        Chemical Composition of Minerals
+
+        Mineral Classification
+
+        Silicate Minerals
+
+        Non-Silicate Minerals
+
+        Gemology
+
+        Mineral Formation Processes
+
+        Optical Mineralogy
+
+        Economic Mineralogy
+
+        Environmental Mineralogy
+
+        Mineral Identification Techniques
+
+        Igneous Mineralogy
+
+        Metamorphic Mineralogy
+
+        Sedimentary Mineralogy
+
+        Magmatic Mineral Deposits
+
+        Hydrothermal Mineral Deposits
+
+        Carbonate Minerals
+
+        Clay Minerals
+
+        Ore Mineralogy
+
+        Minerals in Planetary Geology
+
+        Synthetic Minerals
+
+        Nanomineralogy
+
+        Mineral Weathering
+
+        Mineralogy of Rare Earth Elements
+
+    Biotechnology: 
+        Genetic Engineering
+
+        Recombinant DNA Technology
+
+        Pharmaceutical Biotechnology
+
+        Industrial Biotechnology
+
+        Medical Biotechnology
+
+        Agricultural Biotechnology
+
+        Environmental Biotechnology
+
+        Synthetic Biology
+
+        Bioinformatics
+
+        CRISPR and Gene Editing
+
+        Cell and Tissue Engineering
+
+        Bioprocess Technology
+
+        Bioplastics Development
+
+        Microbial Biotechnology
+
+        Plant Biotechnology
+
+        Animal Biotechnology
+
+        Biopharmaceuticals
+
+        Vaccine Development
+
+        Nanobiotechnology
+
+        Stem Cell Technology
+
+        Metabolic Engineering
+
+        Protein Engineering
+
+        Biosensors and Diagnostics
+
+        Bioremediation
+
+        Ethics in Biotechnology
