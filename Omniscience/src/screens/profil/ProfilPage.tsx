@@ -6,7 +6,6 @@ import ProfilCard from '../../components/cards/ProfilCard';
 const ProfilPage = ({navigation}: ProfilPageScreenProps) => {
   return (
     <View>
-      <Text>ProfilPage</Text>
       <ProfilCard/>
     </View>
   );
