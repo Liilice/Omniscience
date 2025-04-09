@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {Colors, TypoSize} from '../../../constants/colors';
+import {Colors, TypoSize, Typo} from '../../../constants/constant';
 
 const styles = StyleSheet.create({
   container: {
@@ -19,10 +19,12 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   name: {
-    fontSize: TypoSize.Header_xs
+    fontSize: TypoSize.Header_xxs,
+    fontFamily: Typo.Michroma_Regular,
   },
   infoLabel : {
-    fontSize: TypoSize.Paragraphe_xs
+    fontSize: TypoSize.Paragraphe_xxs,
+    fontFamily: Typo.Michroma_Regular,
   }
 });
 

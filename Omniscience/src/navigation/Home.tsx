@@ -1,15 +1,18 @@
 import {Button} from '@react-navigation/elements';
 import {View, Text} from 'react-native';
-import type { HomeScreenProps } from '../type/appScreen';
+import type {HomeScreenProps} from '../type/appScreen';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-const Home= ({navigation}:HomeScreenProps) => {
+const Home = ({navigation}: HomeScreenProps) => {
   return (
-    <View>
-      <Text>HomeScreen</Text>
-      <Button onPress={() => navigation.navigate('Profil')} >
-        Go to Profil Screens
-      </Button>
-    </View>
+    <SafeAreaView>
+      <View>
+        <Text>HomeScreen</Text>
+        <Button onPress={() => navigation.navigate('Profil')}>
+          Go to Profil Screens
+        </Button>
+      </View>
+    </SafeAreaView>
   );
 };
 

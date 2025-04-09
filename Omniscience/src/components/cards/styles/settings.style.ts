@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {Colors, TypoSize} from '../../../constants/colors';
+import {Colors, TypoSize, Typo} from '../../../constants/constant';
 
 const styles = StyleSheet.create({
   container: {
@@ -23,11 +23,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   titleText: {
+    fontFamily: Typo.Michroma_Regular,
     fontSize: TypoSize.Header_xs,
   },
   infoContainer: {
     backgroundColor: Colors.Neutral_light_gray,
     borderRadius: 5,
+    marginBottom: 20,
   },
   elementContainer: {
     display: 'flex',
@@ -52,7 +54,9 @@ const styles = StyleSheet.create({
     borderBottomColor: "#4B3E4D33"
   },
   elementText: {
-    fontSize : TypoSize.Paragraphe_xs
+    fontSize : TypoSize.Paragraphe_xs,
+    fontFamily : Typo.IBMPlexMono_Regular, 
+    marginLeft : 15,
   }
 });
 

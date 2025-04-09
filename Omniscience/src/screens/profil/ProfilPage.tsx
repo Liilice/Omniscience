@@ -1,15 +1,16 @@
-import {Text} from '@react-navigation/elements';
-import {View} from 'react-native';
-import type {ProfilPageScreenProps} from '../../type/profilScreen';
+import {ScrollView} from 'react-native';
 import ProfilCard from '../../components/cards/ProfilCard';
 import Settings from '../../components/cards/Settings';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-const ProfilPage = ({navigation}: ProfilPageScreenProps) => {
+const ProfilPage = () => {
   return (
-    <View>
-      <ProfilCard/>
-      <Settings/>
-    </View>
+    <SafeAreaView edges={['top']}>
+      <ScrollView>
+        <ProfilCard />
+        <Settings />
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 

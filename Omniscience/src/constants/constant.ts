@@ -13,8 +13,16 @@ export const TypoSize = {
   Header_xl : 48,
   Header_md : 36,
   Header_xs : 24,
+  Header_xxs : 20,
   Paragraphe_xl : 36,
   Paragraphe_md : 24,
   Paragraphe_xs : 16,
-  Paragraphe_xxs : 10
+  Paragraphe_xxs : 12
+}
+
+export const Typo = {
+  IBMPlexMono_Thin : 'IBMPlexMono-Thin',
+  IBMPlexMono_Regular : 'IBMPlexMono-Regular',
+  IBMPlexMono_Bold : 'IBMPlexMono-Bold',
+  Michroma_Regular : 'Michroma-Regular',
 }

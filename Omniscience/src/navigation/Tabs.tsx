@@ -22,8 +22,8 @@ const Tabs = () => {
       />
     </Stack.Navigator> */}
       <Tab.Navigator>
-        <Tab.Screen name="Home" component={Home} />
-        <Tab.Screen name="Profil" component={Profil} />
+        <Tab.Screen name="Home" component={Home}  options={{headerShown: false}}/>
+        <Tab.Screen name="Profil" component={Profil}  options={{headerShown: false}}/>
       </Tab.Navigator>
     </NavigationContainer>
   );
