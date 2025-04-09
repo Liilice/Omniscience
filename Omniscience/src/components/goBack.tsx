@@ -9,11 +9,13 @@ const GoBack = () => {
   const navigation = useNavigation<StackNavigationProp<ProfilStackParamList>>();
 
   return (
-    <TouchableOpacity
-      style={styles.rotateArrow}
-      onPress={() => navigation.navigate('ProfilPage')}>
-      <ArrowSvg />
-    </TouchableOpacity>
+    <View>
+      <TouchableOpacity
+        style={styles.rotateArrow}
+        onPress={() => navigation.navigate('ProfilPage')}>
+        <ArrowSvg />
+      </TouchableOpacity>
+    </View>
   );
 };
 
