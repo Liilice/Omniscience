@@ -1,0 +1,65 @@
+{
+  "Overview": {
+    "Title": "Nuclear Physics",
+    "Description": "A course introducing the fundamental principles of Nuclear Physics.",
+    "Learning_Objectives": "Understand core concepts, theories, and real-world applications of Nuclear Physics.",
+    "Prerequisites": null,
+    "Format": null,
+    "Introduction": {
+      "Definition_and_Scope": "Nuclear Physics is a branch of physics that studies the nucleus of an atom, which is made up of protons and neutrons.",
+      "Theoretical_Concepts_and_Explanations": null,
+      "Practical_Common_Mistakes": null,
+      "Review_Summary_of_Key_Points": null,
+      "Conceptual_Map": null,
+      "Self_Reflection_Questions": null,
+      "Assessment_Multiple_Choice_Questions": null,
+      "Assessment_Exercises_and_Answers": null,
+      "Assessment_Final_Project_or_Exam": null,
+      "Additional_Recommended_Readings": null,
+      "Additional_Related_Courses": null,
+      "Additional_External_Links": null
+    },
+    "Modules": [
+      {
+        "Title": "Overview",
+        "Description": null,
+        "Learning_Objectives": null,
+        "Prerequisites": null,
+        "Format": null,
+        "Introduction": {
+          "Definition_and_Scope": "Nuclear Physics is a branch of physics that studies the nucleus of an atom, which is made up of protons and neutrons.",
+          "Theoretical_Concepts_and_Explanations": null,
+          "Practical_Common_Mistakes": null,
+          "Review_Summary_of_Key_Points": null,
+          "Conceptual_Map": null,
+          "Self_Reflection_Questions": null,
+          "Assessment_Multiple_Choice_Questions": null,
+          "Assessment_Exercises_and_Answers": null,
+          "Assessment_Final_Project_or_Exam": null,
+          "Additional_Recommended_Readings": null,
+          "Additional_Related_Courses": null,
+          "Additional_External_Links": null
+        },
+        "Review": {
+          "Summary_of_Key_Points": null,
+          "Conceptual_Map": null,
+          "Self_Reflection_Questions": null,
+          "Assessment_Multiple_Choice_Questions": null,
+          "Assessment_Exercises_and_Answers": null,
+          "Assessment_Final_Project_or_Exam": null,
+          "Additional_Recommended_Readings": null,
+          "Additional_Related_Courses": null,
+          "Additional_External_Links": null
+        },
+        "Assessment": {
+          "Multiple_Choice_Questions": null,
+          "Exercises_and_Answers": null,
+          "Final_Project_or_Exam": null,
+          "Additional_Recommended_Readings": null,
+          "Additional_Related_Courses": null,
+          "Additional_External_Links": null
+        }
+      }
+    ]
+  }
+}

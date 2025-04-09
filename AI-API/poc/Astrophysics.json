@@ -1,0 +1,73 @@
+{
+  "Overview": {
+    "Title": "Astrophysics",
+    "Description": "A course introducing the fundamental principles of Astrophysics.",
+    "Learning_Objectives": "Understand core concepts, theories, and real-world applications of Astrophysics.",
+    "Prerequisites": null,
+    "Format": "Online",
+    "Introduction": {
+      "Definition_and_Scope": "Astrophysics is the scientific study of the physical and chemical properties of celestial objects and phenomena.",
+      "Theoretical_Concepts_and_Explanations": null,
+      "Practical_Common_Mistakes": null,
+      "Review_Summary_of_Key_Points": null,
+      "Conceptual_Map": null,
+      "Self_Reflection_Questions": null,
+      "Assessment": {
+        "Multiple_Choice_Questions": [
+          {
+            "Question": "What is the study of the physical and chemical properties of celestial objects and phenomena?",
+            "Choices": [
+              "Astrophysics",
+              "Astronomy",
+              "Cosmology",
+              "Astrobiology"
+            ],
+            "Correct_Answer": 0
+          },
+          {
+            "Question": "What is the difference between Astrophysics and Astronomy?",
+            "Choices": [
+              "Astrophysics is the study of the physical and chemical properties of celestial objects and phenomena, while Astronomy is the study of the positions, distances, and properties of celestial objects."
+            ],
+            "Correct_Answer": 1
+          }
+        ],
+        "Exercises_and_Answers": null,
+        "Final_Project_or_Exam": {
+          "Multiple_Choice_Questions": [
+            {
+              "Question": "What is the fundamental law of motion in Astrophysics?",
+              "Choices": [
+                "Newton's Law of Universal Gravitation",
+                "Law of Conservation of Energy",
+                "Law of Conservation of Momentum",
+                "Law of Gravitational Attraction"
+              ],
+              "Correct_Answer": 0
+            },
+            {
+              "Question": "What is the difference between a black hole and a neutron star?",
+              "Choices": [
+                "A black hole is a region in space where the gravitational pull is so strong that not even light can escape, while a neutron star is a type of star that is composed primarily of neutrons."
+              ],
+              "Correct_Answer": 1
+            }
+          ],
+          "Answers": {
+            "Multiple_Choice_Questions": [
+              {
+                "Question": "What is the fundamental law of motion in Astrophysics?",
+                "Answer": "Newton's Law of Universal Gravitation."
+              },
+              {
+                "Question": "What is the difference between a black hole and a neutron star?",
+                "Answer": "A black hole is a region in space where the gravitational pull is so strong that not even light can escape, while a neutron star is a type of star that is composed primarily of neutrons."
+              }
+            ],
+            "Final_Project_or_Exam_Description": "Students will complete a final project or exam that demonstrates their understanding of the core concepts and real-world applications of Astrophysics."
+          }
+        }
+      }
+    }
+  }
+}
