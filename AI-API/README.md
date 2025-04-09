@@ -1,10 +1,15 @@
-# AI - model LLaMA
+# AI - API
+Follow the processus step by step to install and use locally the AI - API courses generator.
+
+## AI
+
 ### Requirements:
  - macOS/Linux/WSL
 
  - cmake, make, git
 
  - Python ≥ 3.8 (for Python usage)
+
  ### Clone and Build
  ```bash
 git clone https://github.com/ggerganov/llama.cpp.git
@@ -27,12 +32,25 @@ cmake --build . --config Release
 ./bin/llama-cli
 ```
 
-# Python
+### Install Model for API
+https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF/blob/main/llama-2-7b-chat.Q8_0.gguf
+
+Move it into llama.cpp/models
+```bash
+mv ~/Downloads/llama-2-7b-chat.Q8_0.gguf ../models
+```
+
+## API
+### Environnement:
+Create a virtual environment
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 ### Install 
 
 ```bash
-pip install fastapi uvicorn
-pip install python-multipart
+pip install -r requirements.txt
 ```
 
 ### Start local server

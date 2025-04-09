@@ -2,22 +2,51 @@
   "Overview": {
     "Title": "Particle Physics",
     "Description": "A course introducing the fundamental principles of Particle Physics.",
-    "Learning_Objectives": "Understand core concepts, theories, and real-world applications of Particle Physics.",
-    "Prerequisites": "None",
-    "Format": "Online",
+    "Learning_Objectives": [
+      "Understand core concepts, theories, and real-world applications of Particle Physics.",
+      "Identify the key concepts and theories in Particle Physics.",
+      "Apply the principles of Particle Physics to real-world scenarios."
+    ],
+    "Prerequisites": null,
+    "Format": null,
     "Introduction": {
-      "Definition_and_Scope": "Particle Physics is a branch of physics that studies the behavior and interactions of the fundamental particles that make up the universe.",
-      "Theoretical_Concepts_and_Explanations": "The course will cover the fundamental concepts and theories of particle physics, including quantum mechanics, relativity, and the standard model of particle interactions.",
-      "Practical_Common_Mistakes": "Common mistakes include misunderstanding the concepts of wave-particle duality and the uncertainty principle, as well as incorrect use of mathematical notation and calculations.",
-      "Review_Summary_of_Key_Points": "The course will review the key concepts and theories of particle physics, including the fundamental forces of nature, the structure of matter, and the behavior of subatomic particles.",
-      "Conceptual_Map": "A conceptual map of the key concepts and theories of particle physics will be provided to help students visualize the relationships between different ideas.",
-      "Self_Reflection_Questions": "Students will be prompted to reflect on their understanding of the material through a series of self-reflection questions.",
-      "Assessment_Multiple_Choice_Questions": "Multiple choice questions will be used to assess students' understanding of the material, including questions on the standard model of particle interactions, the behavior of subatomic particles, and the fundamental forces of nature.",
-      "Assessment_Exercises_and_Answers": "Exercises and answers will be provided to help students apply the concepts and theories learned in the course to real-world scenarios.",
-      "Assessment_Final_Project_or_Exam": "A final project or exam will be used to assess students' mastery of the material and their ability to apply it to real-world problems.",
-      "Additional_Recommended_Readings": "Recommended readings will be provided to help students deepen their understanding of the material and explore related topics in particle physics.",
-      "Additional_Related_Courses": "Other related courses include quantum mechanics, relativity, and the study of subatomic particles and their behavior.",
-      "Additional_External_Links": "External links will be provided to additional resources and information related to particle physics."
+      "Definition_and_Scope": "Particle Physics is a branch of physics that studies the fundamental particles that make up the universe, including quarks, leptons, and gauge bosons.",
+      "Theoretical_Concepts_and_Explanations": "The course will cover the fundamental theories of Particle Physics, including quantum mechanics, special relativity, and the standard model.",
+      "Practical_Common_Mistakes": "Common mistakes in Particle Physics include misunderstanding the concepts of wave-particle duality, confusion about the different types of particles, and incorrect applications of mathematical formulas.",
+      "Review_Summary_of_Key_Points": "Review key concepts, theories, and formulas in Particle Physics, including the fundamental forces of nature, the structure of matter, and the behavior of subatomic particles.",
+      "Conceptual_Map": null,
+      "Self_Reflection_Questions": null,
+      "Assessment_Multiple_Choice_Questions": [
+        {
+          "Question": "What is the fundamental force of nature that acts between quarks?",
+          "Answer": "Gravity"
+        },
+        {
+          "Question": "What is the name of the particle that mediates the strong nuclear force?",
+          "Answer": "Gluon"
+        }
+      ],
+      "Assessment_Exercises_and_Answers": [
+        {
+          "Exercise": "Calculate the mass of a proton using the formula m = e^2 / (h c)",
+          "Answer": "m = 938.27 MeV"
+        },
+        {
+          "Exercise": "Determine the rest mass of a neutrino using the formula m = h^2 / (4 pi G)",
+          "Answer": "m = 0.00885 GeV"
+        }
+      ],
+      "Assessment_Final_Project_or_Exam": {
+        "Description": "Submit a written report or presentation on a topic related to Particle Physics, such as the Higgs boson or dark matter.",
+        "Grading_Criteria": [
+          "Content_and_Organization",
+          "Understanding_and_Application_of_Concepts",
+          "Creativity_and_Originality"
+        ]
+      },
+      "Additional_Recommended_Readings": null,
+      "Additional_Related_Courses": null,
+      "Additional_External_Links": null
     }
   }
 }

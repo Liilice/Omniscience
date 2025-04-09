@@ -1,23 +1,31 @@
 {
-  "Overview_Title": "Condensed Matter Physics",
-  "Overview_Description": "A course introducing the fundamental principles of Condensed Matter Physics. Learn about core concepts, theories, and real-world applications of this fascinating field.",
-  "Overview_Learning_Objectives": [
-    "Understand core concepts, theories, and real-world applications of Condensed Matter Physics",
-    "Develop the ability to analyze and solve problems in Condensed Matter Physics",
-    "Apply the principles of Condensed Matter Physics to real-world situations"
-  ],
-  "Overview_Prerequisites": "Some background in physics and math",
-  "Overview_Format": "Lectures, problem sets, and interactive simulations",
-  "Introduction_Definition_and_Scope": "Condensed Matter Physics is a branch of physics that deals with the study of solids and liquids. Learn about the definition, scope, and key concepts of this field",
-  "Theoretical_Concepts_and_Explanations": "Learn about the fundamental theories and principles that govern the behavior of condensed matter systems, including the kinetic theory, statistical mechanics, and quantum mechanics",
-  "Practical_Common_Mistakes": "Learn about common mistakes and pitfalls to avoid when studying condensed matter physics",
-  "Review_Summary_of_Key_Points": "Review the key concepts and theories of Condensed Matter Physics",
-  "Review_Conceptual_Map": "Use a conceptual map to organize and connect the key concepts and theories of Condensed Matter Physics",
-  "Review_Self_Reflection_Questions": "Reflect on your understanding of the key concepts and theories of Condensed Matter Physics and identify areas for further study",
-  "Assessment_Multiple_Choice_Questions": "Answer multiple choice questions on the key concepts and theories of Condensed Matter Physics",
-  "Assessment_Exercises_and_Answers": "Complete exercises on the key concepts and theories of Condensed Matter Physics and receive feedback on your answers",
-  "Assessment_Final_Project_or_Exam": "Complete a final project or exam on Condensed Matter Physics to demonstrate your mastery of the subject",
-  "Additional_Recommended_Readings": "Recommended readings for further study on Condensed Matter Physics",
-  "Additional_Related_Courses": "Related courses that may be of interest to students of Condensed Matter Physics",
-  "Additional_External_Links": "External links to resources and tools for studying Condensed Matter Physics"
+  "Overview": {
+    "Title": "Introduction to Condensed Matter Physics",
+    "Description": "A course introducing the fundamental principles of Condensed Matter Physics, including the definition and scope of the field, key concepts, and real-world applications.",
+    "Learning Objectives": [
+      "Understand the definition and scope of Condensed Matter Physics",
+      "Understand the core concepts of Condensed Matter Physics",
+      "Apply the theoretical and practical concepts of Condensed Matter Physics to real-world problems",
+      "Evaluate the current state of research in Condensed Matter Physics and its potential applications"
+    ],
+    "Prerequisites": [
+      "Mathematics for Physics",
+      "Physics for Scientists and Engineers"
+    ],
+    "Format": {
+      "Lectures": 20,
+      "Labs": 10,
+      "Homework": 4,
+      "Final Project or Exam": 20
+    },
+    "Introduction": {
+      "Definition and Scope": "Condensed Matter Physics is an interdisciplinary field that explores the behavior of matter in its condensed states, such as solids, liquids, and gases. It includes the study of the fundamental principles and laws that govern the behavior of these systems, as well as their properties and applications.",
+      "Common Mistakes": "Some common mistakes that students make when studying Condensed Matter Physics include: assuming that the behavior of solids, liquids, and gases can be fully understood through simple observations, neglecting the importance of thermodynamics and statistical mechanics in understanding condensed matter systems, and failing to recognize the interdisciplinary nature of the field.",
+      "Conceptual Map": "A conceptual map of Condensed Matter Physics should include the fundamental principles of the field, such as the laws of thermodynamics and statistical mechanics, as well as the key concepts of condensed matter systems, such as the band structure of solids, the liquid-gas phase transition, and the behavior of magnetic materials.",
+      "Self-Reflection Questions": "Some self-reflection questions that students may find helpful when studying Condensed Matter Physics include: What are the key concepts and principles of Condensed Matter Physics? How do these concepts relate to each other? What are some real-world applications of Condensed Matter Physics? How can I apply the concepts of Condensed Matter Physics to solve problems in other fields?",
+      "Multiple Choice Questions": "Some multiple choice questions that students may encounter when studying Condensed Matter Physics include: What is the definition of a solid? What is the difference between a liquid and a gas? How does the band structure of a solid differ from its electronic structure? What is the difference between a ferromagnetic and a paramagnetic material?",
+      "Exercises and Answers": "Some exercises and answers that students may encounter when studying Condensed Matter Physics include: Calculate the density of a solid from its mass and volume. Derive the equation of state for a ideal gas from its thermodynamic properties. Explain the difference between the Fermi level and the energy band structure of a solid.",
+      "Final Project or Exam": "The final project or exam for a course on Condensed Matter Physics may include questions on the key concepts of the field, such as the laws of thermodynamics and statistical mechanics, as well as questions on real-world applications of the field, such as the design of electronic devices and the behavior of magnetic materials."
+    }
+  }
 }

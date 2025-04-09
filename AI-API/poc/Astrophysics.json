@@ -2,70 +2,78 @@
   "Overview": {
     "Title": "Astrophysics",
     "Description": "A course introducing the fundamental principles of Astrophysics.",
-    "Learning_Objectives": "Understand core concepts, theories, and real-world applications of Astrophysics.",
-    "Prerequisites": null,
+    "Learning_Objectives": [
+      "Understand core concepts, theories, and real-world applications of Astrophysics.",
+      "Identify and explain key concepts and theories in Astrophysics."
+    ],
+    "Prerequisites": [],
     "Format": "Online",
     "Introduction": {
-      "Definition_and_Scope": "Astrophysics is the scientific study of the physical and chemical properties of celestial objects and phenomena.",
-      "Theoretical_Concepts_and_Explanations": null,
-      "Practical_Common_Mistakes": null,
-      "Review_Summary_of_Key_Points": null,
-      "Conceptual_Map": null,
-      "Self_Reflection_Questions": null,
-      "Assessment": {
-        "Multiple_Choice_Questions": [
-          {
-            "Question": "What is the study of the physical and chemical properties of celestial objects and phenomena?",
-            "Choices": [
-              "Astrophysics",
-              "Astronomy",
-              "Cosmology",
-              "Astrobiology"
-            ],
-            "Correct_Answer": 0
-          },
-          {
-            "Question": "What is the difference between Astrophysics and Astronomy?",
-            "Choices": [
-              "Astrophysics is the study of the physical and chemical properties of celestial objects and phenomena, while Astronomy is the study of the positions, distances, and properties of celestial objects."
-            ],
-            "Correct_Answer": 1
-          }
+      "Definition_and_Scope": "Astrophysics is the branch of science that deals with the physical and chemical properties of celestial objects and phenomena.",
+      "Theoretical_Concepts_and_Explanations": [
+        "Celestial mechanics",
+        "Thermodynamics",
+        "Electromagnetism",
+        "Quantum mechanics",
+        "Relativity",
+        "Nuclear_astrophysics"
+      ],
+      "Practical_Common_Mistakes": [
+        "Misunderstanding_of_celestial_mechanics_and_orbital_motions",
+        "Incorrect_interpretation_of_spectroscopic_data",
+        " failure_to_account_for_the_effects_of_gravity_and_rotation_on_stellar_systems",
+        "Overlooking_the_importance_of_cosmic_rays_and_high-energy_particles"
+      ],
+      "Review": {
+        "Summary_of_Key_Points": "Celestial mechanics, thermodynamics, electromagnetism, quantum mechanics, relativity, and nuclear astrophysics are the fundamental concepts of Astrophysics.",
+        "Conceptual_Map": [
+          "Celestial_mechanics",
+          "Thermodynamics",
+          "Electromagnetism",
+          "Quantum_mechanics",
+          "Relativity",
+          "Nuclear_astrophysics"
         ],
-        "Exercises_and_Answers": null,
-        "Final_Project_or_Exam": {
+        "Self_Reflection_Questions": [
+          "What_are_the_key_concepts_of_Astrophysics?",
+          "How_do_these_concepts_relate_to_each_other?",
+          "What_are_some_common_mistakes_to_avoid_when_studying_Astrophysics?"
+        ],
+        "Assessment": {
           "Multiple_Choice_Questions": [
-            {
-              "Question": "What is the fundamental law of motion in Astrophysics?",
-              "Choices": [
-                "Newton's Law of Universal Gravitation",
-                "Law of Conservation of Energy",
-                "Law of Conservation of Momentum",
-                "Law of Gravitational Attraction"
-              ],
-              "Correct_Answer": 0
-            },
-            {
-              "Question": "What is the difference between a black hole and a neutron star?",
-              "Choices": [
-                "A black hole is a region in space where the gravitational pull is so strong that not even light can escape, while a neutron star is a type of star that is composed primarily of neutrons."
-              ],
-              "Correct_Answer": 1
-            }
+            "What_is_the_mass_of_the_Sun?",
+            "What_is_the_temperature_of_the_cosmic_microwave_background_radiation?",
+            "What_is_the_nature_of_dark_matter?",
+            "What_is_the_speed_of_light_in_a_vacuum?"
           ],
-          "Answers": {
-            "Multiple_Choice_Questions": [
-              {
-                "Question": "What is the fundamental law of motion in Astrophysics?",
-                "Answer": "Newton's Law of Universal Gravitation."
-              },
-              {
-                "Question": "What is the difference between a black hole and a neutron star?",
-                "Answer": "A black hole is a region in space where the gravitational pull is so strong that not even light can escape, while a neutron star is a type of star that is composed primarily of neutrons."
-              }
-            ],
-            "Final_Project_or_Exam_Description": "Students will complete a final project or exam that demonstrates their understanding of the core concepts and real-world applications of Astrophysics."
-          }
+          "Exercises_and_Answers": [
+            "Calculate_the_orbital_period_of_Earth_around_the_Sun",
+            "Derive_the_laws_of_keplerian_motion",
+            "Calculate_the_temperature_of_a_blackbody_at_various_wavelengths",
+            "Explain_the_physics_of_gravitational_lensing"
+          ],
+          "Final_Project_or_Exam": [
+            "Design_a_mission_to_explore_the_Kuiper_Belt",
+            "Develop_a_model_of_the_formation_and_evolution_of_the_Universe",
+            "Analyze_the_ observational_evidence_for_dark_matter",
+            "Propose_a_experiment_to_test_the_equivalence_principle"
+          ],
+          "Additional_Recommended_Readings": [
+            "Textbook_on_Astrophysics",
+            "Journal_articles_on_Astrophysics",
+            "Online_courses_on_Astrophysics"
+          ],
+          "Additional_Related_Courses": [
+            "Cosmology",
+            "Astronomy",
+            "Physics_of_Black_Holess",
+            "Astrobiology"
+          ],
+          "Additional_External_Links": [
+            "Websites_on_Astrophysics",
+            "Software_for_Astrophysics_research",
+            "Data_bases_of_Astrophysics_data"
+          ]
         }
       }
     }
