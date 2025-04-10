@@ -8,7 +8,7 @@ import {
   GestureResponderEvent,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import GoBack from '../../components/goBack';
+import GoBack from '../../components/GoBack';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
 import styles from './styles/MyProfil.style';

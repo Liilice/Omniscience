@@ -1,6 +1,6 @@
 import {ScrollView} from 'react-native';
-import ProfilCard from '../../components/cards/ProfilCard';
-import Settings from '../../components/cards/Settings';
+import ProfilCard from '../../components/cards/profils/Profil';
+import Settings from '../../components/cards/profils/Settings';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ProfilPage = () => {

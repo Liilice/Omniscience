@@ -1,5 +1,5 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import type {ProfilStackParamList} from '../type/profilScreen';
+import type {ProfilStackParamList} from '../type/ProfilScreen';
 import ProfilPage from '../screens/profil/ProfilPage';
 import MyProfil from '../screens/profil/MyProfil';
 import MyPerformance from '../screens/profil/MyPerformance';

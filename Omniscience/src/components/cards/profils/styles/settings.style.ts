@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {Colors, TypoSize, Typo} from '../../../constants/constant';
+import { Colors , TypoSize, Typo} from '../../../../constants/Constant';
 
 const styles = StyleSheet.create({
   container: {
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontFamily: Typo.Michroma_Regular,
-    fontSize: TypoSize.Header_xs,
+    fontSize: TypoSize.Paragraphe_xxs,
   },
   infoContainer: {
     backgroundColor: Colors.Neutral_light_gray,

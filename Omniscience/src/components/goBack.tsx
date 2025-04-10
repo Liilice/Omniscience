@@ -1,9 +1,9 @@
-import {Touchable, TouchableOpacity, View} from 'react-native';
+import {TouchableOpacity, View} from 'react-native';
 import ArrowSvg from '../assets/images/profil/arrow.svg';
 import styles from './styles/goBack.style';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {useNavigation} from '@react-navigation/native';
-import {ProfilStackParamList} from '../type/profilScreen';
+import {ProfilStackParamList} from '../type/ProfilScreen';
 
 const GoBack = () => {
   const navigation = useNavigation<StackNavigationProp<ProfilStackParamList>>();

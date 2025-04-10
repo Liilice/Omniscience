@@ -1,7 +1,7 @@
 import React from 'react';
 import {Text, View} from 'react-native';
-import ProfilSvg from '../../assets/images/profil/profil.svg';
-import styles from './styles/profilCard.style';
+import ProfilSvg from '../../../assets/images/profil/profil.svg'
+import styles from './styles/profil.style';
 
 const ProfilCard = () => {
   return (
