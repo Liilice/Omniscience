@@ -1,0 +1,60 @@
+{
+  "Overview": {
+    "Title": "Geophysics",
+    "Description": "A course introducing the fundamental principles of Geophysics.",
+    "Learning_Objectives": [
+      "Understand core concepts, theories, and real-world applications of Geophysics.",
+      "Be able to apply Geophysics principles to solve real-world problems."
+    ],
+    "Prerequisites": null,
+    "Format": null,
+    "Introduction": {
+      "Definition_and_Scope": "Geophysics is the study of the Earth and its surrounding environment using physical and mathematical laws. It covers a wide range of topics, including seismology, gravity, magnetism, electrical and thermal phenomena, and the use of remote sensing and space geophysics.",
+      "Theoretical_Concepts_and_Explanations": null,
+      "Practical_Common_Mistakes": null,
+      "Review_Summary_of_Key_Points": null,
+      "Review_Conceptual_Map": null,
+      "Review_Self_Reflection_Questions": null,
+      "Assessment_Multiple_Choice_Questions": null,
+      "Assessment_Exercises_and_Answers": null,
+      "Assessment_Final_Project_or_Exam": null,
+      "Additional_Recommended_Readings": null,
+      "Additional_Related_Courses": null,
+      "Additional_External_Links": null
+    },
+    "Modules": {
+      "Overview": {
+        "Title": "Geophysics",
+        "Description": "A course introducing the fundamental principles of Geophysics.",
+        "Learning_Objectives": [
+          "Understand core concepts, theories, and real-world applications of Geophysics.",
+          "Be able to apply Geophysics principles to solve real-world problems."
+        ],
+        "Prerequisites": null,
+        "Format": null,
+        "Introduction": {
+          "Definition_and_Scope": "Geophysics is the study of the Earth and its surrounding environment using physical and mathematical laws. It covers a wide range of topics, including seismology, gravity, magnetism, electrical and thermal phenomena, and the use of remote sensing and space geophysics.",
+          "Theoretical_Concepts_and_Explanations": null,
+          "Practical_Common_Mistakes": null,
+          "Review_Summary_of_Key_Points": null,
+          "Review_Conceptual_Map": null,
+          "Review_Self_Reflection_Questions": null,
+          "Assessment_Multiple_Choice_Questions": null,
+          "Assessment_Exercises_and_Answers": null,
+          "Assessment_Final_Project_or_Exam": null,
+          "Additional_Recommended_Readings": null,
+          "Additional_Related_Courses": null,
+          "Additional_External_Links": null
+        },
+        "Review": {
+          "Summary_of_Key_Points": null,
+          "Conceptual_Map": null,
+          "Self_Reflection_Questions": null,
+          "Multiple_Choice_Questions": null,
+          "Exercises_and_Answers": null,
+          "Final_Project_or_Exam": null
+        }
+      }
+    }
+  }
+}

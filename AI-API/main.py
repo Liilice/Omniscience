@@ -107,13 +107,15 @@ async def generate_courses(file: UploadFile = File(...)):
 
     for _, row in df.iterrows():
         prompt = f"""
-Generate a structured educational course using the following details:
+[SYSTEM] You are an API that returns only valid JSON. No explanation, no formatting, no intro.
 
+[USER]
 Title: {row['Input_Course_Title']}
 Description: {row['Input_Description']}
 Objectives: {row['Input_Objectives']}
 Modules: {row['Input_Modules']}
 
+[OUTPUT]
 Only return the JSON object with the following keys:
 - Overview_Title
 - Overview_Description
@@ -141,7 +143,7 @@ Only return the JSON object with the following keys:
         all_courses.append(response)
         
         print(f'File generated {countFileGenerated} / {countTotalFileGenerated}')
-        print(f'File CORRUPTED ! {countFileBug} / {countTotalFileGenerated}')
+        print(f'File CORRUPTED {countFileBug} / {countTotalFileGenerated}')
         
 
         filename = f"{row['Input_Course_Title'].strip().replace(' ', '_')}.json"
