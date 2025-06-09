@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import { Colors , TypoSize, Typo} from '../../../../constants/Constant';
+import { Colors , TypoSize, Typo} from '../../../../constants/constant';
 
 const styles = StyleSheet.create({
   container: {
