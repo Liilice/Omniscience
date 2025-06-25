@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class User {
@@ -19,4 +20,8 @@ export class User {
 
   @Column({ default: 0 })
   score: number;
+
+  @OneToOne(()=> Roadmap, roadmap =>roadmap.user, { cascade: true })
+  @JoinColumn()
+  roadmap: Roadmap
 }

@@ -10,7 +10,7 @@ import { EntityNotFoundError } from 'typeorm';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @ApiOperation({description:'List users', summary:'Fetch a list of patients'})
+  @ApiOperation({description:'List users', summary:'Fetch a list of users'})
   @Get()
   findAll() {
     return this.usersService.findAll();
