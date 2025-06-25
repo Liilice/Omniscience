@@ -26,6 +26,10 @@ export class UsersService {
     return await this.userRepository.findOneByOrFail({ id });
   }
 
+  async findOneByEmail(email: string): Promise<User | null> {
+    return await this.userRepository.findOneByOrFail({ email });
+  }
+  
   async create(createUserDto: CreateUserDto): Promise<Omit<User, 'password'>> {
     const existingUser = await this.userRepository.findOneBy({
       email: createUserDto.email.toLowerCase(),

@@ -4,7 +4,9 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import * as dotenv from 'dotenv';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { User } from './users/entities/user.entity';
+import { User } from './users/entities/user.entity'
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
 dotenv.config();
 
 @Module({
@@ -17,7 +19,7 @@ dotenv.config();
     database: process.env.DB_DATABASE,
     entities: [User],
     synchronize: true,
-  }), UsersModule],
+  }), UsersModule, ConfigModule.forRoot(), AuthModule ],
   controllers: [AppController],
   providers: [AppService],
 })
