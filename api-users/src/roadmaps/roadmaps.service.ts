@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { CreateRoadmapDto } from './dto/create-roadmap.dto';
 import { UpdateRoadmapDto } from './dto/update-roadmap.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from 'src/users/entities/user.entity';
@@ -15,27 +14,26 @@ export class RoadmapsService {
     private roadmapRepository: Repository<Roadmap>,
   ) {}
 
-  findAll() {
-    return `This action returns all roadmaps`;
+  async findAll(): Promise<Roadmap[]> {
+    return await this.roadmapRepository.find({
+      relations: ['user', 'courses'],
+    });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} roadmap`;
+  async findOne(id: number): Promise<Roadmap> {
+    return await this.roadmapRepository.findOneByOrFail({ id });
   }
 
-  create(createRoadmapDto: CreateRoadmapDto) {
-    return 'This action adds a new roadmap';
+  async findOneByUser(id: string): Promise<Roadmap> {
+    return await this.roadmapRepository.findOneOrFail({
+      where: {
+        user: { id },
+      },
+      relations: ['user', 'courses'],
+    });
   }
 
-  update(id: number, updateRoadmapDto: UpdateRoadmapDto) {
-    return `This action updates a #${id} roadmap`;
-  }
-
-  removeCourse(id: number) {
-    return `This action removes a course in #${id} roadmap`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} roadmap`;
+  async remove(id: number): Promise<void> {
+    await this.roadmapRepository.delete(id);
   }
 }

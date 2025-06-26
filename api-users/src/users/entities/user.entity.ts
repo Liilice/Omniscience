@@ -1,9 +1,17 @@
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity()
 export class User {
-  @PrimaryGeneratedColumn("uuid")
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column()
@@ -21,7 +29,16 @@ export class User {
   @Column({ default: 0 })
   score: number;
 
-  @OneToOne(()=> Roadmap, roadmap =>roadmap.user, { cascade: true })
+  @OneToOne(() => Roadmap, (roadmap) => roadmap.user, {
+    cascade: true,
+    onDelete: 'CASCADE',
+  })
   @JoinColumn()
-  roadmap: Roadmap
+  roadmap: Roadmap;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
 }

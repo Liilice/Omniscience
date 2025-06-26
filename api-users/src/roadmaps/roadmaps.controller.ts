@@ -33,35 +33,17 @@ export class RoadmapsController {
     summary: 'Describe a roadmap',
   })
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: number) {
     return this.roadmapsService.findOne(+id);
   }
 
   @ApiOperation({
-    description: 'Create a new roadmap',
-    summary: 'Create a new roadmap',
+    description: 'Describe a user roadmap',
+    summary: 'Describe a user roadmap',
   })
-  @Post()
-  create(@Body() createRoadmapDto: CreateRoadmapDto) {
-    return this.roadmapsService.create(createRoadmapDto);
-  }
-
-  @ApiOperation({
-    description: 'Patch a roadmap',
-    summary: 'Patch an existing roadmap',
-  })
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateRoadmapDto: UpdateRoadmapDto) {
-    return this.roadmapsService.update(+id, updateRoadmapDto);
-  }
-
-  @ApiOperation({
-    description: 'Remove a course in user roadmap',
-    summary: 'Remove a course in an existing user roadmap',
-  })
-  @Delete('/courseInRoadmap/:id')
-  removeCourse(@Param('id') id: string) {
-    return this.roadmapsService.removeCourse(+id);
+  @Get('user/:id')
+  findOneByUser(@Param('id') id: string) {
+    return this.roadmapsService.findOneByUser(id);
   }
 
   @ApiOperation({
@@ -69,7 +51,7 @@ export class RoadmapsController {
     summary: 'Remove an existing roadmap',
   })
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  remove(@Param('id') id: number) {
     return this.roadmapsService.remove(+id);
   }
 }
