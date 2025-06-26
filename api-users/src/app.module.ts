@@ -4,7 +4,13 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import * as dotenv from 'dotenv';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { User } from './users/entities/user.entity';
+import { User } from './users/entities/user.entity'
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+import { RoadmapsModule } from './roadmaps/roadmaps.module';
+import { Roadmap } from './roadmaps/entities/roadmap.entity';
+import { CoursesModule } from './courses/courses.module';
+import { Course } from './courses/entities/course.entity';
 dotenv.config();
 
 @Module({
@@ -15,9 +21,9 @@ dotenv.config();
     username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    entities: [User],
+    entities: [User, Roadmap, Course],
     synchronize: true,
-  }), UsersModule],
+  }), UsersModule, ConfigModule.forRoot(), AuthModule, RoadmapsModule, CoursesModule ],
   controllers: [AppController],
   providers: [AppService],
 })

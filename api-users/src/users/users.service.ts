@@ -5,12 +5,15 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
+import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    @InjectRepository(Roadmap)
+    private roadmapRepository: Repository<Roadmap>,
   ) {}
 
   private async hashPassword(password: string): Promise<string> {
@@ -24,6 +27,10 @@ export class UsersService {
 
   async findOne(id: string): Promise<User | null> {
     return await this.userRepository.findOneByOrFail({ id });
+  }
+
+  async findOneByEmail(email: string): Promise<User | null> {
+    return await this.userRepository.findOneByOrFail({ email });
   }
 
   async create(createUserDto: CreateUserDto): Promise<Omit<User, 'password'>> {
@@ -42,6 +49,13 @@ export class UsersService {
     });
 
     const savedUser = await this.userRepository.save(user);
+
+    const roadmap = this.roadmapRepository.create({
+      user: savedUser,
+      courses: [], 
+    });
+    await this.roadmapRepository.save(roadmap);
+
     const { password, ...userData } = savedUser;
 
     return userData;
@@ -74,6 +88,13 @@ export class UsersService {
   }
 
   async remove(id: string): Promise<void> {
+    const roadmap = await this.roadmapRepository.findOneOrFail({
+      where: {
+        user: { id },
+      },
+      relations: ['user', 'courses'],
+    });
+    await this.roadmapRepository.delete(roadmap.id)
     await this.userRepository.findOneByOrFail({ id });
     await this.userRepository.delete(id);
   }
