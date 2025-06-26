@@ -1,33 +1,67 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Req,
+} from '@nestjs/common';
 import { CoursesService } from './courses.service';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
+import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
+import { AuthGuard } from 'src/auth/auth.guard';
 
-// @UseGuards(AuthGuard)
+@UseGuards(AuthGuard)
+@ApiBearerAuth('access-token')
 @Controller('courses')
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
 
+  @ApiOperation({
+    description: 'List courses',
+    summary: 'Fetch a list of courses',
+  })
   @Get()
   findAll() {
     return this.coursesService.findAll();
   }
 
+  @ApiOperation({
+    description: 'Describe a user course',
+    summary: 'Describe a user course',
+  })
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.coursesService.findOne(+id);
   }
 
+  @ApiOperation({
+    description: 'Create a user course',
+    summary: 'Create a user course',
+  })
   @Post()
-  create(@Body() createCourseDto: CreateCourseDto) {
-    return this.coursesService.create(createCourseDto);
+  create(@Body() createCourseDto: CreateCourseDto, @Req() req: any) {
+    const userUid = req.user.sub;
+    return this.coursesService.create(createCourseDto, userUid);
   }
 
+  @ApiOperation({
+    description: 'Patch a user course',
+    summary: 'Patch a user course',
+  })
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCourseDto: UpdateCourseDto) {
+  update(@Param('id') id: number, @Body() updateCourseDto: UpdateCourseDto) {
     return this.coursesService.update(+id, updateCourseDto);
   }
 
+  @ApiOperation({
+    description: 'Remove a user course',
+    summary: 'Remove a user course',
+  })
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.coursesService.remove(+id);

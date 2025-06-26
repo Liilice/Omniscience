@@ -1,16 +1,11 @@
 import {
   Controller,
   Get,
-  Post,
-  Body,
-  Patch,
   Param,
   Delete,
   UseGuards,
 } from '@nestjs/common';
 import { RoadmapsService } from './roadmaps.service';
-import { CreateRoadmapDto } from './dto/create-roadmap.dto';
-import { UpdateRoadmapDto } from './dto/update-roadmap.dto';
 import { ApiOperation } from '@nestjs/swagger';
 import { AuthGuard } from 'src/auth/auth.guard';
 

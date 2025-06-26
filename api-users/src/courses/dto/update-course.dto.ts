@@ -1,5 +1,11 @@
 import { ApiPropertyOptional, PartialType } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsNumber, IsOptional, IsString } from 'class-validator';
+import {
+  IsBoolean,
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 import { RoadmapState } from 'src/enum/roadmap-state.enum';
 import { CreateCourseDto } from './create-course.dto';
 
@@ -14,6 +20,11 @@ export class UpdateCourseDto extends PartialType(CreateCourseDto) {
   @IsOptional()
   state?: RoadmapState;
 
+  @ApiPropertyOptional({ description: 'Percent', example: '0' })
+  @IsNumber()
+  @IsOptional()
+  percent?: number;
+
   @ApiPropertyOptional({ description: 'Saved ?', example: false })
   @IsBoolean()
   @IsOptional()
@@ -23,5 +34,4 @@ export class UpdateCourseDto extends PartialType(CreateCourseDto) {
   @IsNumber()
   @IsOptional()
   position?: number;
-
 }

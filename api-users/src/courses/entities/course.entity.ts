@@ -6,7 +6,6 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
-  OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -14,13 +13,16 @@ import {
 @Entity()
 export class Course {
   @PrimaryGeneratedColumn()
-  id: string;
+  id: number;
 
   @Column()
   courseId: string;
 
   @Column({ type: 'enum', enum: RoadmapState })
   state: RoadmapState;
+
+  @Column({default: 0})
+  percent: number;
 
   @Column({ default: false })
   saved: boolean;

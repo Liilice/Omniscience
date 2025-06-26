@@ -4,6 +4,7 @@ import {
   IsEnum,
   IsNotEmpty,
   IsNumber,
+  IsOptional,
   IsString,
 } from 'class-validator';
 import { RoadmapState } from 'src/enum/roadmap-state.enum';
@@ -18,6 +19,11 @@ export class CreateCourseDto {
   @IsEnum(RoadmapState)
   @IsNotEmpty()
   readonly state: RoadmapState;
+
+  @ApiProperty({ description: 'Percent', example: '0' })
+  @IsNumber()
+  @IsOptional()
+  readonly percent: number;
 
   @ApiProperty({ description: 'Saved ?', example: 'false' })
   @IsBoolean()
