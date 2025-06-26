@@ -25,7 +25,7 @@ export class Roadmap {
 
   @OneToMany(() => Course, (course) => course.roadmap, {
     cascade: true,
-    eager: true,
+    // eager: true,
   })
   courses: Course[];
 

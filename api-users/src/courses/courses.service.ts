@@ -7,6 +7,7 @@ import { Repository } from 'typeorm';
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 import { User } from 'src/users/entities/user.entity';
 import { RoadmapsService } from 'src/roadmaps/roadmaps.service';
+import { RoadmapState } from 'src/enum/roadmap-state.enum';
 
 @Injectable()
 export class CoursesService {
@@ -48,6 +49,7 @@ export class CoursesService {
 
     const course = this.courseRepository.create({
       ...createCourseDto,
+      position: userRoadmap.courses.length + 1,
       roadmap: userRoadmap,
     });
 
@@ -60,11 +62,104 @@ export class CoursesService {
     return courseSaved;
   }
 
-  update(id: number, updateCourseDto: UpdateCourseDto) {
-    return `This action updates a #${id} course`;
+  async update(
+    id: number,
+    updateCourseDto: UpdateCourseDto,
+    userUid: string,
+  ): Promise<Course> {
+    const existingUser = await this.userRepository.findOneBy({ id: userUid });
+    if (!existingUser)
+      throw new NotFoundException(`No user with uuid ${userUid}`);
+
+    const userRoadmap = await this.roadmapsService.findOneByUser(
+      existingUser.id,
+    );
+    const course = await this.courseRepository.findOneByOrFail({ id });
+
+    const allCourses = await this.courseRepository.find({
+      where: { roadmap: { id: userRoadmap.id } },
+      order: { position: 'ASC' },
+    });
+
+    if (
+      updateCourseDto.position &&
+      updateCourseDto.position !== course.position &&
+      updateCourseDto.position > 0 &&
+      updateCourseDto.position <= allCourses.length
+    ) {
+      const oldPosition = course.position;
+      const newPosition = updateCourseDto.position;
+
+      const reorderedCourses = allCourses.map((c) => {
+        if (c.id === course.id) return c;
+
+        if (oldPosition < newPosition) {
+          if (c.position > oldPosition && c.position <= newPosition) {
+            c.position -= 1;
+          }
+        } else {
+          if (c.position < oldPosition && c.position >= newPosition) {
+            c.position += 1;
+          }
+        }
+        return c;
+      });
+
+      course.position = newPosition;
+      await this.courseRepository.save(reorderedCourses);
+    }
+
+    if (
+      updateCourseDto.state === RoadmapState.COMPLETED &&
+      course.state !== RoadmapState.COMPLETED
+    ) {
+      const oldPosition = course.position;
+
+      const coursesToShift = allCourses
+        .filter((c) => c.position > oldPosition)
+        .map((c) => {
+          c.position -= 1;
+          return c;
+        });
+
+      course.position = allCourses.length; 
+      await this.courseRepository.save(coursesToShift);
+    }
+
+    const updatedCourse = this.courseRepository.merge(course, updateCourseDto);
+    const savedCourse = await this.courseRepository.save(updatedCourse);
+
+    return savedCourse;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} course`;
+  async remove(id: number, userUid: string): Promise<void> {
+    const existingUser = await this.userRepository.findOneBy({ id: userUid });
+
+    if (!existingUser)
+      throw new NotFoundException(
+        `No user with uuid ${userUid}, cannot delete a course`,
+      );
+
+    const userRoadmap = await this.roadmapsService.findOneByUser(
+      existingUser.id,
+    );
+
+    const courseToDelete = await this.courseRepository.findOneByOrFail({ id });
+
+    const roadmapCourses = await this.courseRepository.find({
+      where: { roadmap: { id: userRoadmap.id } },
+      order: { position: 'ASC' },
+    });
+
+    const coursesToUpdate = roadmapCourses
+      .filter((course) => course.position > courseToDelete.position)
+      .map((course) => {
+        course.position -= 1;
+        return course;
+      });
+
+    await this.courseRepository.delete(id);
+
+    await this.courseRepository.save(coursesToUpdate);
   }
 }

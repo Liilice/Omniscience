@@ -17,7 +17,7 @@ export class CreateCourseDto {
 
   @ApiProperty({ description: 'State', example: 'IN_PROGRESS' })
   @IsEnum(RoadmapState)
-  @IsNotEmpty()
+  @IsOptional()
   readonly state: RoadmapState;
 
   @ApiProperty({ description: 'Percent', example: '0' })
@@ -27,10 +27,6 @@ export class CreateCourseDto {
 
   @ApiProperty({ description: 'Saved ?', example: 'false' })
   @IsBoolean()
+  @IsOptional()
   readonly saved: boolean;
-
-  @ApiProperty({ description: 'Rodmap List Position', example: 1 })
-  @IsNumber()
-  readonly position: number;
-
 }

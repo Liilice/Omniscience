@@ -18,7 +18,7 @@ export class Course {
   @Column()
   courseId: string;
 
-  @Column({ type: 'enum', enum: RoadmapState })
+  @Column({ type: 'enum', enum: RoadmapState, default: RoadmapState.PENDING })
   state: RoadmapState;
 
   @Column({default: 0})

@@ -8,12 +8,14 @@ import {
   Delete,
   UseGuards,
   Req,
+  NotFoundException,
 } from '@nestjs/common';
 import { CoursesService } from './courses.service';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AuthGuard } from 'src/auth/auth.guard';
+import { EntityNotFoundError } from 'typeorm';
 
 @UseGuards(AuthGuard)
 @ApiBearerAuth('access-token')
@@ -54,8 +56,9 @@ export class CoursesController {
     summary: 'Patch a user course',
   })
   @Patch(':id')
-  update(@Param('id') id: number, @Body() updateCourseDto: UpdateCourseDto) {
-    return this.coursesService.update(+id, updateCourseDto);
+  update(@Param('id') id: number, @Body() updateCourseDto: UpdateCourseDto, @Req() req: any) {
+    const userUid = req.user.sub;
+    return this.coursesService.update(+id, updateCourseDto, userUid);
   }
 
   @ApiOperation({
@@ -63,7 +66,8 @@ export class CoursesController {
     summary: 'Remove a user course',
   })
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.coursesService.remove(+id);
-  }
+  remove(@Param('id') id: number, @Req() req: any) {
+    const userUid = req.user.sub;
+    return this.coursesService.remove(+id, userUid);
+  } 
 }
