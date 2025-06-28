@@ -12,15 +12,7 @@ import GoBack from '../../components/goBack';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
 import styles from './styles/MyProfil.style';
-
-interface UpdateProfilFormData {
-  firstname: string;
-  lastname: string;
-  email: string;
-  phone: string;
-  password: string;
-  confirmPassword: string;
-}
+import {ProfilFormData} from '../../interface/Formik.interface';
 
 const validationSchema = Yup.object().shape({
   firstname: Yup.string().required('This field is required'),
@@ -49,16 +41,15 @@ const validationSchema = Yup.object().shape({
 });
 
 const MyProfil = () => {
-  const initialValues: UpdateProfilFormData = {
+  const initialValues: ProfilFormData = {
     firstname: 'Guillaume',
     lastname: 'Reboullet',
     email: 'guillaume.reboullet@epitech.eu',
-    phone: '0744920083',
     password: 'Az2025!',
     confirmPassword: 'Az2025!',
   };
 
-  const handleSubmit = (values: UpdateProfilFormData) => {
+  const handleSubmit = (values: ProfilFormData) => {
     console.log('values', values);
   };
 
@@ -119,19 +110,6 @@ const MyProfil = () => {
                 />
                 {errors.email && touched.email && (
                   <Text style={styles.error}>{errors.email}</Text>
-                )}
-                {/* phone */}
-                <Text style={styles.label}>Phone Number: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('phone')}
-                  onBlur={handleBlur('phone')}
-                  value={values.phone}
-                  placeholder="Entrer your phone number"
-                  keyboardType="phone-pad"
-                />
-                {errors.phone && touched.phone && (
-                  <Text style={styles.error}>{errors.phone}</Text>
                 )}
                 {/* password */}
                 <Text style={styles.label}>Password: </Text>

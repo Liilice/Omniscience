@@ -5,8 +5,13 @@ import SeeCourseSvg from '../../../assets/images/share/seeCourse.svg';
 import SaveSvg from '../../../assets/images/share/save.svg';
 import UnsaveSvg from '../../../assets/images/home/unsave.svg';
 import styles from './styles/course.styles';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../../type/AppScreen';
 
 const CourseCard = ({topics}: any) => {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  
   return (
     topics &&
     topics.map((topic: any) => (
@@ -30,7 +35,7 @@ const CourseCard = ({topics}: any) => {
           <TouchableOpacity
             style={styles.buttonElement}
             onPress={() => {
-              console.log('You tapped the button!');
+              navigation.navigate('Auth')
             }}>
             <SeeCourseSvg />
           </TouchableOpacity>

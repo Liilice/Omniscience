@@ -4,7 +4,6 @@ import CourseCard from '../../components/cards/home/Course';
 import LoupeSvg from '../../assets/images/home/loupe.svg';
 import styles from './styles/index.style';
 import {useEffect, useState} from 'react';
-import {API_URL} from '@env';
 import {FetchUtils} from '../../constants/fetchUtils';
 
 const Index = () => {
@@ -27,7 +26,7 @@ const Index = () => {
             <TextInput placeholder="Placeholder" style={styles.searchInput} />
             <LoupeSvg />
           </View>
-          <CourseCard topics={topics}/>
+          <CourseCard topics={topics} />
         </View>
       </ScrollView>
     </SafeAreaView>

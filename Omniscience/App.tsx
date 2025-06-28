@@ -1,11 +1,14 @@
-import React, { useEffect } from 'react';
-import Tabs from './src/navigation/Tabs';
+import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import MainStack from './src/navigation/MainStack';
 
 const App = (): React.JSX.Element => {
   return (
     <SafeAreaProvider>
-      <Tabs />
+      <NavigationContainer>
+        <MainStack />
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 };
