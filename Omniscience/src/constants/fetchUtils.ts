@@ -1,9 +1,8 @@
 import {API_URL} from '@env';
-type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
 
 interface FetchOptions {
   url: string;
-  method?: HTTPMethod;
+  method?: string;
   bearer?: string | null;
   dataObject?: any;
 }
@@ -28,7 +27,10 @@ export const FetchUtils = async ({
       headers,
     };
 
-    if (method !== 'GET' && dataObject || method !== 'DELETE' && dataObject) {
+    if (
+      (method !== 'GET' && dataObject) ||
+      (method !== 'DELETE' && dataObject)
+    ) {
       options.body = JSON.stringify(dataObject);
     }
 
@@ -45,6 +47,7 @@ export const FetchUtils = async ({
 
     return null;
   } catch (error) {
+    console.log('ici');
     console.error('FetchUtils error:', error);
     return null;
   }

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -14,16 +14,23 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import X from '../../assets/images/share/x.svg';
 import {useNavigation} from '@react-navigation/native';
+import {FetchUtils} from '../../constants/fetchUtils';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type AuthScreen = 'Login' | 'Register';
 
 const Auth = () => {
   const navigation = useNavigation();
   const [activeScreen, setActiveScreen] = useState<AuthScreen>('Login');
+  const [errorForm, setErrorForm] = useState<string | null>(null);
   const screens: AuthScreen[] = ['Login', 'Register'];
   const buttonText = {
     Login: 'Sign in',
     Register: 'Sign up',
+  };
+  const url = {
+    Login: {url: 'auth/login', method: 'POST'},
+    Register: {url: 'users', method: 'POST'},
   };
 
   const formFields: Record<
@@ -109,10 +116,29 @@ const Auth = () => {
     formFields[activeScreen].map(field => [field.name, '']),
   ) as unknown as LoginFormData | ProfilFormData;
 
-  const handleSubmit = (values: LoginFormData | ProfilFormData) => {
+  const handleSubmit = async (values: LoginFormData | ProfilFormData) => {
     console.log('values', values);
+    const data = await FetchUtils({
+      url: url[activeScreen].url,
+      method: url[activeScreen].method,
+      dataObject: values,
+    });
+    if (data && data.statusCode) return setErrorForm('Something wrong happen');
+
+    if (data && data.accessToken) {
+      await AsyncStorage.setItem('token', data.accessToken);
+    }
+    console.log('data', data);
   };
 
+  useEffect(() => {
+    const fetchToken = async () => {
+      const token = await AsyncStorage.getItem('token');
+      console.log('token', token);
+    };
+
+    fetchToken();
+  }, []);
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView>
@@ -184,7 +210,9 @@ const Auth = () => {
                         autoCapitalize="none"
                       />
                       {typedTouched[field.name] && typedErrors[field.name] && (
-                        <Text>{typedErrors[field.name]}</Text>
+                        <Text style={styles.error}>
+                          {typedErrors[field.name]}
+                        </Text>
                       )}
                     </View>
                   );
@@ -200,6 +228,7 @@ const Auth = () => {
               </View>
             )}
           </Formik>
+          {errorForm && <Text style={styles.error}>{errorForm}</Text>}
         </View>
       </ScrollView>
     </SafeAreaView>
