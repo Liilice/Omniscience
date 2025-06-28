@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Tabs from './src/navigation/Tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 

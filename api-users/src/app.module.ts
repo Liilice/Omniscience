@@ -11,6 +11,7 @@ import { RoadmapsModule } from './roadmaps/roadmaps.module';
 import { Roadmap } from './roadmaps/entities/roadmap.entity';
 import { CoursesModule } from './courses/courses.module';
 import { Course } from './courses/entities/course.entity';
+import { Neos4jModule } from './neos4j/neos4j.module';
 dotenv.config();
 
 @Module({
@@ -23,7 +24,7 @@ dotenv.config();
     database: process.env.DB_DATABASE,
     entities: [User, Roadmap, Course],
     synchronize: true,
-  }), UsersModule, ConfigModule.forRoot(), AuthModule, RoadmapsModule, CoursesModule ],
+  }), UsersModule, ConfigModule.forRoot(), AuthModule, RoadmapsModule, CoursesModule, Neos4jModule ],
   controllers: [AppController],
   providers: [AppService],
 })

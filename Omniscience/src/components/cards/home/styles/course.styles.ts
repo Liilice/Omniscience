@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontFamily: Typo.Michroma_Regular,
-    fontSize: TypoSize.Header_xs,
+    fontSize: TypoSize.Header_xxs,
   },
   description: {
     fontFamily: Typo.IBMPlexMono_Regular,
