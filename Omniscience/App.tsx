@@ -1,6 +1,6 @@
 import React, {createContext, useEffect, useReducer} from 'react';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
-import {NavigationContainer} from '@react-navigation/native';
+import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import MainStack from './src/navigation/MainStack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // import SplashScreen from './src/assets/images/splash-screen.png';
@@ -40,7 +40,7 @@ export const AuthContext = createContext<{
 }>({userToken: null, signIn: () => {}, signOut: () => {}});
 
 const App = (): React.JSX.Element => {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, initialState);  
 
   useEffect(() => {
     const restoreToken = async () => {

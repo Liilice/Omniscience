@@ -18,18 +18,18 @@ import {FetchUtils} from '../../constants/fetchUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import { AuthContext } from '../../../App';
+import {AuthContext} from '../../../App';
 
 type AuthScreen = 'Login' | 'Register';
 
 type AuthScreenNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const Auth = () => {
-  const { signIn, userToken } = useContext(AuthContext);
+  const {signIn, userToken} = useContext(AuthContext);
   const navigation = useNavigation<AuthScreenNavigationProp>();
-  // const route = useRoute<RouteProp<RootStackParamList, 'Auth'>>();
-  // const redirectTo = route.params?.screen;
-  // const [isLoading, setIsLoading] = useState(true);
+  const route = useRoute<RouteProp<RootStackParamList, 'Auth'>>();
+  const redirectTo = route.params?.screen;
+  console.log("redirectTo ", redirectTo);
   const [activeScreen, setActiveScreen] = useState<AuthScreen>('Login');
   const [errorForm, setErrorForm] = useState<string | null>(null);
   const screens: AuthScreen[] = ['Login', 'Register'];
@@ -44,24 +44,13 @@ const Auth = () => {
 
   useEffect(() => {
     if (userToken) {
-      navigation.goBack();
+      if (redirectTo) {
+        navigation.navigate('Tabs', { screen: redirectTo });
+      } else {
+        navigation.goBack();
+      }
     }
   }, [userToken]);
-
-  // useEffect(() => {
-  //   const fetchToken = async () => {
-  //     const token = await AsyncStorage.getItem('token');
-  //     if (redirectTo && token) {
-  //       // navigation.navigate('Tabs', { screen: redirectTo });
-  //     }else {
-  //       setIsLoading(false);
-  //     }
-  //   };
-
-  //   fetchToken();
-  // }, [redirectTo]);
-
-  // if (isLoading) return null;
 
   const formFields: Record<
     AuthScreen,
@@ -156,10 +145,9 @@ const Auth = () => {
 
     if (data && data.accessToken) {
       signIn(data.accessToken);
-      navigation.goBack();
-      // if (redirectTo ) {
-      //   // navigation.navigate(redirectTo);
-      // }
+      if (redirectTo) {
+        navigation.navigate('Tabs', { screen: redirectTo });
+      }
     }
   };
 

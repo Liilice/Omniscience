@@ -5,7 +5,7 @@ export type RootStackParamList = {
   Roadmap: undefined;
   Profil: undefined;
   Tabs: { screen?: keyof TabParamList };
-  Auth: undefined;
+  Auth: { screen?: keyof TabParamList };
   Course: undefined;
 };
 

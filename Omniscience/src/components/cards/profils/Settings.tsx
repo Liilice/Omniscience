@@ -61,6 +61,7 @@ const Settings = () => {
           style={styles.logout}
           onPress={() => {
             signOut();
+            navigation.navigate("Home")
           }}>
           <LogoutSvg />
           <Text style={styles.elementText}>Log out</Text>
