@@ -38,8 +38,11 @@ const CourseCard = ({topics}: any) => {
             <UnsaveSvg
               onPress={() => {
                 if (!userToken) {
-                  navigation.navigate('Auth', {screen: "Roadmap"});
-                }else {
+                  navigation.navigate('Auth', {
+                    screen: 'Roadmap',
+                    item: topic.id.toString(),
+                  });
+                } else {
                   navigation.navigate('Roadmap');
                 }
               }}

@@ -15,7 +15,6 @@ import * as Yup from 'yup';
 import X from '../../assets/images/share/x.svg';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {FetchUtils} from '../../constants/fetchUtils';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {AuthContext} from '../../../App';
@@ -28,8 +27,10 @@ const Auth = () => {
   const {signIn, userToken} = useContext(AuthContext);
   const navigation = useNavigation<AuthScreenNavigationProp>();
   const route = useRoute<RouteProp<RootStackParamList, 'Auth'>>();
-  const redirectTo = route.params?.screen;
-  console.log("redirectTo ", redirectTo);
+  const {screen: redirectTo, item} = route.params ?? {};
+  console.log('redirectTo ', redirectTo);
+  console.log('item ', item);
+
   const [activeScreen, setActiveScreen] = useState<AuthScreen>('Login');
   const [errorForm, setErrorForm] = useState<string | null>(null);
   const screens: AuthScreen[] = ['Login', 'Register'];
@@ -45,7 +46,7 @@ const Auth = () => {
   useEffect(() => {
     if (userToken) {
       if (redirectTo) {
-        navigation.navigate('Tabs', { screen: redirectTo });
+        navigation.navigate('Tabs', {screen: redirectTo});
       } else {
         navigation.goBack();
       }
@@ -144,9 +145,26 @@ const Auth = () => {
     if (data && data.statusCode) return setErrorForm('Something wrong happen');
 
     if (data && data.accessToken) {
+      const token = data.accessToken;
       signIn(data.accessToken);
       if (redirectTo) {
-        navigation.navigate('Tabs', { screen: redirectTo });
+        if (item) {
+          try {
+            const bodyData = {
+              courseId: item,
+              saved: true,
+            };
+            await FetchUtils({
+              url: 'courses',
+              method: 'POST',
+              bearer: token,
+              dataObject: bodyData,
+            });
+          } catch (e) {
+            console.error('erreur', e);
+          }
+        }
+        navigation.navigate('Tabs', {screen: redirectTo});
       }
     }
   };
