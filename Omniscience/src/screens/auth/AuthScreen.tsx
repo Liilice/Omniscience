@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -13,14 +13,23 @@ import {LoginFormData, ProfilFormData} from '../../interface/Formik.interface';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
 import X from '../../assets/images/share/x.svg';
-import {useNavigation} from '@react-navigation/native';
+import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {FetchUtils} from '../../constants/fetchUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {RootStackParamList} from '../../type/AppScreen';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import { AuthContext } from '../../../App';
 
 type AuthScreen = 'Login' | 'Register';
 
+type AuthScreenNavigationProp = NativeStackNavigationProp<RootStackParamList>;
+
 const Auth = () => {
-  const navigation = useNavigation();
+  const { signIn, userToken } = useContext(AuthContext);
+  const navigation = useNavigation<AuthScreenNavigationProp>();
+  // const route = useRoute<RouteProp<RootStackParamList, 'Auth'>>();
+  // const redirectTo = route.params?.screen;
+  // const [isLoading, setIsLoading] = useState(true);
   const [activeScreen, setActiveScreen] = useState<AuthScreen>('Login');
   const [errorForm, setErrorForm] = useState<string | null>(null);
   const screens: AuthScreen[] = ['Login', 'Register'];
@@ -32,6 +41,27 @@ const Auth = () => {
     Login: {url: 'auth/login', method: 'POST'},
     Register: {url: 'users', method: 'POST'},
   };
+
+  useEffect(() => {
+    if (userToken) {
+      navigation.goBack();
+    }
+  }, [userToken]);
+
+  // useEffect(() => {
+  //   const fetchToken = async () => {
+  //     const token = await AsyncStorage.getItem('token');
+  //     if (redirectTo && token) {
+  //       // navigation.navigate('Tabs', { screen: redirectTo });
+  //     }else {
+  //       setIsLoading(false);
+  //     }
+  //   };
+
+  //   fetchToken();
+  // }, [redirectTo]);
+
+  // if (isLoading) return null;
 
   const formFields: Record<
     AuthScreen,
@@ -117,7 +147,6 @@ const Auth = () => {
   ) as unknown as LoginFormData | ProfilFormData;
 
   const handleSubmit = async (values: LoginFormData | ProfilFormData) => {
-    console.log('values', values);
     const data = await FetchUtils({
       url: url[activeScreen].url,
       method: url[activeScreen].method,
@@ -126,19 +155,14 @@ const Auth = () => {
     if (data && data.statusCode) return setErrorForm('Something wrong happen');
 
     if (data && data.accessToken) {
-      await AsyncStorage.setItem('token', data.accessToken);
+      signIn(data.accessToken);
+      navigation.goBack();
+      // if (redirectTo ) {
+      //   // navigation.navigate(redirectTo);
+      // }
     }
-    console.log('data', data);
   };
 
-  useEffect(() => {
-    const fetchToken = async () => {
-      const token = await AsyncStorage.getItem('token');
-      console.log('token', token);
-    };
-
-    fetchToken();
-  }, []);
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView>

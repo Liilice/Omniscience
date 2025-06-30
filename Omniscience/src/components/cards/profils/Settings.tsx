@@ -11,12 +11,15 @@ import DownloadSvg from '../../../assets/images/profil/download.svg';
 import TermeOfUseSvg from '../../../assets/images/profil/termsOfUse.svg';
 import PrivacySvg from '../../../assets/images/profil/privacy.svg';
 import ArrowSvg from '../../../assets/images/profil/arrow.svg';
-import { ProfilStackParamList } from '../../../type/ProfilScreen'; 
+import {ProfilStackParamList} from '../../../type/ProfilScreen';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
+import {useContext} from 'react';
+import {AuthContext} from '../../../../App';
 
 const Settings = () => {
   const navigation = useNavigation<StackNavigationProp<ProfilStackParamList>>();
+  const {signOut} = useContext(AuthContext);
 
   return (
     <View style={styles.container}>
@@ -54,7 +57,11 @@ const Settings = () => {
           </View>
           <ArrowSvg />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.logout}>
+        <TouchableOpacity
+          style={styles.logout}
+          onPress={() => {
+            signOut();
+          }}>
           <LogoutSvg />
           <Text style={styles.elementText}>Log out</Text>
         </TouchableOpacity>
