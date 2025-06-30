@@ -16,7 +16,7 @@ const Index = () => {
     };
 
     fetchData();
-  }, [topics]);
+  }, []);
 
   return (
     <SafeAreaView>

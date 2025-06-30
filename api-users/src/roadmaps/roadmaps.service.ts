@@ -33,6 +33,24 @@ export class RoadmapsService {
     });
   }
 
+  async findOneByUserProfil(id: string): Promise<Roadmap> {
+    return await this.roadmapRepository.findOneOrFail({
+      where: {
+        user: { id },
+      },
+      relations: ['user'],
+    });
+  }
+
+  async findOneByUserCourse(id: string): Promise<Roadmap> {
+    return await this.roadmapRepository.findOneOrFail({
+      where: {
+        user: { id },
+      },
+      relations: ['courses'],
+    });
+  }
+
   async remove(id: number): Promise<void> {
     await this.roadmapRepository.delete(id);
   }

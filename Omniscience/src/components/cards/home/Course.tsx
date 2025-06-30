@@ -19,10 +19,7 @@ const CourseCard = ({topics}: any) => {
   const {userToken} = useContext(AuthContext);
 
   const saveCourse = async (item: string) => {
-    console.log('item', item);
     if (userToken) {
-      console.log('userToken', userToken);
-
       try {
         const bodyData = {
           courseId: item,
@@ -35,8 +32,6 @@ const CourseCard = ({topics}: any) => {
           dataObject: bodyData,
         });
         if (data.data) {
-          console.log('data.data', data.data);
-
           navigation.navigate('Roadmap');
         }
       } catch (e) {
