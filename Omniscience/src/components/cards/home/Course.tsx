@@ -10,12 +10,40 @@ import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import type {RootStackParamList} from '../../../type/AppScreen';
 import {useContext} from 'react';
 import {AuthContext} from '../../../../App';
+import {FetchUtils} from '../../../constants/fetchUtils';
 
 const CourseCard = ({topics}: any) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const {userToken} = useContext(AuthContext);
+
+  const saveCourse = async (item: string) => {
+    console.log('item', item);
+    if (userToken) {
+      console.log('userToken', userToken);
+
+      try {
+        const bodyData = {
+          courseId: item,
+          saved: true,
+        };
+        const data = await FetchUtils({
+          url: 'courses',
+          method: 'POST',
+          bearer: userToken,
+          dataObject: bodyData,
+        });
+        if (data.data) {
+          console.log('data.data', data.data);
+
+          navigation.navigate('Roadmap');
+        }
+      } catch (e) {
+        console.error('erreur', e);
+      }
+    }
+  };
 
   return (
     topics &&
@@ -43,7 +71,7 @@ const CourseCard = ({topics}: any) => {
                     item: topic.id.toString(),
                   });
                 } else {
-                  navigation.navigate('Roadmap');
+                  saveCourse(topic.id.toString());
                 }
               }}
             />
