@@ -1,6 +1,6 @@
 import {View} from 'react-native';
 
-const List = () => {
+const List = (course:any) => {
   return <View></View>;
 };
 

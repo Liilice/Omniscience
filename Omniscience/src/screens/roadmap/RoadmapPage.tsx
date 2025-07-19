@@ -3,6 +3,7 @@ import {Text, View, ScrollView} from 'react-native';
 import {useContext, useEffect, useState} from 'react';
 import {AuthContext} from '../../../App';
 import {FetchUtils} from '../../constants/fetchUtils';
+import List from '../../components/cards/roadmap/List';
 
 const RoadmapPage = () => {
   const {userToken} = useContext(AuthContext);
@@ -26,9 +27,7 @@ const RoadmapPage = () => {
   return (
     <SafeAreaView>
       <ScrollView>
-        <View>
-          <Text>azertyuiop</Text>
-        </View>
+        <List course={topicsList}/>
       </ScrollView>
     </SafeAreaView>
   );
