@@ -5,65 +5,83 @@ import SeeCourseSvg from '../../../assets/images/share/seeCourse.svg';
 import SaveSvg from '../../../assets/images/share/save.svg';
 import UnsaveSvg from '../../../assets/images/home/unsave.svg';
 import styles from './styles/course.styles';
+import {useNavigation} from '@react-navigation/native';
+import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import type {RootStackParamList} from '../../../type/AppScreen';
+import {useContext} from 'react';
+import {AuthContext} from '../../../../App';
+import {FetchUtils} from '../../../constants/fetchUtils';
 
-const CourseCard = () => {
-  const courses = [
-    {
-      Overview: {
-        Title: 'Natural Sciences',
-        Description:
-          'A comprehensive course introducing Natural Sciences, covering its definition, key principles, history, modern applications, and real-world problem-solving.',
-        'Learning Objectives': [
-          'Understand the scope, core concepts, and significance of Natural Sciences',
-          'Learn key scientific methods',
-          'Explore real-world case studies',
-          'Evaluate scientific challenges.',
-        ],
-      },
-    },
-    {
-      Overview: {
-        Title: 'Physics',
-        Description:
-          'A comprehensive course introducing Physics, covering its definition, key principles, history, modern applications, and real-world problem-solving.',
-        'Learning Objectives': [
-          'Understand the scope, core concepts, and significance of Natural Sciences',
-          'Learn key scientific methods',
-          'Explore real-world case studies',
-          'Evaluate scientific challenges.',
-        ],
-      },
-    },
-  ];
-  return courses.map((course, index) => {
-    return (
-      <View style={styles.container} key={`course ${index}`}>
+const CourseCard = ({topics}: any) => {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+  const {userToken} = useContext(AuthContext);
+
+  const saveCourse = async (item: string) => {
+    if (userToken) {
+      try {
+        const bodyData = {
+          courseId: item,
+          saved: true,
+        };
+        const data = await FetchUtils({
+          url: 'courses',
+          method: 'POST',
+          bearer: userToken,
+          dataObject: bodyData,
+        });
+        if (data.data) {
+          navigation.navigate('Roadmap');
+        }
+      } catch (e) {
+        console.error('erreur', e);
+      }
+    }
+  };
+
+  return (
+    topics &&
+    topics.map((topic: any) => (
+      <View style={styles.container} key={`course-${topic.id}`}>
         <View style={styles.titleContainer}>
           <AdnSvg />
           <View style={styles.title}>
-            <Text style={styles.titleText}>Natural Sciences</Text>
+            <Text style={styles.titleText}>{topic.title}</Text>
           </View>
         </View>
 
-        <Text style={styles.description}>
-          A comprehensive course introducing Physics, covering its definition,
-          key principles, history, modern applications, and real-world
-          problem-solving.
-        </Text>
+        <Text style={styles.description}>{topic.summary}</Text>
+
         <View style={styles.buttonContainer}>
           <TouchableOpacity style={styles.buttonElement}>
             <ThreeSvg />
           </TouchableOpacity>
           <TouchableOpacity style={styles.buttonElement}>
-            <UnsaveSvg />
+            <UnsaveSvg
+              onPress={() => {
+                if (!userToken) {
+                  navigation.navigate('Auth', {
+                    screen: 'Roadmap',
+                    item: topic.id.toString(),
+                  });
+                } else {
+                  saveCourse(topic.id.toString());
+                }
+              }}
+            />
           </TouchableOpacity>
           <TouchableOpacity style={styles.buttonElement}>
-            <SeeCourseSvg />
+            <SeeCourseSvg
+              onPress={() => {
+                navigation.navigate('Course');
+              }}
+            />
           </TouchableOpacity>
         </View>
       </View>
-    );
-  });
+    ))
+  );
 };
 
 export default CourseCard;

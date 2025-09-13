@@ -9,6 +9,8 @@ import {
   UseGuards,
   Req,
   NotFoundException,
+  HttpStatus,
+  HttpCode,
 } from '@nestjs/common';
 import { CoursesService } from './courses.service';
 import { CreateCourseDto } from './dto/create-course.dto';
@@ -46,9 +48,14 @@ export class CoursesController {
     summary: 'Create a user course',
   })
   @Post()
-  create(@Body() createCourseDto: CreateCourseDto, @Req() req: any) {
+  @HttpCode(HttpStatus.CREATED)
+  async create(@Body() createCourseDto: CreateCourseDto, @Req() req: any) {
     const userUid = req.user.sub;
-    return this.coursesService.create(createCourseDto, userUid);
+    const course = await this.coursesService.create(createCourseDto, userUid);
+    return {
+      statusCode: HttpStatus.CREATED,
+      data: course,
+    };
   }
 
   @ApiOperation({
@@ -56,7 +63,11 @@ export class CoursesController {
     summary: 'Patch a user course',
   })
   @Patch(':id')
-  update(@Param('id') id: number, @Body() updateCourseDto: UpdateCourseDto, @Req() req: any) {
+  update(
+    @Param('id') id: number,
+    @Body() updateCourseDto: UpdateCourseDto,
+    @Req() req: any,
+  ) {
     const userUid = req.user.sub;
     return this.coursesService.update(+id, updateCourseDto, userUid);
   }
@@ -69,5 +80,5 @@ export class CoursesController {
   remove(@Param('id') id: number, @Req() req: any) {
     const userUid = req.user.sub;
     return this.coursesService.remove(+id, userUid);
-  } 
+  }
 }

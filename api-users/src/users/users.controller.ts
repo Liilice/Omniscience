@@ -1,16 +1,53 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  NotFoundException,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import { EntityNotFoundError } from 'typeorm';
+import { RoadmapsService } from 'src/roadmaps/roadmaps.service';
+import { AuthGuard } from 'src/auth/auth.guard';
+import { Neos4jService } from 'src/neos4j/neos4j.service';
 
 @ApiTags('👯‍♀️ User API ')
 @Controller('users')
 export class UsersController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly roadmapService: RoadmapsService,
+    private readonly neo4jService: Neos4jService,
+  ) {}
 
-  @ApiOperation({description:'List users', summary:'Fetch a list of users'})
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
+  @ApiOperation({
+    description: 'Get user roadmap',
+    summary: 'Get user roadmap',
+  })
+  @Get('courses')
+  async getCourses(@Req() req: any) {
+    const userUid = req.user.sub;
+    const coursesData = await this.roadmapService.findOneByUserCourse(userUid);
+    const courseIDS = coursesData.courses.map((course: any) => course.courseId);
+    return this.neo4jService.findTopicById(courseIDS);
+  }
+
+  @ApiOperation({ description: 'List users', summary: 'Fetch a list of users' })
   @Get()
   findAll() {
     return this.usersService.findAll();
@@ -51,9 +88,9 @@ export class UsersController {
   remove(@Param('id') id: string) {
     try {
       return this.usersService.remove(id);
-    } catch (exception){
-      if (exception instanceof EntityNotFoundError){
-        throw new NotFoundException(`No user with id ${id}`)
+    } catch (exception) {
+      if (exception instanceof EntityNotFoundError) {
+        throw new NotFoundException(`No user with id ${id}`);
       }
       throw exception;
     }

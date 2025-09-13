@@ -1,4 +1,5 @@
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {RootStackParamList} from './AppScreen';
 
 export type ProfilStackParamList = {
   ProfilPage: undefined;
@@ -7,6 +8,7 @@ export type ProfilStackParamList = {
   History: undefined;
   Download: undefined;
   TermsOfUse: undefined;
+  Home: undefined;
 };
 
 export type ProfilPageScreenProps = NativeStackScreenProps<
@@ -32,4 +34,8 @@ export type DownloadScreenProps = NativeStackScreenProps<
 export type TermsOfUseScreenProps = NativeStackScreenProps<
   ProfilStackParamList,
   'TermsOfUse'
+>;
+export type HomeScreenProps = NativeStackScreenProps<
+  RootStackParamList,
+  'Home'
 >;

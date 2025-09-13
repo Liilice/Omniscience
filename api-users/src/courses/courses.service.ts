@@ -58,7 +58,7 @@ export class CoursesService {
     userRoadmap.courses = [...(userRoadmap.courses || []), courseSaved];
 
     await this.roadmapRepository.save(userRoadmap);
-
+    
     return courseSaved;
   }
 

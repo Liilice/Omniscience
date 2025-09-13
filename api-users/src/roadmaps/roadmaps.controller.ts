@@ -4,12 +4,14 @@ import {
   Param,
   Delete,
   UseGuards,
+  Req,
 } from '@nestjs/common';
 import { RoadmapsService } from './roadmaps.service';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AuthGuard } from 'src/auth/auth.guard';
 
-// @UseGuards(AuthGuard)
+@UseGuards(AuthGuard)
+@ApiBearerAuth('access-token')
 @Controller('roadmaps')
 export class RoadmapsController {
   constructor(private readonly roadmapsService: RoadmapsService) {}

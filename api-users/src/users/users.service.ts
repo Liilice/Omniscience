@@ -6,6 +6,7 @@ import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class UsersService {
@@ -14,6 +15,7 @@ export class UsersService {
     private userRepository: Repository<User>,
     @InjectRepository(Roadmap)
     private roadmapRepository: Repository<Roadmap>,
+    private jwtService: JwtService,
   ) {}
 
   private async hashPassword(password: string): Promise<string> {
@@ -33,7 +35,9 @@ export class UsersService {
     return await this.userRepository.findOneByOrFail({ email });
   }
 
-  async create(createUserDto: CreateUserDto): Promise<Omit<User, 'password'>> {
+  async create(
+    createUserDto: CreateUserDto,
+  ): Promise<Omit<User, 'password'> | any> {
     const existingUser = await this.userRepository.findOneBy({
       email: createUserDto.email.toLowerCase(),
     });
@@ -52,13 +56,22 @@ export class UsersService {
 
     const roadmap = this.roadmapRepository.create({
       user: savedUser,
-      courses: [], 
+      courses: [],
     });
     await this.roadmapRepository.save(roadmap);
 
     const { password, ...userData } = savedUser;
 
-    return userData;
+    const payload = { sub: userData.id, email: userData.email };
+    const accessToken = await this.jwtService.signAsync(payload, {
+      secret: process.env.JWT_SECRET,
+      expiresIn: '15m',
+    });
+    const refreshToken = {
+      secret: process.env.JWT_REFRESH_SECRET,
+      expiresIn: '7d',
+    };
+    return { accessToken, refreshToken };
   }
 
   async update(
@@ -94,7 +107,7 @@ export class UsersService {
       },
       relations: ['user', 'courses'],
     });
-    await this.roadmapRepository.delete(roadmap.id)
+    await this.roadmapRepository.delete(roadmap.id);
     await this.userRepository.findOneByOrFail({ id });
     await this.userRepository.delete(id);
   }
