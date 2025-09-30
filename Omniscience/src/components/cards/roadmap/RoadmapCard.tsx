@@ -4,12 +4,19 @@ import styles from './style/roadmapCard.styles';
 import SaveSvg from '../../../assets/images/share/save.svg';
 import SeeCourseSvg from '../../../assets/images/share/seeCourse.svg';
 import {Typo, TypoSize} from '../../../constants/constant';
+import {useNavigation} from '@react-navigation/native';
+import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import type {RootStackParamList} from '../../../type/AppScreen';
 
-const RoadmapCard = ({course, total}: any) => {
-  useEffect(() => {
-    console.log('total', total);
-    console.log('RoadmapCard', course);
-  }, []);
+type props = {
+  course: any;
+  total: number;
+};
+
+const RoadmapCard = ({course, total}: props) => {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
   return (
     <View
       style={[
@@ -36,7 +43,11 @@ const RoadmapCard = ({course, total}: any) => {
         <Text style={{fontFamily: Typo.IBMPlexMono_Regular, fontWeight: '700'}}>
           {course.position}
         </Text>
-        <SeeCourseSvg />
+        <SeeCourseSvg
+          onPress={() => {
+            navigation.navigate('Course', {courseId : course.id});
+          }}
+        />
       </View>
       <View
         style={[

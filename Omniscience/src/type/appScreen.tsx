@@ -6,7 +6,7 @@ export type RootStackParamList = {
   Profil: undefined;
   Tabs: {screen?: keyof TabParamList};
   Auth: {screen?: keyof TabParamList; item?: string};
-  Course: undefined;
+  Course: {courseId: number};
 };
 
 export type TabParamList = {

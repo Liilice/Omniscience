@@ -1,9 +1,11 @@
-import {FlatList, Text, Touchable, TouchableOpacity, View} from 'react-native';
+import {FlatList, Text, TouchableOpacity, View} from 'react-native';
 import AdnSvg from '../../../assets/images/share/adn48.svg';
 import SixDot from '../../../assets/images/roadmap/six-dot.svg';
 import SaveSvg from '../../../assets/images/share/save.svg';
 import SeeCourseSvg from '../../../assets/images/share/seeCourse.svg';
-
+import {useNavigation} from '@react-navigation/native';
+import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import type {RootStackParamList} from '../../../type/AppScreen';
 import styles from './style/list.styles';
 import {useEffect} from 'react';
 
@@ -13,9 +15,8 @@ const state = {
   TO_DO: 'To do',
 };
 const List = (courses: any) => {
-  useEffect(() => {
-    console.log('course', courses);
-  }, []);
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const renderItem = ({item}: any) => {
     return (
@@ -32,7 +33,11 @@ const List = (courses: any) => {
             {item.state}
           </Text>
           <SaveSvg />
-          <SeeCourseSvg />
+          <SeeCourseSvg
+            onPress={() => {
+              navigation.navigate('Course', {courseId: item.id});
+            }}
+          />
         </View>
       </View>
     );

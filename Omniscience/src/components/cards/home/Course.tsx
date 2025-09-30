@@ -74,7 +74,7 @@ const CourseCard = ({topics}: any) => {
           <TouchableOpacity style={styles.buttonElement}>
             <SeeCourseSvg
               onPress={() => {
-                navigation.navigate('Course');
+                navigation.navigate('Course', {courseId: topic.id});
               }}
             />
           </TouchableOpacity>
