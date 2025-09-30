@@ -51,7 +51,6 @@ export class UsersController {
       );
       return { ...item, courseTitle: courseDonnes.title };
     });
-    console.log('newData', newData);
     return newData;
   }
 
