@@ -28,7 +28,7 @@ export class AuthService {
       const payload = { sub: user.id, email: user.email };
       const accessToken = await this.jwtService.signAsync(payload, {
         secret: process.env.JWT_SECRET,
-        expiresIn: '15m',
+        // expiresIn: '15m',
       });
       const refreshToken = {
         secret: process.env.JWT_REFRESH_SECRET,

@@ -4,6 +4,7 @@ import {useContext, useEffect, useState} from 'react';
 import {AuthContext} from '../../../App';
 import {FetchUtils} from '../../constants/fetchUtils';
 import List from '../../components/cards/roadmap/List';
+import RoadmapMap from '../../components/cards/roadmap/RoadmapMap';
 
 const RoadmapPage = () => {
   const {userToken} = useContext(AuthContext);
@@ -16,8 +17,9 @@ const RoadmapPage = () => {
         method: 'GET',
         bearer: userToken,
       });
-      if(data) {
-        setTopicsList(data)
+      if (data) {
+        console.log('data', data);
+        setTopicsList(data);
       }
     };
 
@@ -27,7 +29,8 @@ const RoadmapPage = () => {
   return (
     <SafeAreaView>
       <ScrollView>
-        <List course={topicsList}/>
+        <List course={topicsList} />
+        <RoadmapMap course={topicsList} />
       </ScrollView>
     </SafeAreaView>
   );

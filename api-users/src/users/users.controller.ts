@@ -44,7 +44,15 @@ export class UsersController {
     const userUid = req.user.sub;
     const coursesData = await this.roadmapService.findOneByUserCourse(userUid);
     const courseIDS = coursesData.courses.map((course: any) => course.courseId);
-    return this.neo4jService.findTopicById(courseIDS);
+    const topicDatas = this.neo4jService.findTopicById(courseIDS);
+    const newData = coursesData.courses.map((item) => {
+      const courseDonnes = topicDatas.find(
+        (topic) => topic.id === Number(item.courseId),
+      );
+      return { ...item, courseTitle: courseDonnes.title };
+    });
+    console.log('newData', newData);
+    return newData;
   }
 
   @ApiOperation({ description: 'List users', summary: 'Fetch a list of users' })
