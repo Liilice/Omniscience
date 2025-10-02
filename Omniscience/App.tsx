@@ -3,7 +3,7 @@ import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {NavigationContainer, useNavigation} from '@react-navigation/native';
 import MainStack from './src/navigation/MainStack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-// import SplashScreen from './src/assets/images/splash-screen.png';
+// import SplashScreen from './src/assets/images/background.jpg';
 
 type State = {
   isLoading: boolean;

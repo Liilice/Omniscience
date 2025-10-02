@@ -24,11 +24,12 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontFamily: Typo.Michroma_Regular,
-    fontSize: TypoSize.Header_xxs,
+    fontSize: TypoSize.Header_xs,
+    textAlign: 'center',
   },
   description: {
     fontFamily: Typo.IBMPlexMono_Regular,
-    fontSize: TypoSize.Paragraphe_xxs,
+    fontSize: TypoSize.Paragraphe_s,
     textAlign: 'center',
   },
   buttonContainer: {
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
   },
   buttonElement: {
     margin: 10,
-  }
+  },
 });
 
 export default styles;

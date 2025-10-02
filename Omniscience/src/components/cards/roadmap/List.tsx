@@ -25,11 +25,18 @@ const List = (courses: any) => {
           <SixDot />
         </TouchableOpacity>
         <View style={[styles.flexRow, styles.listContainer]}>
-          <Text style={[styles.fontMichroma]}>{item.position}</Text>
-          <Text style={[styles.courseTitle, styles.fontMichroma]}>
+          <Text style={[styles.fontMichroma, styles.sizeParagraphe_s]}>
+            {item.position}
+          </Text>
+          <Text
+            style={[
+              styles.courseTitle,
+              styles.fontMichroma,
+              styles.sizeParagraphe_s,
+            ]}>
             {item.courseTitle}
           </Text>
-          <Text style={[styles.fontMichroma, {fontSize: 12}]}>
+          <Text style={[styles.fontMichroma, styles.sizeParagraphe_s]}>
             {item.state}
           </Text>
           <SaveSvg />

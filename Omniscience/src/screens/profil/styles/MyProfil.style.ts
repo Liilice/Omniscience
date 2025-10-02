@@ -14,16 +14,16 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: Typo.Michroma_Regular,
     textAlign: 'center',
-    fontSize: TypoSize.Header_md,
+    fontSize: TypoSize.Header_m,
   },
   label: {
     fontFamily: Typo.IBMPlexMono_Regular,
-    fontSize: TypoSize.Paragraphe_xs,
+    fontSize: TypoSize.Paragraphe_m,
     marginBottom: 5,
   },
   input: {
     fontFamily: Typo.IBMPlexMono_Regular,
-    fontSize: TypoSize.Paragraphe_xs,
+    fontSize: TypoSize.Paragraphe_m,
     backgroundColor: Colors.Neutral_light_gray,
     borderRadius: 5,
     marginBottom: 20,
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: Typo.IBMPlexMono_Regular,
-    fontSize: TypoSize.Paragraphe_xs,
+    fontSize: TypoSize.Paragraphe_m,
     color: 'white',
     padding: 15,
     textAlign: 'center',

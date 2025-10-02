@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     marginBottom: 15,
-    fontSize: TypoSize.Header_xxs,
+    fontSize: TypoSize.Header_s,
   },
 });
 

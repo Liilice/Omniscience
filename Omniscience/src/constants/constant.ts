@@ -10,14 +10,21 @@ export const Colors = {
 };
 
 export const TypoSize = {
-  Header_xl : 48,
-  Header_md : 36,
-  Header_xs : 24,
-  Header_xxs : 20,
-  Paragraphe_xl : 36,
-  Paragraphe_md : 24,
-  Paragraphe_xs : 16,
-  Paragraphe_xxs : 12
+  Header_xl : 26,
+  Header_l : 24,
+  Header_m : 22,
+  Header_s : 20,
+  Header_xs : 18,
+  Header_xxs : 16,
+
+  Paragraphe_xl : 18,
+  Paragraphe_l : 16,
+  Paragraphe_lm: 15,
+  Paragraphe_m : 14,
+  Paragraphe_ms : 13,
+  Paragraphe_s : 12,
+  Paragraphe_xs : 10
+
 }
 
 export const Typo = {

@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   },
   tab: {
     fontFamily: Typo.Michroma_Regular,
-    fontSize: TypoSize.Header_xs,
+    fontSize: TypoSize.Header_s,
     textAlign: 'center',
   },
   activeTab: {
@@ -39,12 +39,12 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: Typo.IBMPlexMono_Regular,
-    fontSize: TypoSize.Paragraphe_xs,
+    fontSize: TypoSize.Paragraphe_m,
     marginBottom: 5,
   },
   input: {
     fontFamily: Typo.IBMPlexMono_Regular,
-    fontSize: TypoSize.Paragraphe_xs,
+    fontSize: TypoSize.Paragraphe_m,
     backgroundColor: Colors.Neutral_light_gray,
     borderRadius: 5,
     marginBottom: 20,
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: Typo.IBMPlexMono_Regular,
-    fontSize: TypoSize.Paragraphe_xs,
+    fontSize: TypoSize.Paragraphe_m,
     color: 'white',
     padding: 15,
     textAlign: 'center',

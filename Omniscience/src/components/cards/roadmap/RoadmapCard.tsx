@@ -30,7 +30,7 @@ const RoadmapCard = ({course, total}: props) => {
       <Text style={[styles.fontMichroma, styles.courseTitle]}>
         {course.courseTitle}
       </Text>
-      <Text style={[styles.fontMichroma, {fontSize: TypoSize.Paragraphe_xxs}]}>
+      <Text style={[styles.fontMichroma, {fontSize: TypoSize.Paragraphe_m}]}>
         {course.state}
       </Text>
       <Text style={styles.percentText}>{course.percent * 100} %</Text>

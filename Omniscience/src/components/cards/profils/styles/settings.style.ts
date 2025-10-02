@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontFamily: Typo.Michroma_Regular,
-    fontSize: TypoSize.Paragraphe_xxs,
+    fontSize: TypoSize.Paragraphe_m,
   },
   infoContainer: {
     backgroundColor: Colors.Neutral_light_gray,
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     borderBottomColor: "#4B3E4D33"
   },
   elementText: {
-    fontSize : TypoSize.Paragraphe_xs,
+    fontSize : TypoSize.Paragraphe_m,
     fontFamily : Typo.IBMPlexMono_Regular, 
     marginLeft : 15,
   }
