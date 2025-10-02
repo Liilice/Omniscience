@@ -1,5 +1,5 @@
-import {useEffect, useState} from 'react';
-import {Text, View, TouchableOpacity} from 'react-native';
+import {useEffect, useState, useRef} from 'react';
+import {Text, View, TouchableOpacity, ScrollView} from 'react-native';
 import styles from './styles/data.styles';
 import ContentPage from './ContentPage';
 
@@ -8,6 +8,8 @@ type courseData = {};
 const DataBlock = ({data, isVisible, setIsVisible}: any) => {
   const [tableOfContent, setTableOfContent] =
     useState<Record<string, string[]>>();
+
+  const scrollYRef = useRef(0);
 
   useEffect(() => {
     if (!data) {
@@ -27,14 +29,26 @@ const DataBlock = ({data, isVisible, setIsVisible}: any) => {
     };
 
     getContentTable(data);
-  }, [data]);
+  }, [data, scrollYRef]);
+
+  const handleScroll = (event: any) => {
+    const y = event.nativeEvent.contentOffset.y;
+    scrollYRef.current = y;
+  };
 
   return (
-    <View>
+    <ScrollView
+      onScroll={handleScroll}
+      scrollEventThrottle={16}
+      scrollEnabled={isVisible ? false : true}
+      // style={{backgroundColor: "#4B3E4D"}}
+      >
+
       <ContentPage
         tableOfContent={tableOfContent}
         isVisible={isVisible}
         setIsVisible={setIsVisible}
+        currentOffset={scrollYRef.current}
       />
       {data && (
         <View style={styles.container}>
@@ -64,7 +78,7 @@ const DataBlock = ({data, isVisible, setIsVisible}: any) => {
           <Text style={styles.content}>{data.summary}</Text>
         </View>
       )}
-    </View>
+    </ScrollView>
   );
 };
 

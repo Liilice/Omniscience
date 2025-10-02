@@ -1,12 +1,22 @@
 import {View, Text, ScrollView, Pressable} from 'react-native';
 import X from '../../assets/images/share/x.svg';
 import styles from './styles/contentPage.styles';
+import {useEffect} from 'react';
 
-const ContentPage = ({tableOfContent, isVisible, setIsVisible}: any) => {
+const ContentPage = ({
+  tableOfContent,
+  isVisible,
+  setIsVisible,
+  currentOffset,
+}: any) => {
   if (!isVisible) return null;
 
+  useEffect(() => {
+    console.log('currentOffset', currentOffset);
+  }, [currentOffset]);
+
   return (
-    <View style={[styles.container]}>
+    <View style={[styles.container, {top: currentOffset}]}>
       <ScrollView style={styles.tableContainer}>
         <Text style={[styles.summary, styles.fontMichroma]}>
           Table of content

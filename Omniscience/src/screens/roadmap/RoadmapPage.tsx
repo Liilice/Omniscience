@@ -18,18 +18,18 @@ const RoadmapPage = () => {
         bearer: userToken,
       });
       if (data) {
-        console.log('data', data);
         setTopicsList(data);
       }
     };
 
     getUserTopics();
-  }, []);
+  }, [topicsList]);
+
 
   return (
     <SafeAreaView>
       <ScrollView>
-        <List course={topicsList} />
+        <List course={topicsList} setTopicsList={setTopicsList}/>
         <RoadmapMap course={topicsList} />
       </ScrollView>
     </SafeAreaView>

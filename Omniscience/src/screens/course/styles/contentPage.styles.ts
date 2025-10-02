@@ -4,7 +4,6 @@ import {Colors, Typo, TypoSize} from '../../../constants/constant';
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    // top: 0,
     zIndex: 1000,
     left: 0,
     height: 'auto',

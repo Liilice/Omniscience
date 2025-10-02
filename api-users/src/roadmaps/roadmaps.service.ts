@@ -48,6 +48,11 @@ export class RoadmapsService {
         user: { id },
       },
       relations: ['courses'],
+      order: {
+        courses: {
+          position: 'ASC',
+        },
+      },
     });
   }
 

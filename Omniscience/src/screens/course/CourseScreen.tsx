@@ -91,9 +91,7 @@ const Course = () => {
           </TouchableOpacity>
         )}
       </View>
-      <ScrollView scrollEnabled={isVisible ? false : true}>
-        {component[activeTabs]}
-      </ScrollView>
+      {component[activeTabs]}
     </SafeAreaView>
   );
 };

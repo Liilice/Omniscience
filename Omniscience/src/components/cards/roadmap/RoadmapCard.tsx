@@ -17,6 +17,9 @@ const RoadmapCard = ({course, total}: props) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
+  useEffect(() => {
+    console.log('course', course);
+  }, []);
   return (
     <View
       style={[
@@ -25,7 +28,7 @@ const RoadmapCard = ({course, total}: props) => {
       ]}
       key={course.courseTitle}>
       <TouchableOpacity style={styles.saveSvg}>
-        <SaveSvg />
+        {course.saved ? <SaveSvg /> : <SaveSvg />}
       </TouchableOpacity>
       <Text style={[styles.fontMichroma, styles.courseTitle]}>
         {course.courseTitle}
@@ -45,7 +48,7 @@ const RoadmapCard = ({course, total}: props) => {
         </Text>
         <SeeCourseSvg
           onPress={() => {
-            navigation.navigate('Course', {courseId : course.id});
+            navigation.navigate('Course', {courseId: course.id});
           }}
         />
       </View>

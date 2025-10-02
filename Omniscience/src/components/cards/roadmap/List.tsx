@@ -2,6 +2,7 @@ import {FlatList, Text, TouchableOpacity, View} from 'react-native';
 import AdnSvg from '../../../assets/images/share/adn48.svg';
 import SixDot from '../../../assets/images/roadmap/six-dot.svg';
 import SaveSvg from '../../../assets/images/share/save.svg';
+import UnSavedSvg from '../../../assets/images/share/save-white.svg';
 import SeeCourseSvg from '../../../assets/images/share/seeCourse.svg';
 import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
@@ -14,7 +15,30 @@ const state = {
   COMPLETED: 'Completed',
   TO_DO: 'To do',
 };
+
+const STATE_LABELS = {
+  IN_PROGRESS: 'In progress',
+  COMPLETED: 'Completed',
+  TO_DO: 'To do',
+} as const;
+
+type Course = {
+  id: number;
+  courseId: string;
+  courseTitle: string;
+  lastUpdated: string;
+  percent: number;
+  position: number;
+  registrationDate: string;
+  saved: boolean;
+  state: CourseState;
+};
+type CourseState = keyof typeof STATE_LABELS;
+
 const List = (courses: any) => {
+  useEffect(() => {
+    console.log(courses.course);
+  }, []);
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -36,10 +60,13 @@ const List = (courses: any) => {
             ]}>
             {item.courseTitle}
           </Text>
-          <Text style={[styles.fontMichroma, styles.sizeParagraphe_s]}>
+          <Text style={[styles.fontMichroma, {fontSize: 10}]}>
+            {/* {STATE_LABELS[item.state]} */}
             {item.state}
           </Text>
-          <SaveSvg />
+          <TouchableOpacity>
+            {item.saved ? <SaveSvg /> : <UnSavedSvg />}
+          </TouchableOpacity>
           <SeeCourseSvg
             onPress={() => {
               navigation.navigate('Course', {courseId: item.id});
