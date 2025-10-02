@@ -1,81 +1,160 @@
-import {useEffect, useState, useRef} from 'react';
-import {Text, View, TouchableOpacity, ScrollView} from 'react-native';
+import {useEffect, useMemo, useRef, useState, useCallback} from 'react';
+import {
+  Text,
+  View,
+  ScrollView,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from 'react-native';
 import styles from './styles/data.styles';
 import ContentPage from './ContentPage';
 
-type courseData = {};
+const SUMMARY_ID = 'summary';
 
 const DataBlock = ({data, isVisible, setIsVisible}: any) => {
   const [tableOfContent, setTableOfContent] =
-    useState<Record<string, string[]>>();
+    useState<
+      Record<string, {id: string; sections: {id: string; title: string}[]}>
+    >();
+  const [currentOffset, setCurrentOffset] = useState(0);
 
-  const scrollYRef = useRef(0);
+  const [chapterY, setChapterY] = useState<Record<string, number>>({});
+  const [sectionRelY, setSectionRelY] = useState<
+    Record<string, {parentId: string; yRel: number}>
+  >({});
+  const [positions, setPositions] = useState<Record<string, number>>({});
+
+  const scrollRef = useRef<ScrollView>(null);
+
+  const course = useMemo(() => {
+    if (!data) return undefined;
+    return {
+      ...data,
+      chapters:
+        data.chapters?.map((ch: any) => {
+          const chId = ch.chapter_title;
+          return {
+            ...ch,
+            id: chId,
+            sections:
+              ch.sections?.map((sec: any) => ({
+                ...sec,
+                id: sec.section_title,
+              })) ?? [],
+          };
+        }) ?? [],
+    };
+  }, [data]);
 
   useEffect(() => {
-    if (!data) {
-      return;
-    }
-    const getContentTable = (course: any) => {
-      const tmp: Record<string, string[]> = {};
+    if (!course) return;
+    const toc: Record<
+      string,
+      {id: string; sections: {id: string; title: string}[]}
+    > = {};
+    course.chapters.forEach((ch: any) => {
+      toc[ch.chapter_title] = {
+        id: ch.id,
+        sections: (ch.sections ?? []).map((s: any) => ({
+          id: s.id,
+          title: s.section_title,
+        })),
+      };
+    });
+    toc['Summary'] = {id: SUMMARY_ID, sections: []};
+    setTableOfContent(toc);
+  }, [course]);
 
-      course.chapters.forEach((item: any) => {
-        const subPart: string[] = [];
-        item.sections.forEach((section: any) => {
-          subPart.push(section.section_title);
-        });
-        tmp[item.chapter_title] = subPart;
+  useEffect(() => {
+    const next: Record<string, number> = {...chapterY};
+    Object.entries(sectionRelY).forEach(([secId, {parentId, yRel}]) => {
+      const yParent = chapterY[parentId];
+      if (yParent != null) next[secId] = yParent + yRel;
+    });
+    setPositions(next);
+  }, [chapterY, sectionRelY]);
+
+  const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) =>
+    setCurrentOffset(e.nativeEvent.contentOffset.y);
+
+  const rememberChapterY = useCallback((id: string, y: number) => {
+    setChapterY(prev => (prev[id] === y ? prev : {...prev, [id]: y}));
+  }, []);
+
+  const rememberSectionRelY = useCallback(
+    (id: string, parentId: string, yRel: number) => {
+      setSectionRelY(prev => {
+        const same = prev[id]?.parentId === parentId && prev[id]?.yRel === yRel;
+        return same ? prev : {...prev, [id]: {parentId, yRel}};
       });
-      setTableOfContent(tmp);
-    };
+    },
+    [],
+  );
 
-    getContentTable(data);
-  }, [data, scrollYRef]);
-
-  const handleScroll = (event: any) => {
-    const y = event.nativeEvent.contentOffset.y;
-    scrollYRef.current = y;
-  };
+  const scrollToId = useCallback(
+    (id: string) => {
+      const y = positions[id];
+      if (y == null) return;
+      scrollRef.current?.scrollTo({y, animated: true});
+      setIsVisible(false);
+    },
+    [positions, setIsVisible],
+  );
 
   return (
     <ScrollView
+      ref={scrollRef}
       onScroll={handleScroll}
       scrollEventThrottle={16}
-      scrollEnabled={isVisible ? false : true}
-      // style={{backgroundColor: "#4B3E4D"}}
-      >
-
+      scrollEnabled={!isVisible}>
       <ContentPage
         tableOfContent={tableOfContent}
         isVisible={isVisible}
         setIsVisible={setIsVisible}
-        currentOffset={scrollYRef.current}
+        currentOffset={currentOffset}
+        onNavigate={scrollToId}
       />
-      {data && (
+
+      {course && (
         <View style={styles.container}>
-          <Text style={styles.title}>{data.title}</Text>
-          {data.chapters.map((chapter: any) => {
-            const sections = (sectionBlocks: any) => {
-              return sectionBlocks.map((section: any) => (
-                <View>
+          <Text style={styles.title}>{course.title}</Text>
+
+          {course.chapters.map((chapter: any) => (
+            <View
+              key={chapter.id}
+              onLayout={e =>
+                rememberChapterY(chapter.id, e.nativeEvent.layout.y)
+              }>
+              <Text style={styles.chaptersTitle}>{chapter.chapter_title}</Text>
+
+              {(chapter.sections ?? []).map((section: any) => (
+                <View
+                  key={section.id}
+                  onLayout={e =>
+                    rememberSectionRelY(
+                      section.id,
+                      chapter.id,
+                      e.nativeEvent.layout.y,
+                    )
+                  }>
                   <Text style={styles.sectionTitle}>
                     {section.section_title}
                   </Text>
                   <Text style={styles.content}>{section.content}</Text>
                 </View>
-              ));
-            };
+              ))}
+            </View>
+          ))}
 
-            return (
-              <View>
-                <Text style={styles.chaptersTitle}>
-                  {chapter.chapter_title}
-                </Text>
-                {sections(chapter.sections)}
-              </View>
-            );
-          })}
-          <Text style={styles.chaptersTitle}>Summary</Text>
-          <Text style={styles.content}>{data.summary}</Text>
+          {/* --- Summary mesuré et scrollable --- */}
+          <View
+            key={SUMMARY_ID}
+            onLayout={e =>
+              rememberChapterY(SUMMARY_ID, e.nativeEvent.layout.y)
+            }>
+            <Text style={styles.chaptersTitle}>Summary</Text>
+            <Text style={styles.content}>{course.summary}</Text>
+          </View>
         </View>
       )}
     </ScrollView>

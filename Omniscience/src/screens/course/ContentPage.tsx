@@ -1,19 +1,32 @@
-import {View, Text, ScrollView, Pressable} from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  Pressable,
+  TouchableOpacity,
+} from 'react-native';
 import X from '../../assets/images/share/x.svg';
 import styles from './styles/contentPage.styles';
-import {useEffect} from 'react';
+
+type TOC = Record<
+  string,
+  {id: string; sections: {id: string; title: string}[]}
+>;
 
 const ContentPage = ({
   tableOfContent,
   isVisible,
   setIsVisible,
   currentOffset,
-}: any) => {
+  onNavigate,
+}: {
+  tableOfContent?: TOC;
+  isVisible: boolean;
+  setIsVisible: (v: boolean) => void;
+  currentOffset: number;
+  onNavigate: (id: string) => void;
+}) => {
   if (!isVisible) return null;
-
-  useEffect(() => {
-    console.log('currentOffset', currentOffset);
-  }, [currentOffset]);
 
   return (
     <View style={[styles.container, {top: currentOffset}]}>
@@ -21,13 +34,17 @@ const ContentPage = ({
         <Text style={[styles.summary, styles.fontMichroma]}>
           Table of content
         </Text>
-        {Object.entries(tableOfContent || {}).map(([key, value]) => (
-          <View key={key} style={styles.mb15}>
-            <Text style={[styles.fontMichroma]}>{key}</Text>
-            {(value as any[]).map((part, i) => (
-              <Text key={i} style={styles.fontIBMPlexMono}>
-                {part}
-              </Text>
+
+        {Object.entries(tableOfContent || {}).map(([chapterTitle, meta]) => (
+          <View key={meta.id} style={styles.mb15}>
+            <TouchableOpacity onPress={() => onNavigate(meta.id)}>
+              <Text style={[styles.fontMichroma]}>{chapterTitle}</Text>
+            </TouchableOpacity>
+
+            {meta.sections.map(s => (
+              <TouchableOpacity key={s.id} onPress={() => onNavigate(s.id)}>
+                <Text style={styles.fontIBMPlexMono}>{s.title}</Text>
+              </TouchableOpacity>
             ))}
           </View>
         ))}

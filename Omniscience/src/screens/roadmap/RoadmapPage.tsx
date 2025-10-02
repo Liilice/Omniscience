@@ -23,7 +23,7 @@ const RoadmapPage = () => {
     };
 
     getUserTopics();
-  }, [topicsList]);
+  }, []);
 
 
   return (

@@ -36,9 +36,6 @@ type Course = {
 type CourseState = keyof typeof STATE_LABELS;
 
 const List = (courses: any) => {
-  useEffect(() => {
-    console.log(courses.course);
-  }, []);
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
