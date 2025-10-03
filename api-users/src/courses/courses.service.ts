@@ -143,7 +143,7 @@ export class CoursesService {
     return savedCourse;
   }
 
-  async remove(id: number, userUid: string): Promise<void> {
+  async remove(id: number, userUid: string) {
     const existingUser = await this.userRepository.findOneBy({ id: userUid });
 
     if (!existingUser)
@@ -172,5 +172,6 @@ export class CoursesService {
     await this.courseRepository.delete(id);
 
     await this.courseRepository.save(coursesToUpdate);
+    return { sucess: true };
   }
 }

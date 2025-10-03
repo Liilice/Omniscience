@@ -7,14 +7,13 @@ export type RootStackParamList = {
   Tabs: {screen?: keyof TabParamList};
   Auth: {screen?: keyof TabParamList; item?: string};
   Course: {courseId: number};
-  Tree: undefined;
+  Tree: {topicId: number};
 };
 
 export type TabParamList = {
   Home: undefined;
   Roadmap: undefined;
   Profil: undefined;
-  Tree: undefined;
 };
 
 export type HomeScreenProps = NativeStackScreenProps<

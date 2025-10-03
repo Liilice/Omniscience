@@ -7,19 +7,23 @@ import {Typo, TypoSize} from '../../../constants/constant';
 import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import type {RootStackParamList} from '../../../type/AppScreen';
+import type { Course } from '../../../type/CourseScreen';
 
 type props = {
-  course: any;
+  course: Course;
   total: number;
 };
+
+const STATE_LABELS = {
+  IN_PROGRESS: 'In progress',
+  COMPLETED: 'Completed',
+  TO_DO: 'To do',
+}
 
 const RoadmapCard = ({course, total}: props) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
-  useEffect(() => {
-    console.log('course', course);
-  }, []);
   return (
     <View
       style={[
@@ -34,7 +38,7 @@ const RoadmapCard = ({course, total}: props) => {
         {course.courseTitle}
       </Text>
       <Text style={[styles.fontMichroma, {fontSize: TypoSize.Paragraphe_m}]}>
-        {course.state}
+        {STATE_LABELS[course.state]}
       </Text>
       <Text style={styles.percentText}>{course.percent * 100} %</Text>
       <View style={[styles.barView]}>

@@ -5,10 +5,12 @@ import {AuthContext} from '../../../App';
 import {FetchUtils} from '../../constants/fetchUtils';
 import List from '../../components/cards/roadmap/List';
 import RoadmapMap from '../../components/cards/roadmap/RoadmapMap';
+import type {Course} from '../../type/CourseScreen';
 
 const RoadmapPage = () => {
   const {userToken} = useContext(AuthContext);
-  const [topicsList, setTopicsList] = useState([]);
+  const [topicsList, setTopicsList] = useState<Course[]>([]);
+  const [refresh, setRefresh] = useState<boolean>(false);
 
   useEffect(() => {
     const getUserTopics = async () => {
@@ -19,17 +21,17 @@ const RoadmapPage = () => {
       });
       if (data) {
         setTopicsList(data);
+        // setRefresh(false);
       }
     };
 
     getUserTopics();
   }, []);
 
-
   return (
     <SafeAreaView>
       <ScrollView>
-        <List course={topicsList} setTopicsList={setTopicsList}/>
+        <List course={topicsList} setRefresh={setRefresh} />
         <RoadmapMap course={topicsList} />
       </ScrollView>
     </SafeAreaView>

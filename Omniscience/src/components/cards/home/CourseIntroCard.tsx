@@ -57,7 +57,7 @@ const CourseIntroCard = ({topics}: any) => {
           <TouchableOpacity
             style={styles.buttonElement}
             onPress={() => {
-              navigation.navigate('Tree');
+              navigation.navigate('Tree', {topicId: topic.id.toString()});
             }}>
             <ThreeSvg />
           </TouchableOpacity>
