@@ -8,6 +8,7 @@ export type ProfilStackParamList = {
   History: undefined;
   Download: undefined;
   TermsOfUse: undefined;
+  PrivacyPolicy:undefined;
   Home: undefined;
 };
 
@@ -34,6 +35,10 @@ export type DownloadScreenProps = NativeStackScreenProps<
 export type TermsOfUseScreenProps = NativeStackScreenProps<
   ProfilStackParamList,
   'TermsOfUse'
+>;
+export type PrivacyPolicyScreenProps = NativeStackScreenProps<
+  ProfilStackParamList,
+  'PrivacyPolicy'
 >;
 export type HomeScreenProps = NativeStackScreenProps<
   RootStackParamList,

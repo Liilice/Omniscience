@@ -6,6 +6,7 @@ import MyPerformance from '../screens/profil/MyPerformance';
 import History from '../screens/profil/History';
 import Download from '../screens/profil/Download';
 import TermsOfUse from '../screens/profil/TermsOfUse';
+import PrivacyPolicy from '../screens/profil/PrivacyPolicy';
 
 const Stack = createNativeStackNavigator<ProfilStackParamList>();
 
@@ -40,6 +41,11 @@ const Profil = () => {
       <Stack.Screen
         name="TermsOfUse"
         component={TermsOfUse}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="PrivacyPolicy"
+        component={PrivacyPolicy}
         options={{headerShown: false}}
       />
     </Stack.Navigator>
