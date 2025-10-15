@@ -44,3 +44,14 @@ export type HomeScreenProps = NativeStackScreenProps<
   RootStackParamList,
   'Home'
 >;
+
+export type ProfilData = {
+  createdAt: string;
+  email: string;
+  firstname: string;
+  id: string;
+  lastname: string;
+  password: string;
+  score: number;
+  updatedAt: string;
+};

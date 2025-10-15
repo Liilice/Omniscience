@@ -54,6 +54,19 @@ export class UsersController {
     return newData;
   }
 
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
+  @ApiOperation({
+    description: 'Get user log data',
+    summary: 'Get user log data',
+  })
+  @Get('ownData')
+  async getOwnData(@Req() req: any) {
+    const userUid = req.user.sub;
+    return this.usersService.findOne(userUid)
+  }
+
+
   @ApiOperation({ description: 'List users', summary: 'Fetch a list of users' })
   @Get()
   findAll() {
