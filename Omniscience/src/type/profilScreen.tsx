@@ -55,3 +55,7 @@ export type ProfilData = {
   score: number;
   updatedAt: string;
 };
+
+export type ProfilCardProps = {
+  profilData: ProfilData | null;
+};

@@ -36,7 +36,7 @@ const ProfilPage = () => {
     <SafeAreaView edges={['top']}>
       <ScrollView>
         <ProfilCard profilData={profilData}/>
-        <Settings />
+        <Settings/>
       </ScrollView>
     </SafeAreaView>
   );
