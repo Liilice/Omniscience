@@ -19,11 +19,11 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   name: {
-    fontSize: TypoSize.Header_xxs,
+    fontSize: TypoSize.Header_xs,
     fontFamily: Typo.Michroma_Regular,
   },
   infoLabel : {
-    fontSize: TypoSize.Paragraphe_xxs,
+    fontSize: TypoSize.Paragraphe_m,
     fontFamily: Typo.Michroma_Regular,
   }
 });

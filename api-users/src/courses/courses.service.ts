@@ -8,6 +8,7 @@ import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 import { User } from 'src/users/entities/user.entity';
 import { RoadmapsService } from 'src/roadmaps/roadmaps.service';
 import { RoadmapState } from 'src/enum/roadmap-state.enum';
+import { Neos4jService } from 'src/neos4j/neos4j.service';
 
 @Injectable()
 export class CoursesService {
@@ -19,6 +20,7 @@ export class CoursesService {
     @InjectRepository(User)
     private userRepository: Repository<User>,
     private readonly roadmapsService: RoadmapsService,
+    private readonly neo4jService: Neos4jService,
   ) {}
 
   async findAll() {
@@ -27,11 +29,20 @@ export class CoursesService {
     });
   }
 
-  async findOne(id: number): Promise<Course> {
-    return await this.courseRepository.findOneOrFail({
+  async findOne(id: number) {
+    const course = await this.courseRepository.findOneOrFail({
       where: { id },
       relations: ['roadmap'],
     });
+
+    const data = this.neo4jService.findById(Number(course.courseId));
+
+    const dataReturn = {
+      ...course,
+      courseId: data,
+    };
+
+    return dataReturn;
   }
 
   async create(
@@ -58,7 +69,7 @@ export class CoursesService {
     userRoadmap.courses = [...(userRoadmap.courses || []), courseSaved];
 
     await this.roadmapRepository.save(userRoadmap);
-    
+
     return courseSaved;
   }
 
@@ -122,7 +133,7 @@ export class CoursesService {
           return c;
         });
 
-      course.position = allCourses.length; 
+      course.position = allCourses.length;
       await this.courseRepository.save(coursesToShift);
     }
 
@@ -132,7 +143,7 @@ export class CoursesService {
     return savedCourse;
   }
 
-  async remove(id: number, userUid: string): Promise<void> {
+  async remove(id: number, userUid: string) {
     const existingUser = await this.userRepository.findOneBy({ id: userUid });
 
     if (!existingUser)
@@ -161,5 +172,6 @@ export class CoursesService {
     await this.courseRepository.delete(id);
 
     await this.courseRepository.save(coursesToUpdate);
+    return { sucess: true };
   }
 }

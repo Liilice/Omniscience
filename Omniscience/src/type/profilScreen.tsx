@@ -8,6 +8,7 @@ export type ProfilStackParamList = {
   History: undefined;
   Download: undefined;
   TermsOfUse: undefined;
+  PrivacyPolicy:undefined;
   Home: undefined;
 };
 
@@ -35,7 +36,26 @@ export type TermsOfUseScreenProps = NativeStackScreenProps<
   ProfilStackParamList,
   'TermsOfUse'
 >;
+export type PrivacyPolicyScreenProps = NativeStackScreenProps<
+  ProfilStackParamList,
+  'PrivacyPolicy'
+>;
 export type HomeScreenProps = NativeStackScreenProps<
   RootStackParamList,
   'Home'
 >;
+
+export type ProfilData = {
+  createdAt: string;
+  email: string;
+  firstname: string;
+  id: string;
+  lastname: string;
+  password: string;
+  score: number;
+  updatedAt: string;
+};
+
+export type ProfilCardProps = {
+  profilData: ProfilData | null;
+};

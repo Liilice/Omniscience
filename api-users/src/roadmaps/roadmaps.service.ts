@@ -48,8 +48,15 @@ export class RoadmapsService {
         user: { id },
       },
       relations: ['courses'],
+      order: {
+        courses: {
+          position: 'ASC',
+        },
+      },
     });
   }
+
+
 
   async remove(id: number): Promise<void> {
     await this.roadmapRepository.delete(id);

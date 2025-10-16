@@ -28,8 +28,6 @@ const Auth = () => {
   const navigation = useNavigation<AuthScreenNavigationProp>();
   const route = useRoute<RouteProp<RootStackParamList, 'Auth'>>();
   const {screen: redirectTo, item} = route.params ?? {};
-  console.log('redirectTo ', redirectTo);
-  console.log('item ', item);
 
   const [activeScreen, setActiveScreen] = useState<AuthScreen>('Login');
   const [errorForm, setErrorForm] = useState<string | null>(null);

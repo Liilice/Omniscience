@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {Colors, Typo} from '../../../../constants/constant';
+import {Colors, Typo, TypoSize} from '../../../../constants/constant';
 
 const styles = StyleSheet.create({
   flexRow: {
@@ -23,6 +23,7 @@ const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     marginBottom: 15,
+    fontSize: TypoSize.Header_s,
   },
   listContainer: {
     // borderRadius: 15,
@@ -36,6 +37,9 @@ const styles = StyleSheet.create({
   courseTitle: {
     width: '50%',
     textAlign: 'center',
+  },
+  sizeParagraphe_s: {
+    fontSize: TypoSize.Paragraphe_s,
   },
   fontMichroma: {
     fontFamily: Typo.Michroma_Regular,

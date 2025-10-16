@@ -19,7 +19,6 @@ const Tabs = () => {
 
   const protect = (screen: keyof TabParamList) => ({
     tabPress: (e: any) => {
-      console.log("protect", screen);
       if (!userToken) {
         e.preventDefault();
         navigation.navigate('Auth', {screen: screen});

@@ -13,6 +13,10 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import styles from './styles/MyProfil.style';
 import {ProfilFormData} from '../../interface/Formik.interface';
+import {ProfilData} from '../../type/ProfilScreen';
+import {useContext, useEffect, useState} from 'react';
+import {FetchUtils} from '../../constants/fetchUtils';
+import {AuthContext} from '../../../App';
 
 const validationSchema = Yup.object().shape({
   firstname: Yup.string().required('This field is required'),
@@ -41,13 +45,41 @@ const validationSchema = Yup.object().shape({
 });
 
 const MyProfil = () => {
-  const initialValues: ProfilFormData = {
-    firstname: 'Guillaume',
-    lastname: 'Reboullet',
-    email: 'guillaume.reboullet@epitech.eu',
-    password: 'Az2025!',
-    confirmPassword: 'Az2025!',
+  const [initialValues, setProfil] = useState<ProfilFormData>({
+    firstname: '',
+    lastname: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+  });
+  const {userToken} = useContext(AuthContext);
+
+  const fetchData = async (token: string) => {
+    return await FetchUtils({
+      url: `users/ownData`,
+      method: 'GET',
+      bearer: token,
+    });
   };
+
+  useEffect(() => {
+    if (!userToken) return;
+
+    (async () => {
+      try {
+        const data = await fetchData(userToken);
+        setProfil({
+          firstname: data.firstname,
+          lastname: data.lastname,
+          email: data.email,
+          password: '',
+          confirmPassword: '',
+        });
+      } catch (err) {
+        console.error('fetch error', err);
+      }
+    })();
+  }, [userToken]);
 
   const handleSubmit = (values: ProfilFormData) => {
     console.log('values', values);
@@ -62,6 +94,7 @@ const MyProfil = () => {
           <Formik
             initialValues={initialValues}
             onSubmit={handleSubmit}
+            enableReinitialize
             validationSchema={validationSchema}>
             {({
               handleChange,

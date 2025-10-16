@@ -38,22 +38,16 @@ const Settings = () => {
           {/* <View style={styles.elementContainer}> */}
           <View style={styles.imgTextBlock}>
             <ProfilSvg />
-            <Text
-              style={styles.elementText}
-              onPress={() => navigation.navigate('MyProfil')}>
-              Edit Profile
-            </Text>
+            <Text style={styles.elementText}>Edit Profile</Text>
           </View>
           <ArrowSvg />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.elementContainer}>
+        <TouchableOpacity
+          style={styles.elementContainer}
+          onPress={() => navigation.navigate('MyPerformance')}>
           <View style={styles.imgTextBlock}>
             <StatsSvg />
-            <Text
-              style={styles.elementText}
-              onPress={() => navigation.navigate('MyPerformance')}>
-              My performance
-            </Text>
+            <Text style={styles.elementText}>My performance</Text>
           </View>
           <ArrowSvg />
         </TouchableOpacity>
@@ -61,7 +55,7 @@ const Settings = () => {
           style={styles.logout}
           onPress={() => {
             signOut();
-            navigation.navigate("Home")
+            navigation.navigate('Home');
           }}>
           <LogoutSvg />
           <Text style={styles.elementText}>Log out</Text>
@@ -84,39 +78,33 @@ const Settings = () => {
       </View>
       {/* History/Download */}
       <View style={styles.infoContainer}>
-        <TouchableOpacity style={styles.elementContainer}>
+        <TouchableOpacity
+          style={styles.elementContainer}
+          onPress={() => navigation.navigate('History')}>
           <View style={styles.imgTextBlock}>
             <HistorySvg />
-            <Text
-              style={styles.elementText}
-              onPress={() => navigation.navigate('History')}>
-              History
-            </Text>
+            <Text style={styles.elementText}>History</Text>
           </View>
           <ArrowSvg />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.elementContainer}>
+        <TouchableOpacity
+          style={styles.elementContainer}
+          onPress={() => navigation.navigate('Download')}>
           <View style={styles.imgTextBlock}>
             <DownloadSvg />
-            <Text
-              style={styles.elementText}
-              onPress={() => navigation.navigate('Download')}>
-              Download
-            </Text>
+            <Text style={styles.elementText}>Download</Text>
           </View>
           <ArrowSvg />
         </TouchableOpacity>
       </View>
       {/* CGV */}
       <View style={styles.infoContainer}>
-        <TouchableOpacity style={styles.elementContainer}>
+        <TouchableOpacity
+          style={styles.elementContainer}
+          onPress={() => navigation.navigate('TermsOfUse')}>
           <View style={styles.imgTextBlock}>
             <TermeOfUseSvg />
-            <Text
-              style={styles.elementText}
-              onPress={() => navigation.navigate('MyProfil')}>
-              Terms of use
-            </Text>
+            <Text style={styles.elementText}>Terms of use</Text>
           </View>
           <ArrowSvg />
         </TouchableOpacity>
@@ -125,7 +113,7 @@ const Settings = () => {
             <PrivacySvg />
             <Text
               style={styles.elementText}
-              onPress={() => navigation.navigate('MyProfil')}>
+              onPress={() => navigation.navigate('PrivacyPolicy')}>
               Privacy Policy
             </Text>
           </View>

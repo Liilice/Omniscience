@@ -12,7 +12,7 @@ import {useContext} from 'react';
 import {AuthContext} from '../../../../App';
 import {FetchUtils} from '../../../constants/fetchUtils';
 
-const CourseCard = ({topics}: any) => {
+const CourseIntroCard = ({topics}: any) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -54,29 +54,33 @@ const CourseCard = ({topics}: any) => {
         <Text style={styles.description}>{topic.summary}</Text>
 
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.buttonElement}>
+          <TouchableOpacity
+            style={styles.buttonElement}
+            onPress={() => {
+              navigation.navigate('Tree', {topicId: topic.id.toString()});
+            }}>
             <ThreeSvg />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.buttonElement}>
-            <UnsaveSvg
-              onPress={() => {
-                if (!userToken) {
-                  navigation.navigate('Auth', {
-                    screen: 'Roadmap',
-                    item: topic.id.toString(),
-                  });
-                } else {
-                  saveCourse(topic.id.toString());
-                }
-              }}
-            />
+          <TouchableOpacity
+            style={styles.buttonElement}
+            onPress={() => {
+              if (!userToken) {
+                navigation.navigate('Auth', {
+                  screen: 'Roadmap',
+                  item: topic.id.toString(),
+                });
+              } else {
+                saveCourse(topic.id.toString());
+              }
+            }}>
+            <UnsaveSvg />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.buttonElement}>
-            <SeeCourseSvg
-              onPress={() => {
-                navigation.navigate('Course');
-              }}
-            />
+          <TouchableOpacity
+            style={styles.buttonElement}
+            onPress={() => {
+              navigation.navigate('Course', {courseId: topic.id});
+            }}>
+            <SeeCourseSvg />
           </TouchableOpacity>
         </View>
       </View>
@@ -84,4 +88,4 @@ const CourseCard = ({topics}: any) => {
   );
 };
 
-export default CourseCard;
+export default CourseIntroCard;

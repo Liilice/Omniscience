@@ -4,12 +4,26 @@ import styles from './style/roadmapCard.styles';
 import SaveSvg from '../../../assets/images/share/save.svg';
 import SeeCourseSvg from '../../../assets/images/share/seeCourse.svg';
 import {Typo, TypoSize} from '../../../constants/constant';
+import {useNavigation} from '@react-navigation/native';
+import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import type {RootStackParamList} from '../../../type/AppScreen';
+import type { Course } from '../../../type/CourseScreen';
 
-const RoadmapCard = ({course, total}: any) => {
-  useEffect(() => {
-    console.log('total', total);
-    console.log('RoadmapCard', course);
-  }, []);
+type props = {
+  course: Course;
+  total: number;
+};
+
+const STATE_LABELS = {
+  IN_PROGRESS: 'In progress',
+  COMPLETED: 'Completed',
+  TO_DO: 'To do',
+}
+
+const RoadmapCard = ({course, total}: props) => {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
   return (
     <View
       style={[
@@ -18,13 +32,13 @@ const RoadmapCard = ({course, total}: any) => {
       ]}
       key={course.courseTitle}>
       <TouchableOpacity style={styles.saveSvg}>
-        <SaveSvg />
+        {course.saved ? <SaveSvg /> : <SaveSvg />}
       </TouchableOpacity>
       <Text style={[styles.fontMichroma, styles.courseTitle]}>
         {course.courseTitle}
       </Text>
-      <Text style={[styles.fontMichroma, {fontSize: TypoSize.Paragraphe_xxs}]}>
-        {course.state}
+      <Text style={[styles.fontMichroma, {fontSize: TypoSize.Paragraphe_m}]}>
+        {STATE_LABELS[course.state]}
       </Text>
       <Text style={styles.percentText}>{course.percent * 100} %</Text>
       <View style={[styles.barView]}>
@@ -36,7 +50,11 @@ const RoadmapCard = ({course, total}: any) => {
         <Text style={{fontFamily: Typo.IBMPlexMono_Regular, fontWeight: '700'}}>
           {course.position}
         </Text>
-        <SeeCourseSvg />
+        <SeeCourseSvg
+          onPress={() => {
+            navigation.navigate('Course', {courseId: course.id});
+          }}
+        />
       </View>
       <View
         style={[
