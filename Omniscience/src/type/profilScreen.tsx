@@ -8,7 +8,7 @@ export type ProfilStackParamList = {
   History: undefined;
   Download: undefined;
   TermsOfUse: undefined;
-  PrivacyPolicy:undefined;
+  PrivacyPolicy: undefined;
   Home: undefined;
 };
 
@@ -58,4 +58,11 @@ export type ProfilData = {
 
 export type ProfilCardProps = {
   profilData: ProfilData | null;
+};
+
+export type EditProfilForm = {
+  email?: string;
+  firstname: string;
+  lastname: string;
+  password?: string;
 };

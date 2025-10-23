@@ -79,6 +79,8 @@ export class UsersService {
     updateUserDto: UpdateUserDto,
   ): Promise<Omit<User, 'password'>> {
     const user = await this.userRepository.findOneByOrFail({ id });
+    console.log('user', user);
+    console.log("updateUserDto", updateUserDto)
 
     if (updateUserDto.password) {
       updateUserDto.password = await this.hashPassword(updateUserDto.password);
@@ -94,9 +96,12 @@ export class UsersService {
     }
 
     const updatedUser = this.userRepository.merge(user, updateUserDto);
+    console.log("updatedUser", updatedUser)
     const savedUser = await this.userRepository.save(updatedUser);
+  
     const { password, ...userData } = savedUser;
 
+    console.log('userData', userData);
     return userData;
   }
 

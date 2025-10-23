@@ -63,9 +63,8 @@ export class UsersController {
   @Get('ownData')
   async getOwnData(@Req() req: any) {
     const userUid = req.user.sub;
-    return this.usersService.findOne(userUid)
+    return this.usersService.findOne(userUid);
   }
-
 
   @ApiOperation({ description: 'List users', summary: 'Fetch a list of users' })
   @Get()
@@ -91,13 +90,18 @@ export class UsersController {
     return this.usersService.create(createUserDto);
   }
 
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
   @ApiOperation({
-    description: 'Patch a user',
-    summary: 'Patch an existing user',
+    description: 'Update user info ',
+    summary: 'Update user info',
   })
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
-    return this.usersService.update(id, updateUserDto);
+  @Patch()
+  update(@Body() updateUserDto: UpdateUserDto, @Req() req: any) {
+    console.log("patch")
+    const userUid = req.user.sub;
+    console.log("UpdateUserDto", updateUserDto)
+    return this.usersService.update(userUid, updateUserDto);
   }
 
   @ApiOperation({
