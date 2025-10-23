@@ -15,7 +15,9 @@ import {ProfilFormData} from '../../interface/Formik.interface';
 import {useContext, useEffect, useState} from 'react';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {AuthContext} from '../../../App';
-import type {EditProfilForm} from '../../type/ProfilScreen';
+import type {EditProfilForm, ProfilStackParamList} from '../../type/ProfilScreen';
+import {useNavigation} from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 const isFilled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
 
@@ -65,6 +67,9 @@ const EditProfil = () => {
     confirmPassword: undefined,
   });
 
+  const navigation =
+    useNavigation<StackNavigationProp<ProfilStackParamList>>();
+
   const {userToken} = useContext(AuthContext);
 
   const fetchData = async (token: string) => {
@@ -110,7 +115,9 @@ const EditProfil = () => {
       dataObject: payload,
     });
 
-    console.log('data', data);
+    if (data) {
+      navigation.navigate('ProfilPage');
+    }
   };
 
   return (
@@ -130,7 +137,7 @@ const EditProfil = () => {
               handleChange,
               handleBlur,
               values,
-              handleSubmit, // <- celui de Formik
+              handleSubmit,
               errors,
               touched,
               isSubmitting,
@@ -205,9 +212,8 @@ const EditProfil = () => {
 
                 <TouchableOpacity
                   style={styles.buttonValid}
-                  onPress={() => handleSubmit()} // laisse Formik valider puis soumettre
-                  disabled={isSubmitting} // ✅ ne bloque plus sur !isValid
-                >
+                  onPress={() => handleSubmit()}
+                  disabled={isSubmitting}>
                   <Text style={styles.buttonText}>EDIT</Text>
                 </TouchableOpacity>
               </View>

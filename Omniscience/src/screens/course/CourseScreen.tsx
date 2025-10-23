@@ -36,7 +36,6 @@ const Course = () => {
         bearer: userToken,
       });
       if (data) {
-        console.log('data', data);
         setCourseData(data);
       }
     };

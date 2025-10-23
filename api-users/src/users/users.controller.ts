@@ -13,6 +13,7 @@ import {
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { ResetPasswordDto } from './dto/resetPassword.dto';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -98,10 +99,17 @@ export class UsersController {
   })
   @Patch()
   update(@Body() updateUserDto: UpdateUserDto, @Req() req: any) {
-    console.log("patch")
     const userUid = req.user.sub;
-    console.log("UpdateUserDto", updateUserDto)
     return this.usersService.update(userUid, updateUserDto);
+  }
+
+  @ApiOperation({
+    description: 'Reset user password',
+    summary: 'Reset user password',
+  })
+  @Post('resetPasssord')
+  resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
+    return this.usersService.resetPassword(resetPasswordDto);
   }
 
   @ApiOperation({

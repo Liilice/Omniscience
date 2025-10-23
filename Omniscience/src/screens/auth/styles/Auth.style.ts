@@ -12,8 +12,8 @@ const styles = StyleSheet.create({
     padding: 15,
   },
   close: {
-    position: "absolute",
-    top:15,
+    position: 'absolute',
+    top: 15,
     right: 15,
     padding: 20,
   },
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   },
   activeTab: {
     borderBottomWidth: 2,
-    borderBottomColor: "#000",
+    borderBottomColor: '#000',
     paddingBottom: 6,
   },
   formik: {
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     width: '50%',
     alignSelf: 'center',
     borderRadius: 10,
-    opacity: 0.5, 
+    opacity: 0.5,
     pointerEvents: 'none',
   },
   buttonText: {
@@ -75,6 +75,17 @@ const styles = StyleSheet.create({
     padding: 15,
     textAlign: 'center',
   },
+  forgotPassword: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-end',
+    marginBottom: 15,
+  },
+  forgotPasswordText: {
+    fontFamily: Typo.IBMPlexMono_Regular,
+    fontSize: TypoSize.Paragraphe_m,
+    fontStyle: 'italic',
+  }
 });
 
 export default styles;

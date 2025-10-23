@@ -35,7 +35,6 @@ export const FetchUtils = async ({
     }
 
     const response = await fetch(`${API_URL}/${url}`, options);
-    console.log(response)
     if (!response.ok) {
       console.error(`HTTP error ${response.status}`);
       return await response.json();
@@ -48,7 +47,6 @@ export const FetchUtils = async ({
 
     return null;
   } catch (error) {
-    console.log('ici');
     console.error('FetchUtils error:', error);
     return null;
   }

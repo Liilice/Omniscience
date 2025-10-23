@@ -10,3 +10,10 @@ export interface LoginFormData {
   email: string;
   password: string;
 }
+
+export interface ResetPasssordData {
+  email: string;
+  password: string;
+  confirmPassword: string;
+
+}

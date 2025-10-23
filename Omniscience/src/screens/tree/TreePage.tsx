@@ -667,7 +667,6 @@ const Tree = () => {
 
   const goTo = (i: number) => {
     const idx = Math.max(0, Math.min(i, totalLength - 1));
-    console.log('goTo idx', idx);
     listRef.current?.scrollToIndex({index: idx, animated: true});
     setCurrentIndex(idx);
   };

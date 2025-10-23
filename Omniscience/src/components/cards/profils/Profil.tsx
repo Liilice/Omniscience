@@ -6,7 +6,6 @@ import {ProfilCardProps} from '../../../type/ProfilScreen';
 
 const ProfilCard = ({profilData}: ProfilCardProps) => {
   useEffect(() => {
-    console.log(profilData);
   }, [profilData]);
 
   return profilData ? (

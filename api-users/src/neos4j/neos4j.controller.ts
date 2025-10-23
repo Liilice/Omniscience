@@ -334,7 +334,6 @@ export class Neos4jController {
 
   @Post('topics/')
   findTopicById(@Body() body: { ids: (string | number)[] }) {
-    console.log('body.ids', body.ids);
     const ids = body.ids.map((id) => id.toString());
     const topics = this.neo4jTopics.filter((topic) =>
       ids.includes(topic.id.toString()),

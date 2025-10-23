@@ -37,7 +37,6 @@ const List = ({course, setRefresh}: Props) => {
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const unSaved = async (item: Course) => {
-    console.log('item unSaved', item);
     const bodyData = {
       courseId: item.id,
       saved: false,
@@ -48,17 +47,14 @@ const List = ({course, setRefresh}: Props) => {
       bearer: userToken,
       dataObject: bodyData
     });
-    console.log('PATCH', data);
   };
 
   const deleted = async (item: Course) => {
-    console.log('deleted unSaved', item);
     const data = await FetchUtils({
       url: `courses/${item.id}`,
       method: 'DELETE',
       bearer: userToken,
     });
-    console.log('delete', data);
   };
 
   const renderItem: ListRenderItem<Course> = ({item}) => {
