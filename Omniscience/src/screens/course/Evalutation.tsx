@@ -55,7 +55,15 @@ const Evaluation = ({data}: any) => {
       dataObject: {score: scoreToSend},
     });
 
-    setShowScoreModal(true);
+    if (data) {
+      // const stateOfCourse = await FetchUtils({
+      //   url: `roadmaps/users`,
+      //   method: `Patch`,
+      //   bearer: userToken,
+      //   dataObject : {topicID: }
+      // });
+      setShowScoreModal(true);
+    }
   };
 
   return (

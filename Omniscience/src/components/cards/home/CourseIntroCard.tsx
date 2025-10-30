@@ -8,11 +8,16 @@ import styles from './styles/course.styles';
 import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import type {RootStackParamList} from '../../../type/AppScreen';
-import {useContext} from 'react';
+import {useContext, useEffect} from 'react';
 import {AuthContext} from '../../../../App';
 import {FetchUtils} from '../../../constants/fetchUtils';
 
 const CourseIntroCard = ({topics}: any) => {
+
+  useEffect(()=> {
+    console.log("topics", topics)
+  }, [])
+  
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 

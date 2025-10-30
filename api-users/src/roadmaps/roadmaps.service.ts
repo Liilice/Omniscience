@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { UpdateRoadmapDto } from './dto/update-roadmap.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from 'src/users/entities/user.entity';
@@ -18,6 +18,21 @@ export class RoadmapsService {
     return await this.roadmapRepository.find({
       relations: ['user', 'courses'],
     });
+  }
+
+  async userRoadmap(userId: string, topicID: number): Promise<Roadmap> {
+    const roadmap = await this.roadmapRepository.findOne({
+      where: { user: { id: userId } },
+      relations: { user: true, courses: true },
+      order: { courses: { position: 'ASC' } },
+    });
+
+    if (!roadmap) {
+      throw new NotFoundException(`No roadmap for user ${userId}`);
+    }
+
+    console.log("roadmap", roadmap)
+    return roadmap;
   }
 
   async findOne(id: number): Promise<Roadmap> {
@@ -55,8 +70,6 @@ export class RoadmapsService {
       },
     });
   }
-
-
 
   async remove(id: number): Promise<void> {
     await this.roadmapRepository.delete(id);

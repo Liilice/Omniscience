@@ -7,7 +7,7 @@ import {Typo, TypoSize} from '../../../constants/constant';
 import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import type {RootStackParamList} from '../../../type/AppScreen';
-import type { Course } from '../../../type/CourseScreen';
+import type {Course} from '../../../type/CourseScreen';
 
 type props = {
   course: Course;
@@ -18,9 +18,12 @@ const STATE_LABELS = {
   IN_PROGRESS: 'In progress',
   COMPLETED: 'Completed',
   TO_DO: 'To do',
-}
+};
 
 const RoadmapCard = ({course, total}: props) => {
+  useEffect(() => {
+    console.log('RoadmapCard', course);
+  }, []);
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -52,7 +55,7 @@ const RoadmapCard = ({course, total}: props) => {
         </Text>
         <SeeCourseSvg
           onPress={() => {
-            navigation.navigate('Course', {courseId: course.id});
+            navigation.navigate('Course', {courseId: +course.courseId});
           }}
         />
       </View>

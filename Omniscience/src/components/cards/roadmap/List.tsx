@@ -94,7 +94,7 @@ const List = ({course, setRefresh}: Props) => {
 
           <SeeCourseSvg
             onPress={() => {
-              navigation.navigate('Course', {courseId: item.id});
+              navigation.navigate('Course', {courseId: +item.courseId});
             }}
           />
         </View>
