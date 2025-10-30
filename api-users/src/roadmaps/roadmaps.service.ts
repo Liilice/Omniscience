@@ -1,9 +1,16 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { UpdateRoadmapDto } from './dto/update-roadmap.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from 'src/users/entities/user.entity';
 import { Repository } from 'typeorm';
 import { Roadmap } from './entities/roadmap.entity';
+import { CreateCourseDto } from 'src/courses/dto/create-course.dto';
+import { CoursesService } from 'src/courses/courses.service';
 
 @Injectable()
 export class RoadmapsService {
@@ -12,6 +19,8 @@ export class RoadmapsService {
     private userRepository: Repository<User>,
     @InjectRepository(Roadmap)
     private roadmapRepository: Repository<Roadmap>,
+    @Inject(forwardRef(() => CoursesService))
+    private readonly coursesService: CoursesService,
   ) {}
 
   async findAll(): Promise<Roadmap[]> {
@@ -20,7 +29,10 @@ export class RoadmapsService {
     });
   }
 
-  async userRoadmap(userId: string, topicID: number): Promise<Roadmap> {
+  async userRoadmap(
+    userId: string,
+    createCourseDto: CreateCourseDto,
+  ) {
     const roadmap = await this.roadmapRepository.findOne({
       where: { user: { id: userId } },
       relations: { user: true, courses: true },
@@ -31,8 +43,14 @@ export class RoadmapsService {
       throw new NotFoundException(`No roadmap for user ${userId}`);
     }
 
-    console.log("roadmap", roadmap)
-    return roadmap;
+    const courseExist = roadmap.courses.find(
+      (item) => item.courseId === createCourseDto.courseId,
+    );
+    if (courseExist) {
+     return this.coursesService.update(courseExist.id, createCourseDto, userId);
+    }
+
+    return this.coursesService.create(createCourseDto, userId);
   }
 
   async findOne(id: number): Promise<Roadmap> {

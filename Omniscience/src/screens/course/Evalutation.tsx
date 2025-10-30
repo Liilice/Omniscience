@@ -10,7 +10,18 @@ type Option = {option: string; is_correct: boolean};
 type Question = {question: string; options: Option[]};
 type Data = {mcq: Question[]};
 
-const Evaluation = ({data}: any) => {
+type EvaluationProps = {
+  data: any;
+  topicId: number;
+};
+
+const STATE_LABELS = {
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  TO_DO: 'TO_DO',
+};
+
+const Evaluation = ({data, topicId}: EvaluationProps) => {
   const [score, setScore] = useState(0);
   const [allAnwser, setAllAnwser] = useState<Record<string, string>>({});
   const [selectAnswer, setSelectAnswer] = useState<Record<string, string>>({});
@@ -48,22 +59,31 @@ const Evaluation = ({data}: any) => {
     setScore(scorePercent);
     const scoreToSend = scorePercent * 1 ** 2;
 
-    const data = await FetchUtils({
+    await FetchUtils({
       url: `users`,
       method: `PATCH`,
       bearer: userToken,
       dataObject: {score: scoreToSend},
     });
 
-    if (data) {
-      // const stateOfCourse = await FetchUtils({
-      //   url: `roadmaps/users`,
-      //   method: `Patch`,
-      //   bearer: userToken,
-      //   dataObject : {topicID: }
-      // });
-      setShowScoreModal(true);
-    }
+    const upsertCourse = {
+      courseId: topicId.toString(),
+      state:
+        scorePercent === 100
+          ? STATE_LABELS.COMPLETED
+          : STATE_LABELS.IN_PROGRESS,
+      percent: scorePercent,
+      saved: true,
+    };
+
+    const stateOfCourse = await FetchUtils({
+      url: `roadmaps/users`,
+      method: `Patch`,
+      bearer: userToken,
+      dataObject: upsertCourse,
+    });
+
+    setShowScoreModal(true);
   };
 
   return (

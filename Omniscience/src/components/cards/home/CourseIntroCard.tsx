@@ -13,11 +13,6 @@ import {AuthContext} from '../../../../App';
 import {FetchUtils} from '../../../constants/fetchUtils';
 
 const CourseIntroCard = ({topics}: any) => {
-
-  useEffect(()=> {
-    console.log("topics", topics)
-  }, [])
-  
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 

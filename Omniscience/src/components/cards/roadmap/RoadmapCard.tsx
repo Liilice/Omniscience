@@ -21,9 +21,6 @@ const STATE_LABELS = {
 };
 
 const RoadmapCard = ({course, total}: props) => {
-  useEffect(() => {
-    console.log('RoadmapCard', course);
-  }, []);
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -43,10 +40,10 @@ const RoadmapCard = ({course, total}: props) => {
       <Text style={[styles.fontMichroma, {fontSize: TypoSize.Paragraphe_m}]}>
         {STATE_LABELS[course.state]}
       </Text>
-      <Text style={styles.percentText}>{course.percent * 100} %</Text>
+      <Text style={styles.percentText}>{course.percent} %</Text>
       <View style={[styles.barView]}>
         <View
-          style={[styles.progressBar, {width: `${course.percent * 100}%`}]}
+          style={[styles.progressBar, {width: `${course.percent}%`}]}
         />
       </View>
       <View style={[styles.positionBlock]}>

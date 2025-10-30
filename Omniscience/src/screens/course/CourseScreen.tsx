@@ -52,7 +52,7 @@ const Course = () => {
       />
     ),
     Evaluation: (
-      <Evaluation data={courseData} />
+      <Evaluation data={courseData} topicId={courseId}/>
     ),
   };
 

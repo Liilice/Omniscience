@@ -647,11 +647,7 @@ const Tree = () => {
   const totalLength = SimilarTopics.length;
   const [currentIndex, setCurrentIndex] = useState(0);
   const listRef = useRef<FlatList<similarTopicType>>(null);
-
-  useEffect(() => {
-    console.log('topicId', topicId);
-  }, []);
-
+  
   const renderItem: ListRenderItem<similarTopicType> = ({item, index}) => (
     <View style={[styles.slideItem]}>
       <Text>{item.title}</Text>

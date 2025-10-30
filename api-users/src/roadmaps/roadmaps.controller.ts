@@ -11,9 +11,10 @@ import {
 import { RoadmapsService } from './roadmaps.service';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AuthGuard } from 'src/auth/auth.guard';
+import { CreateCourseDto } from 'src/courses/dto/create-course.dto';
 
-// @UseGuards(AuthGuard)
-// @ApiBearerAuth('access-token')
+@UseGuards(AuthGuard)
+@ApiBearerAuth('access-token')
 @Controller('roadmaps')
 export class RoadmapsController {
   constructor(private readonly roadmapsService: RoadmapsService) {}
@@ -27,17 +28,14 @@ export class RoadmapsController {
     return this.roadmapsService.findAll();
   }
 
-  @UseGuards(AuthGuard)
-  @ApiBearerAuth('access-token')
   @ApiOperation({
     description: 'Describe a user roadmap',
     summary: 'Describe a user roadmap',
   })
   @Patch(`users`)
-  userRoadmap(@Req() req: any, @Body() topicID: number) {
+  userRoadmap(@Req() req: any, @Body() createCourseDto: CreateCourseDto) {
     const userId = req.user.sub;
-    console.log('topicID', topicID);
-    return this.roadmapsService.userRoadmap(userId, topicID);
+    return this.roadmapsService.userRoadmap(userId, createCourseDto);
   }
 
   @ApiOperation({
