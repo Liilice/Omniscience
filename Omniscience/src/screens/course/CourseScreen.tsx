@@ -51,7 +51,7 @@ const Course = () => {
         setIsVisible={setIsVisible}
       />
     ),
-    Evaluation: <Evaluation />,
+    Evaluation: <Evaluation data={courseData?.courseId[0]} />,
   };
 
   return (
