@@ -38,10 +38,9 @@ const List = ({course, setRefresh}: Props) => {
 
   const unSaved = async (item: Course) => {
     const bodyData = {
-      courseId: item.id,
       saved: false,
     };
-    const data = await FetchUtils({
+    await FetchUtils({
       url: `courses/${item.id}`,
       method: 'PATCH',
       bearer: userToken,

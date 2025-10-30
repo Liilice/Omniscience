@@ -31,9 +31,9 @@ const RoadmapCard = ({course, total}: props) => {
         course.position % 2 != 0 ? styles.left : styles.right,
       ]}
       key={course.courseTitle}>
-      <TouchableOpacity style={styles.saveSvg}>
+      {/* <TouchableOpacity style={styles.saveSvg}>
         {course.saved ? <SaveSvg /> : <SaveSvg />}
-      </TouchableOpacity>
+      </TouchableOpacity> */}
       <Text style={[styles.fontMichroma, styles.courseTitle]}>
         {course.courseTitle}
       </Text>

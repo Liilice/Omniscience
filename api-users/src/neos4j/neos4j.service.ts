@@ -430,6 +430,286 @@ export class Neos4jService {
       ],
       complexity: 0,
     },
+    {
+      id: 2,
+      title:
+        'Forbidden City (Beijing, China): History, Architecture, and Legacy',
+      chapters: [
+        {
+          chapter_title: 'Chapter 1: Origins and Historical Context',
+          sections: [
+            {
+              section_title: '1.1 Founding and Construction (1406–1420)',
+              content:
+                'The Forbidden City, officially the Imperial Palace of the Ming and Qing dynasties, was commissioned by the Yongle Emperor and built between 1406 and 1420. Designed along strict geomantic (feng shui) principles, it became the political and ceremonial heart of China for nearly five centuries. Hundreds of thousands of artisans and laborers contributed, using timber from southwest China and stone from quarries near Beijing transported on winter ice routes.',
+            },
+            {
+              section_title: '1.2 The Ming Dynasty Era',
+              content:
+                'From 1420 to 1644, the palace served as the seat of Ming power. It housed the emperor, empress, concubines, and eunuchs, and hosted major rituals like imperial audiences and the New Year court ceremony. Fires, factional struggles, and architectural renovations punctuated the period, but the palace’s axial layout and hierarchy of spaces remained intact.',
+            },
+            {
+              section_title:
+                '1.3 Transition to Qing and the End of Imperial Rule',
+              content:
+                'In 1644 the Manchu forces took Beijing and established the Qing dynasty, which ruled until 1912. Emperors like Kangxi and Qianlong expanded collections and refurbished halls. The abdication of Puyi in 1912 ended imperial sovereignty, though parts of the Inner Court remained his residence for years. After 1925, the complex became the Palace Museum.',
+            },
+          ],
+        },
+        {
+          chapter_title: 'Chapter 2: Urban Planning and Symbolism',
+          sections: [
+            {
+              section_title: '2.1 North–South Axis and Cosmic Order',
+              content:
+                'The Forbidden City sits on Beijing’s central axis, aligned north–south to symbolize cosmic harmony. Southern gates and halls emphasize yang (public, imperial authority), while northern residential spaces emphasize yin (private, domestic life). This axial progression mirrors Confucian hierarchy and ritual order.',
+            },
+            {
+              section_title: '2.2 Color, Numbers, and Animal Motifs',
+              content:
+                'Vermilion walls and yellow glazed tiles signify imperial exclusivity; yellow was the emperor’s color. Odd numbers and multiples of nine recur in stair risers, nails on palace doors, and roof ridge ornaments, invoking completeness and sovereignty. Dragons symbolize imperial power; phoenixes denote the empress and auspicious union.',
+            },
+            {
+              section_title: '2.3 Gates, Courtyards, and Thresholds',
+              content:
+                'Monumental gates like Meridian Gate (Wumen) lead to layered courtyards controlling access. Raised thresholds require a step-over to demarcate sacred space and deter evil spirits. The increasing elevation of platforms and halls toward the inner sanctums reinforces rank and protocol.',
+            },
+          ],
+        },
+        {
+          chapter_title: 'Chapter 3: Architecture and Materials',
+          sections: [
+            {
+              section_title: '3.1 Timber-Frame Engineering (Dougong)',
+              content:
+                'Primary halls use massive timber frames with interlocking bracket sets (dougong) that distribute loads and provide resilience against earthquakes. Columns carry roof weight; walls are largely non-load-bearing, enabling large interior spans for ceremonies.',
+            },
+            {
+              section_title: '3.2 Roofs, Tiles, and Ridge Beasts',
+              content:
+                'Double-eaved, hipped roofs with yellow glazed tiles crown the most important structures. Roof ridges carry dragon and immortal figurines; the number of beasts signals a building’s rank, with the Hall of Supreme Harmony bearing the maximum.',
+            },
+            {
+              section_title: '3.3 Stone, Marble, and Drainage',
+              content:
+                'White marble balustrades and terraces elevate key halls, with intricate reliefs like the famous Cloud-Dragon ramp. An advanced drainage system of bronze spouts shaped like dragon heads channels rain, protecting foundations and symbolizing benevolent rule.',
+            },
+          ],
+        },
+        {
+          chapter_title: 'Chapter 4: Key Spaces and Functions',
+          sections: [
+            {
+              section_title: '4.1 Outer Court: Halls of State',
+              content:
+                'The southern Outer Court hosted grand ceremonies. The Hall of Supreme Harmony (Taihe Dian) was the empire’s highest ceremonial space; the Halls of Central and Preserving Harmony supported rehearsals and examinations. These spaces projected imperial majesty to officials and envoys.',
+            },
+            {
+              section_title:
+                '4.2 Inner Court: Residential and Administrative Life',
+              content:
+                'The Inner Court housed the emperor’s living quarters and daily governance. The Palace of Heavenly Purity, the Hall of Union, and the Palace of Earthly Tranquility formed a symbolic trio of cosmic balance. Workshops, libraries, and gardens supported court life.',
+            },
+            {
+              section_title: '4.3 Imperial Garden and Ancillary Structures',
+              content:
+                'The Imperial Garden at the northern end offers rockeries, pavilions, and ancient cypresses for leisure and ritual. Side courts contained kitchens, archives, armories, and the Bureau of Astronomy, forming a self-sufficient city within a city.',
+            },
+          ],
+        },
+        {
+          chapter_title: 'Chapter 5: Court Culture and Daily Life',
+          sections: [
+            {
+              section_title: '5.1 Rituals, Etiquette, and Bureaucracy',
+              content:
+                'Court protocol regulated everything from dress to movement through spaces. Civil and military officials were organized in ranks; memorials and edicts flowed through an elaborate bureaucracy. Ritual precision affirmed the emperor’s mandate and moral authority.',
+            },
+            {
+              section_title: '5.2 Empresses, Consorts, and Eunuchs',
+              content:
+                'Women of the Inner Court influenced art patronage and palace culture, while eunuchs handled intimate services and logistics. Their proximity to power sometimes sparked intrigue, prompting periodic reforms to reassert scholar-official oversight.',
+            },
+            {
+              section_title: '5.3 Collections: Art, Books, and Treasures',
+              content:
+                'The palace housed vast collections of paintings, calligraphy, bronzes, jades, clocks, and rare books. Many were commissioned or cataloged by emperors; the Qianlong Emperor notably left extensive inscriptions and curated themed suites.',
+            },
+          ],
+        },
+        {
+          chapter_title:
+            'Chapter 6: Crises, Repairs, and Modern Transformations',
+          sections: [
+            {
+              section_title: '6.1 Fires, Wars, and Looting',
+              content:
+                'Timber construction made the palace vulnerable to fires; several halls were rebuilt across centuries. Foreign incursions and internal upheavals led to losses and repairs, reshaping parts of the complex while preserving core layouts.',
+            },
+            {
+              section_title:
+                '6.2 From Imperial Residence to Museum (1912–Present)',
+              content:
+                'After the 1912 abdication, the palace gradually transitioned to public heritage. The Palace Museum, founded in 1925, began systematic cataloging, conservation, and exhibitions, transforming imperial exclusivity into educational access.',
+            },
+            {
+              section_title: '6.3 UNESCO World Heritage and Conservation',
+              content:
+                'Recognized by UNESCO for its universal value, the site undergoes continuous conservation using traditional carpentry alongside modern science. Policies balance preserving authenticity with visitor management and risk mitigation.',
+            },
+          ],
+        },
+        {
+          chapter_title: 'Chapter 7: The Forbidden City in Global Context',
+          sections: [
+            {
+              section_title: '7.1 Comparative Palatial Architecture',
+              content:
+                'The Forbidden City’s scale and ritual axiality invite comparisons with Versailles, Topkapi, and Kyoto’s imperial palaces. Its codified hierarchy and timber technology represent a distinctive East Asian palatial tradition.',
+            },
+            {
+              section_title: '7.2 Influence on East Asian Capitals',
+              content:
+                'Chinese imperial planning influenced Korean and Vietnamese royal complexes. Elements like cardinal alignment, courtyards, and color codes migrated across courts through diplomatic exchange and artisan networks.',
+            },
+            {
+              section_title: '7.3 Cultural Representation and Media',
+              content:
+                'Films, literature, and exhibitions have globalized the palace’s image, shaping public understanding of Chinese history. Museology and digital reconstructions broaden access while raising debates about interpretation and context.',
+            },
+          ],
+        },
+        {
+          chapter_title: 'Chapter 8: Visiting and Interpreting the Site Today',
+          sections: [
+            {
+              section_title: '8.1 Orientation: Gates and Routes',
+              content:
+                'Typical visits begin at Meridian Gate, traverse the three great halls, and end at the Gate of Divine Might near Jingshan Park. Side galleries house themed exhibits; planning extra time allows deeper exploration of less crowded courts.',
+            },
+            {
+              section_title: '8.2 Reading the Space: What to Look For',
+              content:
+                'Notice bracket sets, roof figurines, carved ramps, door-nail patterns, and threshold heights. Interpretations of rank, ritual, and yin–yang balance enhance appreciation of how architecture encoded power.',
+            },
+            {
+              section_title: '8.3 Preservation Etiquette and Sustainability',
+              content:
+                'Respect restricted areas, avoid touching painted surfaces, and follow photography guidelines. Visitor flows, environmental monitoring, and careful maintenance help ensure the site’s longevity for future generations.',
+            },
+          ],
+        },
+      ],
+      summary:
+        'This course explores the Forbidden City’s origin, urban symbolism, timber-frame architecture, palace hierarchy, and court culture from the Ming through the Qing to its modern role as the Palace Museum. Learners will understand how spatial design encoded imperial power, how collections and rituals shaped daily life, and how conservation today balances authenticity with access.',
+      mcq: [
+        {
+          question:
+            'Under which emperor was the Forbidden City constructed between 1406 and 1420?',
+          options: [
+            { option: 'Yongle Emperor', is_correct: true },
+            { option: 'Hongwu Emperor', is_correct: false },
+            { option: 'Kangxi Emperor', is_correct: false },
+            { option: 'Qianlong Emperor', is_correct: false },
+          ],
+        },
+        {
+          question:
+            'Which architectural system distributes roof loads using interlocking brackets?',
+          options: [
+            { option: 'Dougong', is_correct: true },
+            { option: 'Post-and-lintel in stone', is_correct: false },
+            { option: 'Roman barrel vault', is_correct: false },
+            { option: 'Flying buttress', is_correct: false },
+          ],
+        },
+        {
+          question:
+            'Which hall served as the highest ceremonial space in the Outer Court?',
+          options: [
+            {
+              option: 'Hall of Supreme Harmony (Taihe Dian)',
+              is_correct: true,
+            },
+            { option: 'Palace of Heavenly Purity', is_correct: false },
+            { option: 'Hall of Union', is_correct: false },
+            { option: 'Palace of Earthly Tranquility', is_correct: false },
+          ],
+        },
+        {
+          question:
+            'What roof tile color signified imperial exclusivity in the Forbidden City?',
+          options: [
+            { option: 'Yellow glazed tiles', is_correct: true },
+            { option: 'Blue ceramic tiles', is_correct: false },
+            { option: 'Green earthen tiles', is_correct: false },
+            { option: 'Black lacquered tiles', is_correct: false },
+          ],
+        },
+        {
+          question: 'The Forbidden City aligns primarily along which axis?',
+          options: [
+            { option: 'North–South axis', is_correct: true },
+            { option: 'East–West axis', is_correct: false },
+            { option: 'Diagonal northeast–southwest', is_correct: false },
+            { option: 'Circular radial plan', is_correct: false },
+          ],
+        },
+        {
+          question:
+            'Which dynasty succeeded the Ming and continued to use the Forbidden City?',
+          options: [
+            { option: 'Qing dynasty', is_correct: true },
+            { option: 'Yuan dynasty', is_correct: false },
+            { option: 'Song dynasty', is_correct: false },
+            { option: 'Tang dynasty', is_correct: false },
+          ],
+        },
+        {
+          question:
+            'What do the dragon roof figurines and door-nail counts primarily signify?',
+          options: [
+            {
+              option: 'Building rank and imperial authority',
+              is_correct: true,
+            },
+            { option: 'Acoustic tuning of halls', is_correct: false },
+            { option: 'Fire suppression technology', is_correct: false },
+            { option: 'Seasonal calendar markers', is_correct: false },
+          ],
+        },
+        {
+          question:
+            'Which space marks the typical visitor entrance to the Forbidden City?',
+          options: [
+            { option: 'Meridian Gate (Wumen)', is_correct: true },
+            { option: 'Gate of Divine Might', is_correct: false },
+            { option: 'Tiananmen Gate', is_correct: false },
+            { option: 'Donghua Gate', is_correct: false },
+          ],
+        },
+        {
+          question: 'After 1925, the Forbidden City primarily functioned as:',
+          options: [
+            { option: 'The Palace Museum', is_correct: true },
+            { option: 'A military headquarters', is_correct: false },
+            { option: 'The national parliament', is_correct: false },
+            { option: 'An imperial residence', is_correct: false },
+          ],
+        },
+        {
+          question:
+            'Which engineering feature helps protect terraces and symbolism during rainfall?',
+          options: [
+            { option: 'Dragon-head drainage spouts', is_correct: true },
+            { option: 'Hidden cistern catacombs', is_correct: false },
+            { option: 'Lead-lined gutters', is_correct: false },
+            { option: 'Thatched eave extensions', is_correct: false },
+          ],
+        },
+      ],
+      complexity: 0,
+    },
   ];
 
   findAllDomaine() {
