@@ -123,7 +123,7 @@ const EditProfil = () => {
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView>
-        <GoBack />
+        <GoBack screen={'profil'}/>
         <View style={styles.container}>
           <Text style={styles.title}>Edit</Text>
 

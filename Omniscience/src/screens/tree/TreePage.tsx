@@ -3,18 +3,17 @@ import {
   View,
   Dimensions,
   FlatList,
-  Image,
   TouchableOpacity,
   ListRenderItem,
   ViewToken,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import GoBack from '../../assets/images/share/goBack.svg';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {useEffect, createRef, useState, useRef, useCallback} from 'react';
+import {useState, useRef} from 'react';
 import StepBackSVG from '../../assets/images/share/step-back.svg';
 import StepForwardSVG from '../../assets/images/share/step-forward.svg';
 import styles from '../home/styles/index.style';
+import GoBack from '../../components/goBack';
 
 const SimilarTopics = [
   {
@@ -647,7 +646,7 @@ const Tree = () => {
   const totalLength = SimilarTopics.length;
   const [currentIndex, setCurrentIndex] = useState(0);
   const listRef = useRef<FlatList<similarTopicType>>(null);
-  
+
   const renderItem: ListRenderItem<similarTopicType> = ({item, index}) => (
     <View style={[styles.slideItem]}>
       <Text>{item.title}</Text>
@@ -673,12 +672,7 @@ const Tree = () => {
 
   return (
     <SafeAreaView>
-      <GoBack
-        onPress={() => {
-          navigation.goBack();
-        }}
-      />
-
+      <GoBack screen={'home'} />
       <View
         style={{
           position: 'relative',
