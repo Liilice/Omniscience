@@ -31,12 +31,11 @@ const Course = () => {
   useEffect(() => {
     const fetchData = async () => {
       const data = await FetchUtils({
-        url: `courses/${courseId}`,
+        url: `neos4j/${courseId}`,
         method: 'GET',
         bearer: userToken,
       });
       if (data) {
-        console.log('data', data);
         setCourseData(data);
       }
     };
@@ -47,12 +46,14 @@ const Course = () => {
   const component = {
     Course: (
       <DataBlock
-        data={courseData?.courseId[0]}
+        data={courseData}
         isVisible={isVisible}
         setIsVisible={setIsVisible}
       />
     ),
-    Evaluation: <Evaluation />,
+    Evaluation: (
+      <Evaluation data={courseData} topicId={courseId}/>
+    ),
   };
 
   return (

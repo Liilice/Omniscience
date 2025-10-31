@@ -37,28 +37,25 @@ const List = ({course, setRefresh}: Props) => {
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const unSaved = async (item: Course) => {
-    console.log('item unSaved', item);
     const bodyData = {
-      courseId: item.id,
       saved: false,
     };
-    const data = await FetchUtils({
+    await FetchUtils({
       url: `courses/${item.id}`,
       method: 'PATCH',
       bearer: userToken,
-      dataObject: bodyData
+      dataObject: bodyData,
     });
-    console.log('PATCH', data);
+    setRefresh(true);
   };
 
   const deleted = async (item: Course) => {
-    console.log('deleted unSaved', item);
-    const data = await FetchUtils({
+    await FetchUtils({
       url: `courses/${item.id}`,
       method: 'DELETE',
       bearer: userToken,
     });
-    console.log('delete', data);
+    setRefresh(true);
   };
 
   const renderItem: ListRenderItem<Course> = ({item}) => {
@@ -98,7 +95,7 @@ const List = ({course, setRefresh}: Props) => {
 
           <SeeCourseSvg
             onPress={() => {
-              navigation.navigate('Course', {courseId: item.id});
+              navigation.navigate('Course', {courseId: +item.courseId});
             }}
           />
         </View>

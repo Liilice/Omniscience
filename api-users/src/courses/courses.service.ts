@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -19,6 +24,7 @@ export class CoursesService {
     private roadmapRepository: Repository<Roadmap>,
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    @Inject(forwardRef(() => RoadmapsService))
     private readonly roadmapsService: RoadmapsService,
     private readonly neo4jService: Neos4jService,
   ) {}

@@ -5,10 +5,13 @@ import {
   Delete,
   UseGuards,
   Req,
+  Patch,
+  Body,
 } from '@nestjs/common';
 import { RoadmapsService } from './roadmaps.service';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AuthGuard } from 'src/auth/auth.guard';
+import { CreateCourseDto } from 'src/courses/dto/create-course.dto';
 
 @UseGuards(AuthGuard)
 @ApiBearerAuth('access-token')
@@ -23,6 +26,16 @@ export class RoadmapsController {
   @Get()
   findAll() {
     return this.roadmapsService.findAll();
+  }
+
+  @ApiOperation({
+    description: 'Describe a user roadmap',
+    summary: 'Describe a user roadmap',
+  })
+  @Patch(`users`)
+  userRoadmap(@Req() req: any, @Body() createCourseDto: CreateCourseDto) {
+    const userId = req.user.sub;
+    return this.roadmapsService.userRoadmap(userId, createCourseDto);
   }
 
   @ApiOperation({

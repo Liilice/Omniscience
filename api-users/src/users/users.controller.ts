@@ -13,6 +13,7 @@ import {
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { ResetPasswordDto } from './dto/resetPassword.dto';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -63,9 +64,8 @@ export class UsersController {
   @Get('ownData')
   async getOwnData(@Req() req: any) {
     const userUid = req.user.sub;
-    return this.usersService.findOne(userUid)
+    return this.usersService.findOne(userUid);
   }
-
 
   @ApiOperation({ description: 'List users', summary: 'Fetch a list of users' })
   @Get()
@@ -91,13 +91,25 @@ export class UsersController {
     return this.usersService.create(createUserDto);
   }
 
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
   @ApiOperation({
-    description: 'Patch a user',
-    summary: 'Patch an existing user',
+    description: 'Update user info ',
+    summary: 'Update user info',
   })
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
-    return this.usersService.update(id, updateUserDto);
+  @Patch()
+  update(@Body() updateUserDto: UpdateUserDto, @Req() req: any) {
+    const userUid = req.user.sub;
+    return this.usersService.update(userUid, updateUserDto);
+  }
+
+  @ApiOperation({
+    description: 'Reset user password',
+    summary: 'Reset user password',
+  })
+  @Post('resetPasssord')
+  resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
+    return this.usersService.resetPassword(resetPasswordDto);
   }
 
   @ApiOperation({

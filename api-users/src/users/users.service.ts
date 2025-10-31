@@ -1,4 +1,8 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -7,6 +11,7 @@ import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 import { JwtService } from '@nestjs/jwt';
+import { ResetPasswordDto } from './dto/resetPassword.dto';
 
 @Injectable()
 export class UsersService {
@@ -93,11 +98,30 @@ export class UsersService {
       updateUserDto.email = email;
     }
 
+    if (updateUserDto.score) {
+      updateUserDto.score = updateUserDto.score + user.score;
+    }
+
     const updatedUser = this.userRepository.merge(user, updateUserDto);
     const savedUser = await this.userRepository.save(updatedUser);
-    const { password, ...userData } = savedUser;
 
+    const { password, ...userData } = savedUser;
     return userData;
+  }
+
+  async resetPassword(resetPasswordDto: ResetPasswordDto) {
+    const user = await this.userRepository.findOne({
+      where: { email: resetPasswordDto.email },
+    });
+
+    if (!user) throw new NotFoundException(`Email not found`);
+
+    resetPasswordDto.password = await this.hashPassword(
+      resetPasswordDto.password,
+    );
+    const updatePassword = this.userRepository.merge(user, resetPasswordDto);
+    await this.userRepository.save(updatePassword);
+    return { succes: true };
   }
 
   async remove(id: string): Promise<void> {

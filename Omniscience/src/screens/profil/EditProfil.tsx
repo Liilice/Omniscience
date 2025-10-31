@@ -5,7 +5,6 @@ import {
   View,
   ScrollView,
   Text,
-  GestureResponderEvent,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import GoBack from '../../components/goBack';
@@ -13,10 +12,14 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import styles from './styles/MyProfil.style';
 import {ProfilFormData} from '../../interface/Formik.interface';
-import {ProfilData} from '../../type/ProfilScreen';
 import {useContext, useEffect, useState} from 'react';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {AuthContext} from '../../../App';
+import type {EditProfilForm, ProfilStackParamList} from '../../type/ProfilScreen';
+import {useNavigation} from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+
+const isFilled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
 
 const validationSchema = Yup.object().shape({
   firstname: Yup.string().required('This field is required'),
@@ -24,34 +27,49 @@ const validationSchema = Yup.object().shape({
   email: Yup.string()
     .email('Enter valid email')
     .required('This field is required'),
-  phone: Yup.string()
-    .min(10, 'Must be exactly 10 digits')
-    .max(10, 'Must be exactly 10 digits')
-    .matches(/^[0-9]+$/, 'Must be only digits')
-    .required('This field is required'),
   password: Yup.string()
-    .min(6, 'Password is too short')
-    .max(25, 'Password is too long')
-    .required('This field is required')
-    .matches(
-      /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{7,}$/,
-      'Must contain minimum 7 caracters, at least one uppercase letter, one lowercase letter, one number and one special character',
+    .transform(v => (typeof v === 'string' && v.trim() === '' ? undefined : v))
+    .test(
+      'pw-min',
+      'Password is too short',
+      v => !isFilled(v) || (v as string).length >= 6,
+    )
+    .test(
+      'pw-max',
+      'Password is too long',
+      v => !isFilled(v) || (v as string).length <= 25,
+    )
+    .test(
+      'pw-strength',
+      'Must contain minimum 7 characters, at least one uppercase letter, one lowercase letter, one number and one special character',
+      v =>
+        !isFilled(v) ||
+        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{7,}$/.test(
+          v as string,
+        ),
     ),
-  confirmPassword: Yup.string()
-    .min(6, 'Password is too short')
-    .max(25, 'Password is too long')
-    .oneOf([Yup.ref('password')], 'Passwords do not match')
-    .required('This field is required'),
+  confirmPassword: Yup.string().when('password', {
+    is: (val: unknown) => isFilled(val),
+    then: schema =>
+      schema
+        .required('Please confirm your password')
+        .oneOf([Yup.ref('password')], 'Passwords do not match'),
+    otherwise: schema => schema.optional(),
+  }),
 });
 
-const MyProfil = () => {
+const EditProfil = () => {
   const [initialValues, setProfil] = useState<ProfilFormData>({
     firstname: '',
     lastname: '',
     email: '',
-    password: '',
-    confirmPassword: '',
+    password: undefined,
+    confirmPassword: undefined,
   });
+
+  const navigation =
+    useNavigation<StackNavigationProp<ProfilStackParamList>>();
+
   const {userToken} = useContext(AuthContext);
 
   const fetchData = async (token: string) => {
@@ -64,16 +82,15 @@ const MyProfil = () => {
 
   useEffect(() => {
     if (!userToken) return;
-
     (async () => {
       try {
         const data = await fetchData(userToken);
         setProfil({
-          firstname: data.firstname,
-          lastname: data.lastname,
-          email: data.email,
-          password: '',
-          confirmPassword: '',
+          firstname: data.firstname ?? '',
+          lastname: data.lastname ?? '',
+          email: data.email ?? '',
+          password: undefined,
+          confirmPassword: undefined,
         });
       } catch (err) {
         console.error('fetch error', err);
@@ -81,21 +98,41 @@ const MyProfil = () => {
     })();
   }, [userToken]);
 
-  const handleSubmit = (values: ProfilFormData) => {
-    console.log('values', values);
+  const onSubmitForm = async (values: ProfilFormData) => {
+    let payload: EditProfilForm = {
+      email: values.email,
+      firstname: values.firstname,
+      lastname: values.lastname,
+    };
+    if (values.password) {
+      payload = {...payload, password: values.password};
+    }
+
+    const data = await FetchUtils({
+      url: `users`,
+      method: 'PATCH',
+      bearer: userToken,
+      dataObject: payload,
+    });
+
+    if (data) {
+      navigation.navigate('ProfilPage');
+    }
   };
 
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView>
-        <GoBack />
+        <GoBack screen={'profil'}/>
         <View style={styles.container}>
           <Text style={styles.title}>Edit</Text>
+
           <Formik
             initialValues={initialValues}
-            onSubmit={handleSubmit}
             enableReinitialize
-            validationSchema={validationSchema}>
+            validationSchema={validationSchema}
+            validateOnMount
+            onSubmit={onSubmitForm}>
             {({
               handleChange,
               handleBlur,
@@ -103,7 +140,7 @@ const MyProfil = () => {
               handleSubmit,
               errors,
               touched,
-              isValid,
+              isSubmitting,
             }) => (
               <View>
                 {/* firstname */}
@@ -112,8 +149,8 @@ const MyProfil = () => {
                   style={styles.input}
                   onChangeText={handleChange('firstname')}
                   onBlur={handleBlur('firstname')}
-                  value={values.firstname}
-                  placeholder="Entrer firstname"
+                  value={values.firstname ?? ''}
+                  placeholder="Enter firstname"
                 />
                 {errors.firstname && touched.firstname && (
                   <Text style={styles.error}>{errors.firstname}</Text>
@@ -124,8 +161,8 @@ const MyProfil = () => {
                   style={styles.input}
                   onChangeText={handleChange('lastname')}
                   onBlur={handleBlur('lastname')}
-                  value={values.lastname}
-                  placeholder="Entrer lastname"
+                  value={values.lastname ?? ''}
+                  placeholder="Enter lastname"
                 />
                 {errors.lastname && touched.lastname && (
                   <Text style={styles.error}>{errors.lastname}</Text>
@@ -136,14 +173,15 @@ const MyProfil = () => {
                   style={styles.input}
                   onChangeText={handleChange('email')}
                   onBlur={handleBlur('email')}
-                  value={values.email}
-                  placeholder="Entrer email"
+                  value={values.email ?? ''}
+                  placeholder="Enter email"
                   autoCapitalize="none"
                   keyboardType="email-address"
                 />
                 {errors.email && touched.email && (
                   <Text style={styles.error}>{errors.email}</Text>
                 )}
+
                 {/* password */}
                 <Text style={styles.label}>Password: </Text>
                 <TextInput
@@ -157,6 +195,7 @@ const MyProfil = () => {
                 {errors.password && touched.password && (
                   <Text style={styles.error}>{errors.password}</Text>
                 )}
+
                 {/* confirmPassword */}
                 <Text style={styles.label}>Confirm Password: </Text>
                 <TextInput
@@ -170,10 +209,11 @@ const MyProfil = () => {
                 {errors.confirmPassword && touched.confirmPassword && (
                   <Text style={styles.error}>{errors.confirmPassword}</Text>
                 )}
+
                 <TouchableOpacity
-                  style={isValid ? styles.buttonValid : styles.buttonInvalid}
-                  onPress={handleSubmit as (e?: GestureResponderEvent) => void}
-                  disabled={!isValid}>
+                  style={styles.buttonValid}
+                  onPress={() => handleSubmit()}
+                  disabled={isSubmitting}>
                   <Text style={styles.buttonText}>EDIT</Text>
                 </TouchableOpacity>
               </View>
@@ -185,4 +225,4 @@ const MyProfil = () => {
   );
 };
 
-export default MyProfil;
+export default EditProfil;

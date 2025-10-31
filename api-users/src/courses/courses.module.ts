@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { CoursesService } from './courses.service';
 import { CoursesController } from './courses.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -9,9 +9,13 @@ import { RoadmapsModule } from 'src/roadmaps/roadmaps.module';
 import { Neos4jModule } from 'src/neos4j/neos4j.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Course, Roadmap, User]), RoadmapsModule, Neos4jModule],
+  imports: [
+    TypeOrmModule.forFeature([Course, Roadmap, User]),
+    forwardRef(() => RoadmapsModule),
+    Neos4jModule,
+  ],
   controllers: [CoursesController],
   providers: [CoursesService],
-  exports: [CoursesService]
+  exports: [CoursesService],
 })
 export class CoursesModule {}

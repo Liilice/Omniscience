@@ -140,7 +140,8 @@ const Auth = () => {
       method: url[activeScreen].method,
       dataObject: values,
     });
-    if (data && data.statusCode) return setErrorForm('Something wrong happen');
+    if (data && data.statusCode)
+      return setErrorForm('Email or password was invalid.');
 
     if (data && data.accessToken) {
       const token = data.accessToken;
@@ -245,6 +246,15 @@ const Auth = () => {
                     </View>
                   );
                 })}
+                {activeScreen === 'Login' && (
+                  <TouchableOpacity
+                    onPress={() => navigation.navigate('ResetPassword')}
+                    style={styles.forgotPassword}>
+                    <Text style={styles.forgotPasswordText}>
+                      Forgot password ?
+                    </Text>
+                  </TouchableOpacity>
+                )}
                 <TouchableOpacity
                   style={isValid ? styles.buttonValid : styles.buttonInvalid}
                   onPress={handleSubmit as (e?: GestureResponderEvent) => void}

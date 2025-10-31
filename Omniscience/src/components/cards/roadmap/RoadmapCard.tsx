@@ -7,7 +7,7 @@ import {Typo, TypoSize} from '../../../constants/constant';
 import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import type {RootStackParamList} from '../../../type/AppScreen';
-import type { Course } from '../../../type/CourseScreen';
+import type {Course} from '../../../type/CourseScreen';
 
 type props = {
   course: Course;
@@ -18,7 +18,7 @@ const STATE_LABELS = {
   IN_PROGRESS: 'In progress',
   COMPLETED: 'Completed',
   TO_DO: 'To do',
-}
+};
 
 const RoadmapCard = ({course, total}: props) => {
   const navigation =
@@ -31,19 +31,19 @@ const RoadmapCard = ({course, total}: props) => {
         course.position % 2 != 0 ? styles.left : styles.right,
       ]}
       key={course.courseTitle}>
-      <TouchableOpacity style={styles.saveSvg}>
+      {/* <TouchableOpacity style={styles.saveSvg}>
         {course.saved ? <SaveSvg /> : <SaveSvg />}
-      </TouchableOpacity>
+      </TouchableOpacity> */}
       <Text style={[styles.fontMichroma, styles.courseTitle]}>
         {course.courseTitle}
       </Text>
       <Text style={[styles.fontMichroma, {fontSize: TypoSize.Paragraphe_m}]}>
         {STATE_LABELS[course.state]}
       </Text>
-      <Text style={styles.percentText}>{course.percent * 100} %</Text>
+      <Text style={styles.percentText}>{course.percent} %</Text>
       <View style={[styles.barView]}>
         <View
-          style={[styles.progressBar, {width: `${course.percent * 100}%`}]}
+          style={[styles.progressBar, {width: `${course.percent}%`}]}
         />
       </View>
       <View style={[styles.positionBlock]}>
@@ -52,7 +52,7 @@ const RoadmapCard = ({course, total}: props) => {
         </Text>
         <SeeCourseSvg
           onPress={() => {
-            navigation.navigate('Course', {courseId: course.id});
+            navigation.navigate('Course', {courseId: +course.courseId});
           }}
         />
       </View>
