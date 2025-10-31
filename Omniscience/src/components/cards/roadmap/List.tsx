@@ -44,16 +44,18 @@ const List = ({course, setRefresh}: Props) => {
       url: `courses/${item.id}`,
       method: 'PATCH',
       bearer: userToken,
-      dataObject: bodyData
+      dataObject: bodyData,
     });
+    setRefresh(true);
   };
 
   const deleted = async (item: Course) => {
-    const data = await FetchUtils({
+    await FetchUtils({
       url: `courses/${item.id}`,
       method: 'DELETE',
       bearer: userToken,
     });
+    setRefresh(true);
   };
 
   const renderItem: ListRenderItem<Course> = ({item}) => {
