@@ -30,7 +30,11 @@ const ContentPage = ({
 
   return (
     <View style={[styles.container, {top: currentOffset}]}>
-      <ScrollView style={styles.tableContainer}>
+      <ScrollView
+        style={{flex: 1}} 
+        contentContainerStyle={styles.tableContainer} 
+        keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled>
         <Text style={[styles.summary, styles.fontMichroma]}>
           Table of content
         </Text>
