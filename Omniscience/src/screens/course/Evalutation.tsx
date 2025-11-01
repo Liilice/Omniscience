@@ -12,7 +12,7 @@ type Data = {mcq: Question[]};
 
 type EvaluationProps = {
   data: any;
-  topicId: number;
+  topicId: string;
 };
 
 const STATE_LABELS = {

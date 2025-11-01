@@ -7,7 +7,7 @@ export type RootStackParamList = {
   Tabs: {screen?: keyof TabParamList};
   Auth: {screen?: keyof TabParamList; item?: string};
   ResetPassword: undefined;
-  Course: {courseId: number};
+  Course: {courseId: string};
   Tree: {topicId: number};
 };
 

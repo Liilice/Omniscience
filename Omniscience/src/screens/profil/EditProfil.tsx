@@ -15,9 +15,12 @@ import {ProfilFormData} from '../../interface/Formik.interface';
 import {useContext, useEffect, useState} from 'react';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {AuthContext} from '../../../App';
-import type {EditProfilForm, ProfilStackParamList} from '../../type/ProfilScreen';
+import type {
+  EditProfilForm,
+  ProfilStackParamList,
+} from '../../type/ProfilScreen';
 import {useNavigation} from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
+import {StackNavigationProp} from '@react-navigation/stack';
 
 const isFilled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
 
@@ -67,8 +70,7 @@ const EditProfil = () => {
     confirmPassword: undefined,
   });
 
-  const navigation =
-    useNavigation<StackNavigationProp<ProfilStackParamList>>();
+  const navigation = useNavigation<StackNavigationProp<ProfilStackParamList>>();
 
   const {userToken} = useContext(AuthContext);
 
@@ -123,9 +125,11 @@ const EditProfil = () => {
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView>
-        <GoBack screen={'profil'}/>
         <View style={styles.container}>
-          <Text style={styles.title}>Edit</Text>
+          <View style={{marginBottom: 20}}>
+              <GoBack screen={'profil'} />
+            <Text style={styles.title}>Edit</Text>
+          </View>
 
           <Formik
             initialValues={initialValues}

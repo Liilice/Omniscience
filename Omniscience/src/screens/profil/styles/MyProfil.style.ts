@@ -15,6 +15,8 @@ const styles = StyleSheet.create({
     fontFamily: Typo.Michroma_Regular,
     textAlign: 'center',
     fontSize: TypoSize.Header_m,
+    position: 'absolute',
+    right: '40%'
   },
   label: {
     fontFamily: Typo.IBMPlexMono_Regular,
