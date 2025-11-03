@@ -5,15 +5,16 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {AuthContext} from '../../../App';
 import {useContext, useEffect, useState} from 'react';
-import { ProfilData } from '../../type/ProfilScreen';
+import {ProfilData} from '../../type/ProfilScreen';
+import {getApiPath} from '../../constants/apiConstant';
 
 const ProfilPage = () => {
   const {userToken} = useContext(AuthContext);
-  const [profilData, setProfilData] = useState<ProfilData | null >(null);
+  const [profilData, setProfilData] = useState<ProfilData | null>(null);
 
   const fetchData = async (token: string) => {
     return await FetchUtils({
-      url: `users/ownData`,
+      url: `${getApiPath().urlNest}/users/ownData`,
       method: 'GET',
       bearer: token,
     });
@@ -25,7 +26,7 @@ const ProfilPage = () => {
     (async () => {
       try {
         const data = await fetchData(userToken);
-        setProfilData(data)
+        setProfilData(data);
       } catch (err) {
         console.error('fetch error', err);
       }
@@ -35,8 +36,8 @@ const ProfilPage = () => {
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView>
-        <ProfilCard profilData={profilData}/>
-        <Settings/>
+        <ProfilCard profilData={profilData} />
+        <Settings />
       </ScrollView>
     </SafeAreaView>
   );

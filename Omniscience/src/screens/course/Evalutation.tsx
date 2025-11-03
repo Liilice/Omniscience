@@ -5,13 +5,11 @@ import styles from './styles/evaluation.styles';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {AuthContext} from '../../../App';
 import ScoreModal from './ScoreModal';
-
-type Option = {option: string; is_correct: boolean};
-type Question = {question: string; options: Option[]};
-type Data = {mcq: Question[]};
+import {getApiPath} from '../../constants/apiConstant';
+import {MCQOption, MCQ, Content} from '../../interface/topic.interface';
 
 type EvaluationProps = {
-  data: any;
+  data: Content;
   topicId: string;
 };
 
@@ -34,7 +32,7 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
     if (!data?.mcq) return;
     const answers: Record<string, string> = {};
     for (const item of data.mcq) {
-      const trueAnswer = item.options.find((opt: Option) => opt.is_correct);
+      const trueAnswer = item.options.find((opt: MCQOption) => opt.is_correct);
       if (trueAnswer) answers[item.question] = trueAnswer.option;
     }
     setAllAnwser(answers);
@@ -60,7 +58,7 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
     const scoreToSend = scorePercent * 1 ** 2;
 
     await FetchUtils({
-      url: `users`,
+      url: `${getApiPath().urlNest}/users`,
       method: `PATCH`,
       bearer: userToken,
       dataObject: {score: scoreToSend},
@@ -77,7 +75,7 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
     };
 
     const stateOfCourse = await FetchUtils({
-      url: `roadmaps/users`,
+      url: `${getApiPath().urlNest}/roadmaps/users`,
       method: `Patch`,
       bearer: userToken,
       dataObject: upsertCourse,
@@ -89,7 +87,7 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
   return (
     <ScrollView>
       <View style={styles.container}>
-        {data?.mcq?.map((item: Question, index: number) => (
+        {data?.mcq?.map((item: MCQ, index: number) => (
           <View key={`${index}_mcq`} style={{marginBottom: 15}}>
             <Text style={[styles.text, styles.sizeM, {marginBottom: 12}]}>
               {item.question}

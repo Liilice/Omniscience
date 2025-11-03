@@ -35,12 +35,14 @@ const Course = () => {
   const [activeTabs, setActiveTabs] = useState<Tab>('Course');
   const [isVisible, setIsVisible] = useState(false);
   const {isConnectNeoApi, isConnectNestApi} = useApi();
+  const [offline, setOffline] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
       const pingNest = await isConnectNestApi();
       const pingNeo = await isConnectNeoApi();
       if (!pingNest.ok || !pingNeo.ok) {
+        setOffline(true);
         const saveCourse = await readCourseJson(courseId);
         if (saveCourse) {
           setCourseData({status: 'success', data: saveCourse});
@@ -71,7 +73,9 @@ const Course = () => {
         setIsVisible={setIsVisible}
       />
     ),
-    Evaluation: <Evaluation data={courseData.data} topicId={courseId} />,
+    Evaluation: (
+      <Evaluation data={courseData.data?.content} topicId={courseId} />
+    ),
   };
 
   if (courseData.status === 'loading') {
@@ -96,29 +100,31 @@ const Course = () => {
           }}
           style={styles.close}
         />
-        <TouchableOpacity
-          onPress={async () => {
-            try {
-              if (!courseData.data) {
-                Alert.alert('Download', 'No course found');
-                return;
+        {!offline && (
+          <TouchableOpacity
+            onPress={async () => {
+              try {
+                if (!courseData.data) {
+                  Alert.alert('Download', 'No course found');
+                  return;
+                }
+                const entry = await saveCourseJson(
+                  courseId,
+                  courseData.data,
+                  courseData.data.title,
+                );
+                Alert.alert('Done', `« ${entry.title} » id avalable.`);
+              } catch (e: any) {
+                Alert.alert(
+                  'Erreur',
+                  e?.message ?? 'Cannot download this course',
+                );
               }
-              const entry = await saveCourseJson(
-                courseId,
-                courseData.data,
-                courseData.data.title,
-              );
-              Alert.alert('Done', `« ${entry.title} » id avalable.`);
-            } catch (e: any) {
-              Alert.alert(
-                'Erreur',
-                e?.message ?? 'Cannot download this course',
-              );
-            }
-          }}
-          style={{paddingHorizontal: 12, paddingVertical: 6}}>
-          <Text style={[styles.fontMichroma]}>Download</Text>
-        </TouchableOpacity>
+            }}
+            style={{paddingHorizontal: 12, paddingVertical: 6}}>
+            <Text style={[styles.fontMichroma]}>Download</Text>
+          </TouchableOpacity>
+        )}
         <Text
           style={[
             styles.fontMichroma,
@@ -129,17 +135,21 @@ const Course = () => {
           }}>
           Course
         </Text>
-        <Text
-          style={[
-            styles.fontMichroma,
-            activeTabs === 'Evaluation' && styles.activeTabs,
-          ]}
-          onPress={() => {
-            setActiveTabs('Evaluation');
-            setIsVisible(false);
-          }}>
-          Evaluation
-        </Text>
+
+        {!offline && (
+          <Text
+            style={[
+              styles.fontMichroma,
+              activeTabs === 'Evaluation' && styles.activeTabs,
+            ]}
+            onPress={() => {
+              setActiveTabs('Evaluation');
+              setIsVisible(false);
+            }}>
+            Evaluation
+          </Text>
+        )}
+
         {activeTabs === 'Course' && (
           <TouchableOpacity
             onPress={() => setIsVisible(prevState => !prevState)}>

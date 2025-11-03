@@ -35,7 +35,6 @@ export const FetchUtils = async ({
     }
 
     const response = await fetch(`${url}`, options);
-    console.log("response", response)
     if (!response.ok) {
       console.error(`HTTP error ${response.status}`);
       return await response.json();

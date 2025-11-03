@@ -11,7 +11,7 @@ const getStatus = async (apiPath: string): Promise<ApiPingResult> => {
     const body = ct.includes('application/json')
       ? await res.json()
       : await res.text();
-    if (!res.ok) {
+    if (body.status === 'unhealthy') {
       return {
         ok: false,
         status: res.status,
@@ -30,7 +30,7 @@ export const useApi = () => {
   };
 
   const isConnectNeoApi = async (): Promise<ApiPingResult> => {
-    return getStatus(getApiPath().urlNeo);
+    return getStatus(`${getApiPath().urlNeo}/db-health`);
   };
 
   return {isConnectNeoApi, isConnectNestApi};

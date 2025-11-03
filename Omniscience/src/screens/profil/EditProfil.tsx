@@ -21,6 +21,7 @@ import type {
 } from '../../type/ProfilScreen';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
+import { getApiPath } from '../../constants/apiConstant';
 
 const isFilled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
 
@@ -76,7 +77,7 @@ const EditProfil = () => {
 
   const fetchData = async (token: string) => {
     return await FetchUtils({
-      url: `users/ownData`,
+      url: `${getApiPath().urlNest}/users/ownData`,
       method: 'GET',
       bearer: token,
     });

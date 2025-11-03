@@ -57,9 +57,7 @@ const Index = () => {
       if (response.status === 'ok') {
         const data = response.results;
         setTopics({status: 'success', data});
-      } else {
-        setTopics({status: 'error'});
-      }
+      } 
     };
 
     fetchData();

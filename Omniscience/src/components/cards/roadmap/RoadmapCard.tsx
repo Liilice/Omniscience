@@ -52,7 +52,7 @@ const RoadmapCard = ({course, total}: props) => {
         </Text>
         <SeeCourseSvg
           onPress={() => {
-            navigation.navigate('Course', {courseId: +course.courseId});
+            navigation.navigate('Course', {courseId: course.courseId});
           }}
         />
       </View>
