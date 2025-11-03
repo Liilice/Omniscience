@@ -1,4 +1,4 @@
 .env
-*.txt
+neo4j_db_connection.txt
 venv/
 __pycache__/

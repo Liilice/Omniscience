@@ -1,0 +1,8 @@
+openai-agents
+asyncio
+pydantic
+python-dotenv
+fastapi
+uvicorn[standard]
+gunicorn
+neo4j~=5.28.0

@@ -321,7 +321,15 @@ driver = GraphDatabase.driver(URI, auth=AUTH)
 # ============================================================
 # API
 # ============================================================
-app = FastAPI()
+
+ROOT_PATH = os.getenv("ROOT_PATH", "")
+
+app = FastAPI(
+    root_path=ROOT_PATH,
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
+)
 
 def pack_node(node):
     if node is None:
@@ -365,13 +373,17 @@ class CourseDetailResponse(BaseModel):
 def api_versioning():
     return {"version": "Omniscience IA API v0.1"}
 
+@app.get("/health")
+def health():
+    return {"ok": True}
+
 @app.get("/db-health")
 def db_health():
     try:
         driver.verify_connectivity()
         return {"status": "healthy", "message": "Database connection successful."}
     except Exception as e:
-        return {"status": "unhealthy", "message": str(e)}
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/course/domain")
 async def ai_generate_domain(payload: DomainGeneration):
@@ -625,7 +637,7 @@ def courses_breadcrumbs(id: str):
         OPTIONAL MATCH (child)-[:BELONGS_TO]->(n)
         RETURN n, parent, child
         """
-        records, summary, keys = driver.execute_query(
+        result = driver.execute_query(
             cypher,
             id=id,
             database_=DB_NAME
