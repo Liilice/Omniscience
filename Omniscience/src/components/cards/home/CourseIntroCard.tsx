@@ -11,8 +11,13 @@ import type {RootStackParamList} from '../../../type/AppScreen';
 import {useContext, useEffect} from 'react';
 import {AuthContext} from '../../../../App';
 import {FetchUtils} from '../../../constants/fetchUtils';
+import { Topic } from '../../../interface/topic.interface';
 
-const CourseIntroCard = ({topics}: any) => {
+interface CourseIntroCardProps {
+  topic: Topic;
+}
+
+const CourseIntroCard = ({topic}: CourseIntroCardProps) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -41,50 +46,47 @@ const CourseIntroCard = ({topics}: any) => {
   };
 
   return (
-    topics &&
-    topics.map((topic: any) => (
-      <View style={styles.container} key={`course-${topic.id}`}>
-        <View style={styles.titleContainer}>
-          <AdnSvg />
-          <View style={styles.title}>
-            <Text style={styles.titleText}>{topic.title}</Text>
-          </View>
-        </View>
-
-        <Text style={styles.description}>{topic.summary}</Text>
-
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity
-            style={styles.buttonElement}
-            onPress={() => {
-              navigation.navigate('Tree', {topicId: topic.id.toString()});
-            }}>
-            <ThreeSvg />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.buttonElement}
-            onPress={() => {
-              if (!userToken) {
-                navigation.navigate('Auth', {
-                  screen: 'Roadmap',
-                  item: topic.id.toString(),
-                });
-              } else {
-                saveCourse(topic.id.toString());
-              }
-            }}>
-            <UnsaveSvg />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.buttonElement}
-            onPress={() => {
-              navigation.navigate('Course', {courseId: topic.id});
-            }}>
-            <SeeCourseSvg />
-          </TouchableOpacity>
+    <View style={styles.container}>
+      <View style={styles.titleContainer}>
+        <AdnSvg />
+        <View style={styles.title}>
+          <Text style={styles.titleText}>{topic.title}</Text>
         </View>
       </View>
-    ))
+
+      <Text style={styles.description}>{topic.content.summary}</Text>
+
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={styles.buttonElement}
+          onPress={() => {
+            navigation.navigate('Tree', {topicId: topic.id});
+          }}>
+          <ThreeSvg />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.buttonElement}
+          onPress={() => {
+            if (!userToken) {
+              navigation.navigate('Auth', {
+                screen: 'Roadmap',
+                item: topic.id,
+              });
+            } else {
+              saveCourse(topic.id);
+            }
+          }}>
+          <UnsaveSvg />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.buttonElement}
+          onPress={() => {
+            navigation.navigate('Course', {courseId: topic.id});
+          }}>
+          <SeeCourseSvg />
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 };
 

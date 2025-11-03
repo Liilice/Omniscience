@@ -34,7 +34,7 @@ export const FetchUtils = async ({
       options.body = JSON.stringify(dataObject);
     }
 
-    const response = await fetch(`${API_URL}/${url}`, options);
+    const response = await fetch(`${url}`, options);
     if (!response.ok) {
       console.error(`HTTP error ${response.status}`);
       return await response.json();

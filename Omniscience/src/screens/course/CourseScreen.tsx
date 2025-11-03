@@ -19,6 +19,7 @@ import {saveCourseJson} from '../profil/offline/storage';
 import {useApi} from '../../hooks/isConnect';
 import NetworkDown from '../../components/networkDown';
 import {readCourseJson} from '../profil/offline/storage';
+import {getApiPath} from '../../constants/apiConstant';
 
 type Tab = 'Course' | 'Evaluation';
 
@@ -50,7 +51,7 @@ const Course = () => {
       }
 
       const data = await FetchUtils({
-        url: `neos4j/${courseId}`,
+        url: `${getApiPath().urlNeo}/course/${courseId}`,
         method: 'GET',
         bearer: userToken,
       });
