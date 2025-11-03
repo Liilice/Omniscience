@@ -4,10 +4,10 @@ from typing import List
 class Section(BaseModel):
     section_title: str = Field(..., description="Title of the section", pattern=r"^\d+\.\d+")
     # FOR PRODUCTION
-    # content: str = Field(..., description="Instructional content of the section", min_length=2000)
+    content: str = Field(..., description="Instructional content of the section", min_length=1000)
     
     # FOR DEV PURPOSES ONLY (max length 50)
-    content: str = Field(..., description="Instructional content of the section", max_length=50)
+    #content: str = Field(..., description="Instructional content of the section", max_length=50)
 
 class Chapter(BaseModel):
     chapter_title: str = Field(..., description="Title of the chapter", pattern=r"^Chapter \d+:")
@@ -26,9 +26,9 @@ class CourseSchema(BaseModel):
     chapters: List[Chapter] = Field(..., description="List of chapters", min_items=5)
     
     # FOR PRODUCTION
-    #summary: str = Field(..., description="Overall summary of the course", min_length=2000)
+    summary: str = Field(..., description="Overall summary of the course", min_length=1000)
     
     # FOR DEV PURPOSES ONLY (max length 50)
-    summary: str = Field(..., description="Overall summary of the course", max_length=50)
+    #summary: str = Field(..., description="Overall summary of the course", max_length=50)
     mcq: List[MCQ] = Field(..., description="A multiple choice question related to the course content", min_items=10, max_items=10)
-    complexity: confloat(ge=0.1, le=1.0, multiple_of=0.1) = Field(..., description="Complexity score between 0 (basic) and 1 (advanced), rounded to the nearest 0.1")
+    complexity: confloat(ge=1.0, le=10.0, multiple_of=1) = Field(..., description="Complexity score between 0 (basic) and 1 (advanced), rounded to the nearest 0.1")

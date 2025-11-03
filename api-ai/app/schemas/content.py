@@ -4,10 +4,10 @@ from typing import List
 class SectionContent(BaseModel):
     section_title: str = Field(..., description="Title of the section", pattern=r"^\d+\.\d+")
     # FOR PRODUCTION
-    # content: str = Field(..., description="Instructional content of the section", min_length=2000)
+    content: str = Field(..., description="Instructional content of the section", min_length=1000)
     
     # FOR DEV PURPOSES ONLY (max length 50)
-    content: str = Field(..., description="Instructional content of the section", max_length=50)
+    #content: str = Field(..., description="Instructional content of the section", max_length=50)
 
 class ChapterContent(BaseModel):
     chapter_title: str = Field(..., description="Title of the chapter", pattern=r"^Chapter \d+:")
