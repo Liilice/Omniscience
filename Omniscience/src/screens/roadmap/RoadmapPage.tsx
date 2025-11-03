@@ -7,6 +7,7 @@ import List from '../../components/cards/roadmap/List';
 import RoadmapMap from '../../components/cards/roadmap/RoadmapMap';
 import {useFocusEffect} from '@react-navigation/native';
 import type {Course} from '../../type/CourseScreen';
+import {getApiPath} from '../../constants/apiConstant';
 
 const RoadmapPage = () => {
   const {userToken} = useContext(AuthContext);
@@ -15,7 +16,7 @@ const RoadmapPage = () => {
 
   const getUserTopics = async () => {
     const data = await FetchUtils({
-      url: 'users/courses',
+      url: `${getApiPath().urlNest}/users/courses`,
       method: 'GET',
       bearer: userToken,
     });

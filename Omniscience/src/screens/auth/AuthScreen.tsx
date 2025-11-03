@@ -18,6 +18,7 @@ import {FetchUtils} from '../../constants/fetchUtils';
 import {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {AuthContext} from '../../../App';
+import {getApiPath} from '../../constants/apiConstant';
 
 type AuthScreen = 'Login' | 'Register';
 
@@ -37,8 +38,8 @@ const Auth = () => {
     Register: 'Sign up',
   };
   const url = {
-    Login: {url: 'auth/login', method: 'POST'},
-    Register: {url: 'users', method: 'POST'},
+    Login: {url: `${getApiPath().urlNest}/auth/login`, method: 'POST'},
+    Register: {url: `${getApiPath().urlNest}/users`, method: 'POST'},
   };
 
   useEffect(() => {
@@ -135,11 +136,15 @@ const Auth = () => {
   ) as unknown as LoginFormData | ProfilFormData;
 
   const handleSubmit = async (values: LoginFormData | ProfilFormData) => {
+    console.log('handleSubmit', values);
+
     const data = await FetchUtils({
       url: url[activeScreen].url,
       method: url[activeScreen].method,
       dataObject: values,
     });
+    console.log('data', data);
+
     if (data && data.statusCode)
       return setErrorForm('Email or password was invalid.');
 
@@ -154,7 +159,7 @@ const Auth = () => {
               saved: true,
             };
             await FetchUtils({
-              url: 'courses',
+              url: `${getApiPath().urlNest}/courses`,
               method: 'POST',
               bearer: token,
               dataObject: bodyData,

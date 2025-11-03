@@ -12,6 +12,7 @@ import * as bcrypt from 'bcrypt';
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 import { JwtService } from '@nestjs/jwt';
 import { ResetPasswordDto } from './dto/resetPassword.dto';
+import { Neos4jService } from 'src/neos4j/neos4j.service';
 
 @Injectable()
 export class UsersService {
