@@ -1,5 +1,5 @@
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, ScrollView} from 'react-native';
+import {Text, View, ScrollView, ActivityIndicator} from 'react-native';
 import {useCallback, useContext, useEffect, useState} from 'react';
 import {AuthContext} from '../../../App';
 import {FetchUtils} from '../../constants/fetchUtils';
@@ -7,20 +7,35 @@ import List from '../../components/cards/roadmap/List';
 import RoadmapMap from '../../components/cards/roadmap/RoadmapMap';
 import {useFocusEffect} from '@react-navigation/native';
 import type {Course} from '../../type/CourseScreen';
+import {getApiPath} from '../../constants/apiConstant';
+import {useApi} from '../../hooks/isConnect';
+import NetworkDown from '../../components/networkDown';
 
 const RoadmapPage = () => {
   const {userToken} = useContext(AuthContext);
-  const [topicsList, setTopicsList] = useState<Course[]>([]);
+  const [topics, setTopics] = useState<{
+    status: 'loading' | 'error' | 'success';
+    data: Course[];
+  }>({status: 'loading', data: []});
   const [refresh, setRefresh] = useState<boolean>(false);
+  const {isConnectNeoApi, isConnectNestApi} = useApi();
 
   const getUserTopics = async () => {
+    const pingNest = await isConnectNestApi();
+    const pingNeo = await isConnectNeoApi();
+
+    if (!pingNest.ok || !pingNeo.ok) {
+      setTopics({status: 'error', data: []});
+      return;
+    }
+
     const data = await FetchUtils({
-      url: 'users/courses',
+      url: `${getApiPath().urlNest}/users/courses`,
       method: 'GET',
       bearer: userToken,
     });
     if (data) {
-      setTopicsList(data);
+      setTopics({status: 'success', data});
       setRefresh(false);
     }
   };
@@ -34,11 +49,25 @@ const RoadmapPage = () => {
       getUserTopics();
     }, [refresh]),
   );
+
+  if (topics.status === 'loading') {
+    return (
+      <SafeAreaView
+        style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        <ActivityIndicator size="large" />
+      </SafeAreaView>
+    );
+  }
+
+  if (topics.status === 'error') {
+    return <NetworkDown />;
+  }
+
   return (
     <SafeAreaView>
       <ScrollView>
-        <List course={topicsList} setRefresh={setRefresh} />
-        <RoadmapMap course={topicsList} />
+        <List course={topics.data} setRefresh={setRefresh} />
+        <RoadmapMap course={topics.data} />
       </ScrollView>
     </SafeAreaView>
   );

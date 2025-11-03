@@ -41,7 +41,7 @@ export class CoursesService {
       relations: ['roadmap'],
     });
 
-    const data = this.neo4jService.findById(Number(course.courseId));
+    const data = this.neo4jService.findById(course.courseId);
 
     const dataReturn = {
       ...course,

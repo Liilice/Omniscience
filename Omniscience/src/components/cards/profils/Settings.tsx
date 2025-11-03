@@ -62,7 +62,7 @@ const Settings = () => {
         </TouchableOpacity>
       </View>
       {/* Mode */}
-      <View style={styles.infoContainer}>
+      {/* <View style={styles.infoContainer}>
         <TouchableOpacity style={styles.elementContainer}>
           <View style={styles.imgTextBlock}>
             <LightDark />
@@ -75,7 +75,7 @@ const Settings = () => {
             <Text style={styles.elementText}>Language</Text>
           </View>
         </TouchableOpacity>
-      </View>
+      </View> */}
       {/* History/Download */}
       <View style={styles.infoContainer}>
         <TouchableOpacity
@@ -108,14 +108,12 @@ const Settings = () => {
           </View>
           <ArrowSvg />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.elementContainer}>
+        <TouchableOpacity
+          style={styles.elementContainer}
+          onPress={() => navigation.navigate('PrivacyPolicy')}>
           <View style={styles.imgTextBlock}>
             <PrivacySvg />
-            <Text
-              style={styles.elementText}
-              onPress={() => navigation.navigate('PrivacyPolicy')}>
-              Privacy Policy
-            </Text>
+            <Text style={styles.elementText}>Privacy Policy</Text>
           </View>
           <ArrowSvg />
         </TouchableOpacity>

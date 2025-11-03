@@ -1,6 +1,7 @@
 import React from 'react';
-import {ScrollView, Text, StyleSheet} from 'react-native';
+import {ScrollView, Text, StyleSheet, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import GoBack from '../../components/goBack';
 
 type ChildrenProps = {children: React.ReactNode};
 
@@ -20,7 +21,16 @@ export default function PrivacyPolicy() {
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.h1}>Privacy Policy – Omniscience</Text>
+        <View
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+        <Text style={styles.h1}>Privacy Policy</Text>
+        <GoBack screen="profil" />
+        </View>
         <Text style={styles.meta}>Last Updated: October 4, 2024</Text>
 
         <SectionTitle>Introduction</SectionTitle>

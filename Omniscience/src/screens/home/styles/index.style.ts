@@ -19,22 +19,21 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'center',
   },
-  slideItem: {
-    backgroundColor: Colors.Neutral_white,
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 20,
-    width: width - 60,
-    marginHorizontal: 30,
-    paddingHorizontal: 20,
-    paddingVertical: 25,
-    borderRadius: 15,
-  },
   titleText: {
     fontFamily: Typo.Michroma_Regular,
     fontSize: TypoSize.Header_xs,
     textAlign: 'center',
   },
+  renderItemView: {
+    padding: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  renderItemText: {
+    fontFamily: Typo.IBMPlexMono_Regular,
+    fontSize: TypoSize.Paragraphe_s
+  }
 });
 
 export default styles;

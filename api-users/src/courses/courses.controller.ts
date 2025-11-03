@@ -17,10 +17,7 @@ import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AuthGuard } from 'src/auth/auth.guard';
-import { EntityNotFoundError } from 'typeorm';
 
-@UseGuards(AuthGuard)
-@ApiBearerAuth('access-token')
 @Controller('courses')
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
@@ -43,6 +40,8 @@ export class CoursesController {
     return this.coursesService.findOne(+id);
   }
 
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     description: 'Create a user course',
     summary: 'Create a user course',
@@ -58,6 +57,8 @@ export class CoursesController {
     };
   }
 
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     description: 'Patch a user course',
     summary: 'Patch a user course',
@@ -72,6 +73,8 @@ export class CoursesController {
     return this.coursesService.update(+id, updateCourseDto, userUid);
   }
 
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     description: 'Remove a user course',
     summary: 'Remove a user course',

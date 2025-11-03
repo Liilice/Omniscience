@@ -1,20 +1,25 @@
+import { NavigatorScreenParams } from '@react-navigation/native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { ProfilStackParamList } from './ProfilScreen';
 
 export type RootStackParamList = {
   Home: undefined;
   Roadmap: undefined;
   Profil: undefined;
-  Tabs: {screen?: keyof TabParamList};
-  Auth: {screen?: keyof TabParamList; item?: string};
+  Tabs: NavigatorScreenParams<TabParamList>;
+  // Auth: {screen?: keyof TabParamList; item?: string};
+  Auth:
+  | { screen: keyof TabParamList; item?: string }
+  | {  target: 'Course'; courseId: string }; 
   ResetPassword: undefined;
-  Course: {courseId: number};
-  Tree: {topicId: number};
+  Course: {courseId: string};
+  Tree: {topicId: string};
 };
 
 export type TabParamList = {
   Home: undefined;
   Roadmap: undefined;
-  Profil: undefined;
+  Profil: NavigatorScreenParams<ProfilStackParamList>;
 };
 
 export type HomeScreenProps = NativeStackScreenProps<

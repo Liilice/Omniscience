@@ -25,6 +25,11 @@ export class UpdateCourseDto extends PartialType(CreateCourseDto) {
   @IsOptional()
   percent?: number;
 
+  @ApiPropertyOptional({ description: 'scoreObtained', example: '0' })
+  @IsNumber()
+  @IsOptional()
+  scoreObtained?: number;
+
   @ApiPropertyOptional({ description: 'Saved ?', example: false })
   @IsBoolean()
   @IsOptional()

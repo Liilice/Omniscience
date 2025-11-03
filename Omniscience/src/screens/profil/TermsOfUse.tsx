@@ -1,26 +1,36 @@
 import React from 'react';
-import {ScrollView, Text, StyleSheet} from 'react-native';
+import {ScrollView, Text, StyleSheet, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import GoBack from '../../components/goBack';
 
-type ChildrenProps = { children: React.ReactNode };
+type ChildrenProps = {children: React.ReactNode};
 
-function SectionTitle({ children }: ChildrenProps) {
-return <Text style={styles.h2}>{children}</Text>;
+function SectionTitle({children}: ChildrenProps) {
+  return <Text style={styles.h2}>{children}</Text>;
 }
 
-function P({ children }: ChildrenProps) {
-return <Text style={styles.p}>{children}</Text>;
+function P({children}: ChildrenProps) {
+  return <Text style={styles.p}>{children}</Text>;
 }
 
-function Li({ children }: ChildrenProps) {
-return <Text style={styles.li}>• {children}</Text>;
+function Li({children}: ChildrenProps) {
+  return <Text style={styles.li}>• {children}</Text>;
 }
 
 export default function TermsOfUse() {
   return (
     <SafeAreaView edges={['top']}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.h1}>Terms of Use – Omniscience</Text>
+        <View
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+          <Text style={styles.h1}>Terms of Use</Text>
+          <GoBack screen="profil" />
+        </View>
         <Text style={styles.meta}>Last Updated: October 4, 2024</Text>
 
         <P>
@@ -104,7 +114,7 @@ export default function TermsOfUse() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1 },
+  safeArea: {flex: 1},
   container: {paddingHorizontal: 20},
   h1: {fontSize: 24, fontWeight: '800', marginBottom: 6},
   meta: {fontSize: 13, color: '#666', marginBottom: 14},
