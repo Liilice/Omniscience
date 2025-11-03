@@ -33,7 +33,6 @@ export async function saveCourseJson(
 ) {
   const path = courseFilePath(courseId);
   const json = JSON.stringify(data);
-
   await RNFS.writeFile(path, json, 'utf8');
 
   const stats = await RNFS.stat(path).catch(() => null);
@@ -61,8 +60,12 @@ export async function readCourseJson(courseId: number | string) {
   const idx = await getIndex();
   const entry = idx[String(courseId)];
   if (!entry) throw new Error('course not found');
-  const content = await RNFS.readFile(entry.path, 'utf8');
-  return JSON.parse(content);
+  try {
+    const content = await RNFS.readFile(entry.path, 'utf8');
+    return JSON.parse(content);
+  } catch (e) {
+    throw e;
+  } 
 }
 
 export async function removeCourse(courseId: number | string) {

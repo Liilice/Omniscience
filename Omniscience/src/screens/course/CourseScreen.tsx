@@ -44,6 +44,7 @@ const Course = () => {
       if (!pingNest.ok || !pingNeo.ok) {
         setOffline(true);
         const saveCourse = await readCourseJson(courseId);
+
         if (saveCourse) {
           setCourseData({status: 'success', data: saveCourse});
           return;

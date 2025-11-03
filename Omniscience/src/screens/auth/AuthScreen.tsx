@@ -136,14 +136,11 @@ const Auth = () => {
   ) as unknown as LoginFormData | ProfilFormData;
 
   const handleSubmit = async (values: LoginFormData | ProfilFormData) => {
-    console.log('handleSubmit', values);
-
     const data = await FetchUtils({
       url: url[activeScreen].url,
       method: url[activeScreen].method,
       dataObject: values,
     });
-    console.log('data', data);
 
     if (data && data.statusCode)
       return setErrorForm('Email or password was invalid.');
