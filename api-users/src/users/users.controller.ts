@@ -45,10 +45,11 @@ export class UsersController {
     const userUid = req.user.sub;
     const coursesData = await this.roadmapService.findOneByUserCourse(userUid);
     const courseIDS = coursesData.courses.map((course: any) => course.courseId);
-    const topicDatas = this.neo4jService.findTopicById(courseIDS);
+    const topicDatas = await this.neo4jService.findTopicById(courseIDS);
+
     const newData = coursesData.courses.map((item) => {
       const courseDonnes = topicDatas.find(
-        (topic) => topic.id === Number(item.courseId),
+        (topic) => topic.id === item.courseId,
       );
       return { ...item, courseTitle: courseDonnes.title };
     });
@@ -64,7 +65,13 @@ export class UsersController {
   @Get('ownData')
   async getOwnData(@Req() req: any) {
     const userUid = req.user.sub;
-    return this.usersService.findOne(userUid);
+    const userData = await this.usersService.findOne(userUid);
+    const coursesData = await this.roadmapService.findOneByUserCourse(userUid);
+    const score = coursesData.courses.reduce(
+      (acc, item) => acc + Number(item.scoreObtained),
+      0,
+    );
+    return { ...userData, score };
   }
 
   @ApiOperation({ description: 'List users', summary: 'Fetch a list of users' })

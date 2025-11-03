@@ -26,9 +26,6 @@ export class User {
   @Column()
   password: string;
 
-  @Column({ default: 0 })
-  score: number;
-
   @OneToOne(() => Roadmap, (roadmap) => roadmap.user, {
     cascade: true,
     onDelete: 'CASCADE',

@@ -21,8 +21,19 @@ export class Course {
   @Column({ type: 'enum', enum: RoadmapState, default: RoadmapState.PENDING })
   state: RoadmapState;
 
-  @Column({default: 0})
+  @Column({ default: 0 })
   percent: number;
+
+  @Column({
+    type: 'decimal',
+    scale: 2,
+    default: 0,
+    transformer: {
+      to: (value: number) => value,
+      from: (value: string) => parseFloat(value),
+    },
+  })
+  scoreObtained: number;
 
   @Column({ default: false })
   saved: boolean;

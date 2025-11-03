@@ -4,7 +4,7 @@ const styles = StyleSheet.create({
   rotateArrow: {
     transform: [{rotate: '180deg'}],
     alignSelf: 'flex-start',
-    margin: 20,
+    // margin: 20,
     borderWidth: 1,
     borderColor: 'black',
     borderStyle: 'solid',

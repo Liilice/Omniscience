@@ -17,3 +17,8 @@ pip install -r requirements.txt
 ```bash
 fastapi dev main.py  
 ```
+
+## Deactivate
+```bash
+deactivate
+```

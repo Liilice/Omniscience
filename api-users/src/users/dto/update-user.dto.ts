@@ -23,9 +23,4 @@ export class UpdateUserDto extends PartialType(CreateUserDto) {
   @IsString()
   @IsOptional()
   password: string;
-
-  @ApiProperty({ description: 'score', example: '0' })
-  @IsNumber()
-  @IsOptional()
-  score: number;
 }

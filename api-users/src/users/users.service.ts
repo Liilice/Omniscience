@@ -12,6 +12,7 @@ import * as bcrypt from 'bcrypt';
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 import { JwtService } from '@nestjs/jwt';
 import { ResetPasswordDto } from './dto/resetPassword.dto';
+import { Neos4jService } from 'src/neos4j/neos4j.service';
 
 @Injectable()
 export class UsersService {
@@ -96,10 +97,6 @@ export class UsersService {
         throw new ConflictException('Email is already in use');
       }
       updateUserDto.email = email;
-    }
-
-    if (updateUserDto.score) {
-      updateUserDto.score = updateUserDto.score + user.score;
     }
 
     const updatedUser = this.userRepository.merge(user, updateUserDto);
