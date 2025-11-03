@@ -26,6 +26,9 @@ from schemas.summary import CourseSummarySchema
 from schemas.mcq import CourseMCQSchema
 from schemas.course import CourseSchema
 
+# Prompts
+from app.prompt import PROMPTS
+
 # Utilities
 from utils.transformers import outline_to_core_input, core_to_summary_input, summary_to_mcq_input, mcq_to_course_input
 
@@ -54,9 +57,7 @@ load_dotenv() # Load OpenAI API key from .env file
 course_outline_agent = Agent(
     name="course_outline_agent",
     instructions=(
-        "Generate a well structured course outline, taking into account the "
-        "complexity of the subject. Focus on logical titles, chapters, and sections; "
-        "do NOT write content."
+       PROMPTS["shared_rules"] + PROMPTS["course_outline_agent"]
     ),
     output_type=CourseOutlineSchema,
 )
@@ -65,9 +66,7 @@ course_outline_agent = Agent(
 course_core_agent = Agent(
     name="course_core_agent",
     instructions=(
-        "Generate the content for each section based on the given outline."
-        "Make sure the content is detailed and informative. "
-        "Do not change the titles, chapters, or sections—only add content to each section."
+        PROMPTS["shared_rules"] + PROMPTS["course_core_agent"]
     ),
     output_type=CourseContentSchema,
 )
@@ -76,8 +75,7 @@ course_core_agent = Agent(
 summary_agent = Agent(
     name="summary_agent",
     instructions=(
-        "Generate a concise summary of the entire course, highlighting key topics and objectives."
-        "The summary should be engaging and informative."
+        PROMPTS["shared_rules"] + PROMPTS["summary_agent"]
     ),
     output_type=CourseSummarySchema,
 )
@@ -86,11 +84,7 @@ summary_agent = Agent(
 mcq_agent = Agent(
     name="mcq_agent",
     instructions=(
-        "Generate 10 unique, high-quality multiple choice questions (MCQs) based on the provided course content. "
-        "Each MCQ must have a non-empty question and exactly 4 answer options, with only one marked as correct (is_correct: true) and the others as incorrect (is_correct: false). "
-        "Do not leave any question or option blank. "
-        "Questions should cover different key topics from the course. "
-        "Return the result as a list of MCQs, each with the fields: question, options (each option with 'option' and 'is_correct')."
+        PROMPTS["shared_rules"] + PROMPTS["mcq_agent"]
     ),
     output_type=CourseMCQSchema,
 )
@@ -99,9 +93,7 @@ mcq_agent = Agent(
 complexity_agent = Agent(
     name="complexity_agent",
     instructions=(
-        "Generate a complexity score between 0 and 1 (rounded at 1/10th) based on the course content provided."
-        "The score should reflect the difficulty level of the course material."
-        "A score of 0 indicates very basic content, while a score of 1 indicates highly advanced content."
+        PROMPTS["shared_rules"] + PROMPTS["complexity_agent"]
     ),
     output_type=CourseSchema,
 )

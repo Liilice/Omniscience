@@ -8,12 +8,25 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-## Install dependencies
+## Add you database (neo4j) information:
+It must have the same filename as the neo4j_db_connection.example.txt, without the .example,
+It must have the same variable name.
+
+## Add environnement variable:
+It must have the same filename as the .env.example, without the .example,
+It must have the same variable name.
+
+## Build container
 ```bash
-pip install -r requirements.txt
+docker compose build
 ```
 
-## Run
+## Run container dev
 ```bash
-fastapi dev main.py  
+docker compose up
+```
+
+## Run container production
+```bash
+docker compose up -d
 ```
