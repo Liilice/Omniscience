@@ -3,6 +3,7 @@ from .content import SectionContent, ChapterContent, CourseContentSchema
 from .summary import SectionSummary, ChapterSummary, CourseSummarySchema
 from .mcq import SectionMCQ, ChapterMCQ, MCQOption, MCQ, CourseMCQSchema
 from .course import Section, Chapter, CourseSchema
+from .prompt import prompts 
 
 __all__ = [
     "SectionOutline",
@@ -22,4 +23,5 @@ __all__ = [
     "Section",
     "Chapter",
     "CourseMCQSchema",
+    "prompts"
 ]

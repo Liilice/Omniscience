@@ -26,8 +26,8 @@ from schemas.summary import CourseSummarySchema
 from schemas.mcq import CourseMCQSchema
 from schemas.course import CourseSchema
 
-# Prompts
-from app.prompt import PROMPTS
+# prompts
+from schemas.prompt import prompts
 
 # Utilities
 from utils.transformers import outline_to_core_input, core_to_summary_input, summary_to_mcq_input, mcq_to_course_input
@@ -57,7 +57,7 @@ load_dotenv() # Load OpenAI API key from .env file
 course_outline_agent = Agent(
     name="course_outline_agent",
     instructions=(
-       PROMPTS["shared_rules"] + PROMPTS["course_outline_agent"]
+       prompts["shared_rules"] + prompts["course_outline_agent"]
     ),
     output_type=CourseOutlineSchema,
 )
@@ -66,7 +66,7 @@ course_outline_agent = Agent(
 course_core_agent = Agent(
     name="course_core_agent",
     instructions=(
-        PROMPTS["shared_rules"] + PROMPTS["course_core_agent"]
+        prompts["shared_rules"] + prompts["course_core_agent"]
     ),
     output_type=CourseContentSchema,
 )
@@ -75,7 +75,7 @@ course_core_agent = Agent(
 summary_agent = Agent(
     name="summary_agent",
     instructions=(
-        PROMPTS["shared_rules"] + PROMPTS["summary_agent"]
+        prompts["shared_rules"] + prompts["summary_agent"]
     ),
     output_type=CourseSummarySchema,
 )
@@ -84,7 +84,7 @@ summary_agent = Agent(
 mcq_agent = Agent(
     name="mcq_agent",
     instructions=(
-        PROMPTS["shared_rules"] + PROMPTS["mcq_agent"]
+        prompts["shared_rules"] + prompts["mcq_agent"]
     ),
     output_type=CourseMCQSchema,
 )
@@ -93,7 +93,7 @@ mcq_agent = Agent(
 complexity_agent = Agent(
     name="complexity_agent",
     instructions=(
-        PROMPTS["shared_rules"] + PROMPTS["complexity_agent"]
+        prompts["shared_rules"] + prompts["complexity_agent"]
     ),
     output_type=CourseSchema,
 )
