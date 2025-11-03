@@ -55,26 +55,20 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
 
     const scorePercent = Math.round((count / mcqLength) * 100);
     setScore(scorePercent);
-    const scoreToSend = scorePercent * 1 ** 2;
-
-    await FetchUtils({
-      url: `${getApiPath().urlNest}/users`,
-      method: `PATCH`,
-      bearer: userToken,
-      dataObject: {score: scoreToSend},
-    });
-
+    const scoreToSend = scorePercent * complexity ** 2;
+    
     const upsertCourse = {
-      courseId: topicId.toString(),
+      courseId: topicId,
       state:
         scorePercent === 100
           ? STATE_LABELS.COMPLETED
           : STATE_LABELS.IN_PROGRESS,
       percent: scorePercent,
+      scoreObtained: scoreToSend.toFixed(2),
       saved: true,
     };
 
-    const stateOfCourse = await FetchUtils({
+    await FetchUtils({
       url: `${getApiPath().urlNest}/roadmaps/users`,
       method: `Patch`,
       bearer: userToken,

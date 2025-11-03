@@ -65,7 +65,13 @@ export class UsersController {
   @Get('ownData')
   async getOwnData(@Req() req: any) {
     const userUid = req.user.sub;
-    return this.usersService.findOne(userUid);
+    const userData = await this.usersService.findOne(userUid);
+    const coursesData = await this.roadmapService.findOneByUserCourse(userUid);
+    const score = coursesData.courses.reduce(
+      (acc, item) => acc + Number(item.scoreObtained),
+      0,
+    );
+    return { ...userData, score };
   }
 
   @ApiOperation({ description: 'List users', summary: 'Fetch a list of users' })

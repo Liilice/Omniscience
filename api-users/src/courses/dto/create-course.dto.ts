@@ -25,6 +25,11 @@ export class CreateCourseDto {
   @IsOptional()
   readonly percent: number;
 
+  @ApiProperty({ description: 'Score Obtained', example: '0' })
+  @IsNumber()
+  @IsOptional()
+  readonly scoreObtained: number;
+
   @ApiProperty({ description: 'Saved ?', example: 'false' })
   @IsBoolean()
   @IsOptional()

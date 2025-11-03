@@ -21,9 +21,4 @@ export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
   readonly password: string;
-
-  @ApiProperty({ description: 'score', example: '0' })
-  @IsNumber()
-  @IsOptional()
-  readonly score: number;
 }

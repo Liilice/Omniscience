@@ -89,7 +89,7 @@ const List = ({course, setRefresh}: Props) => {
               <SaveSvg />
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity onPress={() => deleted(item)}>
+            <TouchableOpacity>
               <UnSavedSvg />
             </TouchableOpacity>
           )}

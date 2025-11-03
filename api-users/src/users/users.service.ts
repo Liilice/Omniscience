@@ -99,10 +99,6 @@ export class UsersService {
       updateUserDto.email = email;
     }
 
-    if (updateUserDto.score) {
-      updateUserDto.score = updateUserDto.score + user.score;
-    }
-
     const updatedUser = this.userRepository.merge(user, updateUserDto);
     const savedUser = await this.userRepository.save(updatedUser);
 
