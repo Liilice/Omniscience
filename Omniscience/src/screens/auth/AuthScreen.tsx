@@ -45,7 +45,7 @@ const Auth = () => {
   useEffect(() => {
     if (userToken) {
       if (redirectTo) {
-        navigation.navigate('Tabs', {screen: redirectTo});
+        navigation.navigate('Tabs' as any, {screen: redirectTo});
       } else {
         navigation.goBack();
       }
@@ -165,7 +165,7 @@ const Auth = () => {
             console.error('erreur', e);
           }
         }
-        navigation.navigate('Tabs', {screen: redirectTo});
+        navigation.navigate('Tabs' as any, {screen: redirectTo});
       }
     }
   };

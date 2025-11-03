@@ -7,7 +7,10 @@ export type RootStackParamList = {
   Roadmap: undefined;
   Profil: undefined;
   Tabs: NavigatorScreenParams<TabParamList>;
-  Auth: {screen?: keyof TabParamList; item?: string};
+  // Auth: {screen?: keyof TabParamList; item?: string};
+  Auth:
+  | { screen: keyof TabParamList; item?: string }
+  | {  target: 'Course'; courseId: string }; 
   ResetPassword: undefined;
   Course: {courseId: string};
   Tree: {topicId: string};

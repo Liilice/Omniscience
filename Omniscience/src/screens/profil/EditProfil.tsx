@@ -112,7 +112,7 @@ const EditProfil = () => {
     }
 
     const data = await FetchUtils({
-      url: `users`,
+      url: `${getApiPath().urlNest}/users`,
       method: 'PATCH',
       bearer: userToken,
       dataObject: payload,

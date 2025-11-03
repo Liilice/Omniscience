@@ -18,6 +18,7 @@ import type {Course, CourseState} from '../../../type/CourseScreen';
 import {FetchUtils} from '../../../constants/fetchUtils';
 import {AuthContext} from '../../../../App';
 import {useContext} from 'react';
+import { getApiPath } from '../../../constants/apiConstant';
 
 const STATE_LABELS = {
   IN_PROGRESS: 'In progress',
@@ -41,7 +42,7 @@ const List = ({course, setRefresh}: Props) => {
       saved: false,
     };
     await FetchUtils({
-      url: `courses/${item.id}`,
+      url: `${getApiPath().urlNest}/courses/${item.id}`,
       method: 'PATCH',
       bearer: userToken,
       dataObject: bodyData,
@@ -51,7 +52,7 @@ const List = ({course, setRefresh}: Props) => {
 
   const deleted = async (item: Course) => {
     await FetchUtils({
-      url: `courses/${item.id}`,
+      url: `${getApiPath().urlNest}/courses/${item.id}`,
       method: 'DELETE',
       bearer: userToken,
     });

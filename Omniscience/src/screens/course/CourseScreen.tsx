@@ -20,11 +20,16 @@ import {useApi} from '../../hooks/isConnect';
 import NetworkDown from '../../components/networkDown';
 import {readCourseJson} from '../profil/offline/storage';
 import {getApiPath} from '../../constants/apiConstant';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../type/AppScreen';
+
+type RootNav = NativeStackNavigationProp<RootStackParamList>;
 
 type Tab = 'Course' | 'Evaluation';
 
 const Course = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<RootNav>();
+
   const route = useRoute();
   const {courseId} = route.params as {courseId: string};
   const [courseData, setCourseData] = useState<{
@@ -56,7 +61,6 @@ const Course = () => {
       const data = await FetchUtils({
         url: `${getApiPath().urlNeo}/course/${courseId}`,
         method: 'GET',
-        bearer: userToken,
       });
       if (data) {
         setCourseData({status: 'success', data});
@@ -109,6 +113,7 @@ const Course = () => {
                   Alert.alert('Download', 'No course found');
                   return;
                 }
+
                 const entry = await saveCourseJson(
                   courseId,
                   courseData.data,
@@ -144,8 +149,12 @@ const Course = () => {
               activeTabs === 'Evaluation' && styles.activeTabs,
             ]}
             onPress={() => {
-              setActiveTabs('Evaluation');
-              setIsVisible(false);
+              if (!userToken) {
+                navigation.navigate('Auth', { target: 'Course', courseId });
+              } else {
+                setActiveTabs('Evaluation');
+                setIsVisible(false);
+              }
             }}>
             Evaluation
           </Text>
