@@ -1,8 +1,9 @@
 import React, {createContext, useEffect, useReducer} from 'react';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
-import {DefaultTheme, NavigationContainer, useNavigation} from '@react-navigation/native';
+import {NavigationContainer} from '@react-navigation/native';
 import MainStack from './src/navigation/MainStack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {ImageBackground, StyleSheet} from 'react-native';
 
 type State = {
   isLoading: boolean;
@@ -75,13 +76,19 @@ const App = (): React.JSX.Element => {
   return (
     <AuthContext.Provider value={authContextValue}>
       <SafeAreaProvider>
-          <NavigationContainer>
-            {/* {state.userToken == null ? <AuthStack /> : <MainStack />} */}
-            <MainStack />
-          </NavigationContainer>
+        <NavigationContainer>
+          {/* {state.userToken == null ? <AuthStack /> : <MainStack />} */}
+          <MainStack />
+        </NavigationContainer>
       </SafeAreaProvider>
     </AuthContext.Provider>
   );
 };
 
 export default App;
+
+const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
+});

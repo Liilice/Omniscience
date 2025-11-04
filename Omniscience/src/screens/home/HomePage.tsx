@@ -25,6 +25,7 @@ import SeeCourseSvg from '../../assets/images/share/seeCourse.svg';
 import {useNavigation} from '@react-navigation/native';
 import {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import AppBackground from '../../components/AppBackground';
 
 const width = Dimensions.get('window').width;
 
@@ -57,7 +58,7 @@ const Index = () => {
       if (response.status === 'ok') {
         const data = response.results;
         setTopics({status: 'success', data});
-      } 
+      }
     };
 
     fetchData();
@@ -143,73 +144,75 @@ const Index = () => {
   };
 
   return (
-    <SafeAreaView>
-      <View style={{position: 'relative'}}>
-        <View style={styles.searchContainer}>
-          <TouchableOpacity onPress={() => onSubmit()}>
-            <LoupeSvg />
-          </TouchableOpacity>
-          <TextInput
-            placeholder="Search a topic..."
-            style={styles.searchInput}
-            value={search}
-            onChangeText={onChangeSearch}
-            returnKeyType="search"
-            onSubmitEditing={onSubmit}
-            accessibilityLabel="Search a topic..."
-          />
-
-          {search?.length > 0 && (
-            <TouchableOpacity
-              onPress={() => {
-                onChangeSearch('');
-                setErrorFilter(false);
-              }}
-              style={{
-                paddingHorizontal: 10,
-              }}>
-              <Text style={{fontSize: 14}}>✕</Text>
+    <AppBackground>
+      <SafeAreaView>
+        <View style={{position: 'relative'}}>
+          <View style={styles.searchContainer}>
+            <TouchableOpacity onPress={() => onSubmit()}>
+              <LoupeSvg />
             </TouchableOpacity>
-          )}
-        </View>
-        <View
-          style={{
-            marginHorizontal: 20,
-            position: 'absolute',
-            top: 65,
-            backgroundColor: Colors.Neutral_light_gray,
-            zIndex: 1000,
-            width: width - 40,
-          }}>
-          {filterData && filterData.length > 0 ? (
-            <FlatList<Topic>
-              data={filterData}
-              keyExtractor={item => item.id}
-              renderItem={renderItem}
+            <TextInput
+              placeholder="Search a topic..."
+              style={styles.searchInput}
+              value={search}
+              onChangeText={onChangeSearch}
+              returnKeyType="search"
+              onSubmitEditing={onSubmit}
+              accessibilityLabel="Search a topic..."
             />
-          ) : (
-            errorFilter && (
-              <Text
+
+            {search?.length > 0 && (
+              <TouchableOpacity
+                onPress={() => {
+                  onChangeSearch('');
+                  setErrorFilter(false);
+                }}
                 style={{
-                  padding: 12,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
+                  paddingHorizontal: 10,
                 }}>
-                No courses found at the moment.
-              </Text>
-            )
-          )}
+                <Text style={{fontSize: 14}}>✕</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          <View
+            style={{
+              marginHorizontal: 20,
+              position: 'absolute',
+              top: 65,
+              backgroundColor: Colors.Neutral_light_gray,
+              zIndex: 1000,
+              width: width - 40,
+            }}>
+            {filterData && filterData.length > 0 ? (
+              <FlatList<Topic>
+                data={filterData}
+                keyExtractor={item => item.id}
+                renderItem={renderItem}
+              />
+            ) : (
+              errorFilter && (
+                <Text
+                  style={{
+                    padding: 12,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}>
+                  No courses found at the moment.
+                </Text>
+              )
+            )}
+          </View>
         </View>
-      </View>
-      <ScrollView style={{marginBottom: 50}}>
-        {topics.data &&
-          topics.data.length > 0 &&
-          topics.data.map((topic: Topic) => (
-            <CourseIntroCard topic={topic} key={topic.id} />
-          ))}
-      </ScrollView>
-    </SafeAreaView>
+        <ScrollView style={{marginBottom: 50}}>
+          {topics.data &&
+            topics.data.length > 0 &&
+            topics.data.map((topic: Topic) => (
+              <CourseIntroCard topic={topic} key={topic.id} />
+            ))}
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

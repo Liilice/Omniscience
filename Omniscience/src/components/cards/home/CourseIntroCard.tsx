@@ -11,7 +11,7 @@ import type {RootStackParamList} from '../../../type/AppScreen';
 import {useContext, useEffect} from 'react';
 import {AuthContext} from '../../../../App';
 import {FetchUtils} from '../../../constants/fetchUtils';
-import { Topic } from '../../../interface/topic.interface';
+import {Topic} from '../../../interface/topic.interface';
 
 interface CourseIntroCardProps {
   topic: Topic;
@@ -45,6 +45,14 @@ const CourseIntroCard = ({topic}: CourseIntroCardProps) => {
     }
   };
 
+  const truncate = (text: string, maxLength = 350) => {
+    if (!text) return '';
+    if (text.length <= maxLength) return text;
+
+    const trimmed = text.substring(0, maxLength);
+    return trimmed.substring(0, trimmed.lastIndexOf(' ')) + '...';
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.titleContainer}>
@@ -54,7 +62,7 @@ const CourseIntroCard = ({topic}: CourseIntroCardProps) => {
         </View>
       </View>
 
-      <Text style={styles.description}>{topic.content.summary}</Text>
+      <Text style={styles.description}> {truncate(topic.content.summary)}</Text>
 
       <View style={styles.buttonContainer}>
         <TouchableOpacity

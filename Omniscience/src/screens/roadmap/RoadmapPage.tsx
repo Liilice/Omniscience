@@ -10,6 +10,7 @@ import type {Course} from '../../type/CourseScreen';
 import {getApiPath} from '../../constants/apiConstant';
 import {useApi} from '../../hooks/isConnect';
 import NetworkDown from '../../components/networkDown';
+import AppBackground from '../../components/AppBackground';
 
 const RoadmapPage = () => {
   const {userToken} = useContext(AuthContext);
@@ -64,12 +65,14 @@ const RoadmapPage = () => {
   }
 
   return (
-    <SafeAreaView>
-      <ScrollView>
-        <List course={topics.data} setRefresh={setRefresh} />
-        <RoadmapMap course={topics.data} />
-      </ScrollView>
-    </SafeAreaView>
+    <AppBackground>
+      <SafeAreaView>
+        <ScrollView>
+          <List course={topics.data} setRefresh={setRefresh} />
+          <RoadmapMap course={topics.data} />
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

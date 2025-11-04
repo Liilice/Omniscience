@@ -10,6 +10,7 @@ import {useApi} from '../../hooks/isConnect';
 import {Topic} from '../../interface/topic.interface';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {getApiPath} from '../../constants/apiConstant';
+import AppBackground from '../../components/AppBackground';
 
 const SimilarDomaine = {
   id: 1,
@@ -71,29 +72,31 @@ const Tree = () => {
   }, []);
 
   return (
-    <SafeAreaView>
-      <GoBack screen={'home'} />
-      <ScrollView style={{marginBottom: 50}}>
-        <View>
-          <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
-            Domaine
-          </Text>
-          <TopicCard topic={SimilarDomaine} />
-        </View>
-        <View>
-          <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
-            SubDomaine
-          </Text>
-          <TopicCard topic={SimilarSubDomaine} />
-        </View>
-        <View>
-          <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
-            Topic
-          </Text>
-          <TopicCard topic={SimilarTopic} />
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+    <AppBackground>
+      <SafeAreaView>
+        <GoBack screen={'home'} />
+        <ScrollView>
+          <View>
+            <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
+              Domaine
+            </Text>
+            <TopicCard topic={SimilarDomaine} />
+          </View>
+          <View>
+            <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
+              SubDomaine
+            </Text>
+            <TopicCard topic={SimilarSubDomaine} />
+          </View>
+          <View>
+            <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
+              Topic
+            </Text>
+            <TopicCard topic={SimilarTopic} />
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 
