@@ -64,6 +64,14 @@ export class CoursesService {
       existingUser.id,
     );
 
+    const courseId = createCourseDto.courseId;
+    const exists = userRoadmap.courses.find(
+      (course) => course.courseId === courseId,
+    );
+    if (exists) {
+      return exists;
+    }
+
     const course = this.courseRepository.create({
       ...createCourseDto,
       position: userRoadmap.courses.length + 1,

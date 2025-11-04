@@ -24,10 +24,6 @@ const CourseIntroCard = ({topic}: CourseIntroCardProps) => {
 
   const {userToken} = useContext(AuthContext);
 
-  // useEffect(()=> {
-  //   console.log("topic", topic)
-  // }, [])
-
   const saveCourse = async (item: string) => {
     if (userToken) {
       try {
