@@ -19,6 +19,7 @@ import {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {AuthContext} from '../../../App';
 import {getApiPath} from '../../constants/apiConstant';
+import AppBackground from '../../components/AppBackground';
 
 type AuthScreen = 'Login' | 'Register';
 
@@ -28,7 +29,7 @@ const Auth = () => {
   const {signIn, userToken} = useContext(AuthContext);
   const navigation = useNavigation<AuthScreenNavigationProp>();
   const route = useRoute<RouteProp<RootStackParamList, 'Auth'>>();
-  const {screen: redirectTo, item} = route.params ?? {};
+  const {screen: redirectTo, item}: any = route.params ?? {};
 
   const [activeScreen, setActiveScreen] = useState<AuthScreen>('Login');
   const [errorForm, setErrorForm] = useState<string | null>(null);
@@ -171,107 +172,112 @@ const Auth = () => {
   };
 
   return (
-    <SafeAreaView edges={['top']}>
-      <ScrollView>
-        <View style={styles.container}>
-          <X
-            style={styles.close}
-            onPress={() => {
-              navigation.goBack();
-            }}
-          />
-          <View style={styles.tabContainer}>
-            {screens.map(screen => (
-              <TouchableOpacity
-                key={screen}
-                onPress={() => setActiveScreen(screen)}>
-                <Text
-                  style={[
-                    styles.tab,
-                    activeScreen === screen && styles.activeTab,
-                  ]}>
-                  {screen}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-          {/* Form */}
-          <Formik
-            key={activeScreen}
-            initialValues={initialValues}
-            onSubmit={handleSubmit}
-            validationSchema={validationSchema[activeScreen]}>
-            {({
-              handleChange,
-              handleBlur,
-              values,
-              handleSubmit,
-              errors,
-              touched,
-              isValid,
-            }) => (
-              <View style={styles.formik}>
-                {formFields[activeScreen].map(field => {
-                  const typedValues = values as unknown as Record<
-                    string,
-                    string
-                  >;
-                  const typedTouched = touched as unknown as Record<
-                    string,
-                    string
-                  >;
-                  const typedErrors = errors as unknown as Record<
-                    string,
-                    string
-                  >;
-
-                  return (
-                    <View key={`Auth-${field.name}`}>
-                      <Text style={styles.label}>{field.label}</Text>
-                      <TextInput
-                        style={styles.input}
-                        placeholder={field.placeholder}
-                        secureTextEntry={field.type === 'password'}
-                        keyboardType={
-                          field.type === 'email' ? 'email-address' : 'default'
-                        }
-                        onChangeText={handleChange(field.name)}
-                        onBlur={handleBlur(field.name)}
-                        value={typedValues[field.name]}
-                        autoCapitalize="none"
-                      />
-                      {typedTouched[field.name] && typedErrors[field.name] && (
-                        <Text style={styles.error}>
-                          {typedErrors[field.name]}
-                        </Text>
-                      )}
-                    </View>
-                  );
-                })}
-                {activeScreen === 'Login' && (
-                  <TouchableOpacity
-                    onPress={() => navigation.navigate('ResetPassword')}
-                    style={styles.forgotPassword}>
-                    <Text style={styles.forgotPasswordText}>
-                      Forgot password ?
-                    </Text>
-                  </TouchableOpacity>
-                )}
+    <AppBackground>
+      <SafeAreaView edges={['top']}>
+        <ScrollView>
+          <View style={styles.container}>
+            <X
+              style={styles.close}
+              onPress={() => {
+                navigation.goBack();
+              }}
+            />
+            <View style={styles.tabContainer}>
+              {screens.map(screen => (
                 <TouchableOpacity
-                  style={isValid ? styles.buttonValid : styles.buttonInvalid}
-                  onPress={handleSubmit as (e?: GestureResponderEvent) => void}
-                  disabled={!isValid}>
-                  <Text style={styles.buttonText}>
-                    {buttonText[activeScreen]}
+                  key={screen}
+                  onPress={() => setActiveScreen(screen)}>
+                  <Text
+                    style={[
+                      styles.tab,
+                      activeScreen === screen && styles.activeTab,
+                    ]}>
+                    {screen}
                   </Text>
                 </TouchableOpacity>
-              </View>
-            )}
-          </Formik>
-          {errorForm && <Text style={styles.error}>{errorForm}</Text>}
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+              ))}
+            </View>
+            {/* Form */}
+            <Formik
+              key={activeScreen}
+              initialValues={initialValues}
+              onSubmit={handleSubmit}
+              validationSchema={validationSchema[activeScreen]}>
+              {({
+                handleChange,
+                handleBlur,
+                values,
+                handleSubmit,
+                errors,
+                touched,
+                isValid,
+              }) => (
+                <View style={styles.formik}>
+                  {formFields[activeScreen].map(field => {
+                    const typedValues = values as unknown as Record<
+                      string,
+                      string
+                    >;
+                    const typedTouched = touched as unknown as Record<
+                      string,
+                      string
+                    >;
+                    const typedErrors = errors as unknown as Record<
+                      string,
+                      string
+                    >;
+
+                    return (
+                      <View key={`Auth-${field.name}`}>
+                        <Text style={styles.label}>{field.label}</Text>
+                        <TextInput
+                          style={styles.input}
+                          placeholder={field.placeholder}
+                          secureTextEntry={field.type === 'password'}
+                          keyboardType={
+                            field.type === 'email' ? 'email-address' : 'default'
+                          }
+                          onChangeText={handleChange(field.name)}
+                          onBlur={handleBlur(field.name)}
+                          value={typedValues[field.name]}
+                          autoCapitalize="none"
+                        />
+                        {typedTouched[field.name] &&
+                          typedErrors[field.name] && (
+                            <Text style={styles.error}>
+                              {typedErrors[field.name]}
+                            </Text>
+                          )}
+                      </View>
+                    );
+                  })}
+                  {activeScreen === 'Login' && (
+                    <TouchableOpacity
+                      onPress={() => navigation.navigate('ResetPassword')}
+                      style={styles.forgotPassword}>
+                      <Text style={styles.forgotPasswordText}>
+                        Forgot password ?
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                  <TouchableOpacity
+                    style={isValid ? styles.buttonValid : styles.buttonInvalid}
+                    onPress={
+                      handleSubmit as (e?: GestureResponderEvent) => void
+                    }
+                    disabled={!isValid}>
+                    <Text style={styles.buttonText}>
+                      {buttonText[activeScreen]}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </Formik>
+            {errorForm && <Text style={styles.error}>{errorForm}</Text>}
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

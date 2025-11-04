@@ -1,99 +1,246 @@
-import {Text, View, Dimensions, ScrollView} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {
+  Text,
+  View,
+  Dimensions,
+  ScrollView,
+  FlatList,
+  TouchableOpacity,
+} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import styles from '../home/styles/index.style';
 import GoBack from '../../components/goBack';
-import TopicCard from './TopicCard';
-import {Typo} from '../../constants/constant';
-import {useEffect, useState} from 'react';
+import {Typo, Colors, TypoSize} from '../../constants/constant';
 import {useApi} from '../../hooks/isConnect';
 import {Topic} from '../../interface/topic.interface';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {getApiPath} from '../../constants/apiConstant';
+import AppBackground from '../../components/AppBackground';
+import CourseIntroCard from '../../components/cards/home/CourseIntroCard';
+import {ViewToken} from 'react-native';
 
-const SimilarDomaine = {
-  id: 1,
-  title: 'Understanding the Pythagorean Theorem',
-  summary:
-    "This course provides a comprehensive, engaging journey into the Pythagorean Theorem. Beginning with the foundational geometry needed to understand triangles, it delves into the theorem's historical origins, formal statements, and multifaceted proofs. Through varied real-world applications, learners see the theorem's enduring relevance, while extensions and problem-solving chapters deepen mathematical reasoning. By the end, students are equipped not only to use the Pythagorean Theorem fluently,  ",
-};
+type Label = 'Domain' | 'SubDomain' | 'Topic';
 
-const SimilarSubDomaine = {
-  id: 2,
-  title: 'Introduction to China: History, Culture, and Modern Society',
-  summary:
-    'This course offers a sweeping introduction to China, exploring its rich geographical diversity, ancient origins, and evolution through millennia of dynasties to its position as a modern global powerhouse. Students will gain deep insights into the forces that shaped Chinese civilization—such as family structure, philosophy, technological contributions, and influential literature and arts—while understanding the dramatic events of the 19th and 20th centuries that spurred revolution, reform, and a ',
-};
+const SCREEN_WIDTH = Dimensions.get('window').width;
+const SLIDE_H_PADDING = 0;
+const SLIDE_WIDTH = SCREEN_WIDTH - SLIDE_H_PADDING * 2;
 
-const SimilarTopic = {
-  id: 3,
-  title: 'Understanding the Pythagorean Theorem',
-  summary:
-    "This course provides a comprehensive, engaging journey into the Pythagorean Theorem. Beginning with the foundational geometry needed to understand triangles, it delves into the theorem's historical origins, formal statements, and multifaceted proofs. Through varied real-world applications, learners see the theorem's enduring relevance, while extensions and problem-solving chapters deepen mathematical reasoning. By the end, students are equipped not only to use the Pythagorean Theorem fluently,  ",
-};
+function CarouselSection({title, data}: {title: string; data: Topic[]}) {
+  if (!data || data.length === 0) return null;
+
+  if (data.length === 1) {
+    return (
+      <View style={{marginBottom: 15}}>
+        <Text
+          style={{
+            fontFamily: Typo.Michroma_Regular,
+            fontSize: TypoSize.Header_m,
+            color: 'white',
+            textAlign: 'center',
+          }}>
+          {title}
+        </Text>
+        <CourseIntroCard topic={data[0]} />
+      </View>
+    );
+  }
+
+  return <ArrowCarousel title={title} data={data} />;
+}
+
+function ArrowCarousel({ title, data }: { title: string; data: Topic[] }) {
+  const scrollRef = useRef<ScrollView>(null);
+  const [index, setIndex] = useState(0);
+
+  const canPrev = index > 0;
+  const canNext = index < data.length - 1;
+
+  const goTo = (i: number) => {
+    const clamped = Math.max(0, Math.min(i, data.length - 1));
+    scrollRef.current?.scrollTo({ x: clamped * SLIDE_WIDTH, y: 0, animated: true });
+    setIndex(clamped);
+  };
+
+  const onPrev = () => canPrev && goTo(index - 1);
+  const onNext = () => canNext && goTo(index + 1);
+
+  const onMomentumScrollEnd = (e: any) => {
+    const x = e.nativeEvent.contentOffset.x || 0;
+    const i = Math.round(x / SLIDE_WIDTH);
+    setIndex(i);
+  };
+
+  return (
+    <View style={{ marginBottom: 24 }}>
+      <Text
+        style={{
+          fontFamily: Typo.Michroma_Regular,
+          color: 'white',
+          textAlign: 'center',
+          fontSize: TypoSize.Header_m,
+        }}>
+        {title}
+      </Text>
+
+      <TouchableOpacity
+        onPress={onPrev}
+        disabled={!canPrev}
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: '50%',
+          transform: [{ translateY: -24 }],
+          paddingVertical: 12,
+          paddingHorizontal: 4,
+          zIndex: 2,
+          opacity: canPrev ? 1 : 0.3,
+        }}>
+        <Text style={{ fontSize: 28, color: Colors.Neutral_white }}>{'‹'}</Text>
+      </TouchableOpacity>
+
+      <ScrollView
+        ref={scrollRef}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        decelerationRate="fast"
+        snapToInterval={SLIDE_WIDTH}
+        snapToAlignment="start"
+        onMomentumScrollEnd={onMomentumScrollEnd}
+        contentContainerStyle={{ paddingHorizontal: SLIDE_H_PADDING }}>
+        {data.map(item => (
+          <View key={String(item.id)} style={{ width: SLIDE_WIDTH }}>
+            <CourseIntroCard topic={item} />
+          </View>
+        ))}
+      </ScrollView>
+
+      <TouchableOpacity
+        onPress={onNext}
+        disabled={!canNext}
+        style={{
+          position: 'absolute',
+          right: 0,
+          top: '50%',
+          transform: [{ translateY: -24 }],
+          paddingVertical: 12,
+          paddingHorizontal: 4,
+          zIndex: 2,
+          opacity: canNext ? 1 : 0.3,
+        }}>
+        <Text style={{ fontSize: 28, color: Colors.Neutral_white }}>{'›'}</Text>
+      </TouchableOpacity>
+
+      <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
+        {data.map((_, i) => (
+          <View
+            key={i}
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: 4,
+              marginHorizontal: 4,
+              backgroundColor: i === index ? '#bbb' : '#aaa',
+            }}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
 
 const Tree = () => {
   const {isConnectNeoApi, isConnectNestApi} = useApi();
   const navigation = useNavigation();
   const route = useRoute();
   const {topicId} = route.params as {topicId: string};
-  const SCREEN_WIDTH = Dimensions.get('window').width;
-  const [topics, setTopics] = useState<{
-    status: 'loading' | 'error' | 'success';
-    data?: Topic[];
-  }>({status: 'loading'});
+  const [status, setStatus] = useState<'loading' | 'error' | 'success'>(
+    'loading',
+  );
+  const [domain, setDomain] = useState<Topic[]>([]);
+  const [subDomain, setSubDomain] = useState<Topic[]>([]);
+  const [topic, setTopic] = useState<Topic[]>([]);
 
   useEffect(() => {
-    console.log('topicId', topicId);
-    const fetchData = async () => {
-      const pingNest = await isConnectNestApi();
-      const pingNeo = await isConnectNeoApi();
-
-      if (!pingNest.ok || !pingNeo.ok) {
-        setTopics({status: 'error'});
-        return;
-      }
+    (async () => {
+      const [pingNest, pingNeo] = await Promise.all([
+        isConnectNestApi(),
+        isConnectNeoApi(),
+      ]);
+      if (!pingNest.ok || !pingNeo.ok) return setStatus('error');
 
       const response = await FetchUtils({
         url: `${getApiPath().urlNeo}/breadcrumbs?id=${topicId}`,
       });
-      console.log('response', response);
+      if (response.status !== 'ok') return setStatus('error');
 
-      if (response.status === 'ok') {
-        // const data = response.results;
-        setTopics({status: 'success'});
-      } else {
-        setTopics({status: 'error'});
+      const LABELS: readonly Label[] = ['Domain', 'SubDomain', 'Topic'];
+
+      const seen: Record<Label, Set<string | number>> = {
+        Domain: new Set(),
+        SubDomain: new Set(),
+        Topic: new Set(),
+      };
+
+      const out: Record<Label, Topic[]> = {
+        Domain: [],
+        SubDomain: [],
+        Topic: [],
+      };
+
+      for (const row of response.results) {
+        for (const key of ['n', 'parent', 'child'] as const) {
+          const node = row?.[key];
+          if (!node) continue;
+
+          const label = (node.labels || []).find((l: string) =>
+            LABELS.includes(l as Label),
+          ) as Label | undefined;
+          if (!label) continue;
+
+          const p = node.properties as Topic;
+          if (p?.id == null) continue;
+
+          if (!seen[label].has(p.id)) {
+            seen[label].add(p.id);
+            out[label].push(p);
+          }
+        }
       }
-    };
 
-    fetchData();
-  }, []);
+      setDomain(out.Domain);
+      setSubDomain(out.SubDomain);
+      setTopic(out.Topic);
+      setStatus('success');
+    })();
+  }, [topicId]);
 
   return (
-    <SafeAreaView>
-      <GoBack screen={'home'} />
-      <ScrollView style={{marginBottom: 50}}>
-        <View>
-          <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
-            Domaine
-          </Text>
-          <TopicCard topic={SimilarDomaine} />
-        </View>
-        <View>
-          <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
-            SubDomaine
-          </Text>
-          <TopicCard topic={SimilarSubDomaine} />
-        </View>
-        <View>
-          <Text style={{marginLeft: 20, fontFamily: Typo.Michroma_Regular}}>
-            Topic
-          </Text>
-          <TopicCard topic={SimilarTopic} />
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+    <AppBackground>
+      <SafeAreaView edges={['top']}>
+        <ScrollView>
+          <TouchableOpacity
+            style={{
+              position: 'absolute',
+              top: -5,
+              left: 15,
+              zIndex: 10,
+              elevation: 10,
+            }}
+            onPress={() => {
+              navigation.goBack();
+            }}>
+            <Text style={{fontSize: 35, color: Colors.Neutral_white}}>
+              {'‹'}
+            </Text>
+          </TouchableOpacity>
+          <CarouselSection title="Domain" data={domain} />
+          <CarouselSection title="SubDomain" data={subDomain} />
+          <CarouselSection title="Topic" data={topic} />
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

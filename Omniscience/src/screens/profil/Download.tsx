@@ -1,10 +1,5 @@
 import React, {useCallback, useState} from 'react';
-import {
-  View,
-  FlatList,
-  TouchableOpacity,
-  Alert,
-} from 'react-native';
+import {View, FlatList, TouchableOpacity, Alert} from 'react-native';
 import {Text} from '@react-navigation/elements';
 import {useFocusEffect} from '@react-navigation/native';
 import {
@@ -17,6 +12,7 @@ import GoBack from '../../components/goBack';
 import {useNavigation} from '@react-navigation/native';
 import type {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import AppBackground from '../../components/AppBackground';
 
 const Download = () => {
   const navigation =
@@ -51,72 +47,76 @@ const Download = () => {
   };
 
   return (
-    <SafeAreaView edges={['top']} style={{marginHorizontal: 20}}>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          marginBottom: 12,
-          justifyContent: 'space-between',
-        }}>
-        <GoBack screen="profil" />
-        <Text style={{fontSize: 20, fontWeight: '600'}}>
-          Downloaded courses
-        </Text>
-
-        {items.length > 0 && (
-          <TouchableOpacity
-            onPress={() => {
-              Alert.alert('Delete all', 'Remove all downloaded courses ?', [
-                {text: 'Cancel', style: 'cancel'},
-                {
-                  text: 'Delete',
-                  style: 'destructive',
-                  onPress: async () => {
-                    for (const it of items) await removeCourse(it.id);
-                    await loadList();
-                  },
-                },
-              ]);
-            }}>
-            <Text style={{color: 'red'}}>Delete All</Text>
-          </TouchableOpacity>
-        )}
-      </View>
-
-      <FlatList
-        data={items}
-        keyExtractor={item => item.id}
-        ItemSeparatorComponent={() => <View style={{height: 8}} />}
-        renderItem={({item}) => (
-          <View
-            style={{
-              padding: 12,
-              borderRadius: 12,
-              borderWidth: 1,
-              borderColor: '#ddd',
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('Course', {courseId: item.id})}
-              style={{flex: 1, paddingRight: 12}}>
-              <Text numberOfLines={1}>{item.title}</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => deleteCourse(item.id)}>
-              <Text style={{color: 'red'}}>Delete</Text>
-            </TouchableOpacity>
-          </View>
-        )}
-        ListEmptyComponent={
-          <Text style={{opacity: 0.6}}>
-            No courses downloaded at the moment.
+    <AppBackground>
+      <SafeAreaView edges={['top']} style={{marginHorizontal: 20}}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 12,
+            justifyContent: 'space-between',
+          }}>
+          <GoBack screen="profil" />
+          <Text style={{fontSize: 20, fontWeight: '600', color: "white"}}>
+            Downloaded courses
           </Text>
-        }
-      />
-    </SafeAreaView>
+
+          {items.length > 0 && (
+            <TouchableOpacity
+              onPress={() => {
+                Alert.alert('Delete all', 'Remove all downloaded courses ?', [
+                  {text: 'Cancel', style: 'cancel'},
+                  {
+                    text: 'Delete',
+                    style: 'destructive',
+                    onPress: async () => {
+                      for (const it of items) await removeCourse(it.id);
+                      await loadList();
+                    },
+                  },
+                ]);
+              }}>
+              <Text style={{color: 'red'}}>Delete All</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
+        <FlatList
+          data={items}
+          keyExtractor={item => item.id}
+          ItemSeparatorComponent={() => <View style={{height: 8}} />}
+          renderItem={({item}) => (
+            <View
+              style={{
+                padding: 12,
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor: '#ddd',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate('Course', {courseId: item.id})
+                }
+                style={{flex: 1, paddingRight: 12}}>
+                <Text numberOfLines={1} style={{ color: "white"}}>{item.title}</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => deleteCourse(item.id)}>
+                <Text style={{color: 'red'}}>Delete</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+          ListEmptyComponent={
+            <Text style={{opacity: 0.6, color: "white"}}>
+              No courses downloaded at the moment.
+            </Text>
+          }
+        />
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 
