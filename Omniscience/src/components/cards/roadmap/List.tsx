@@ -113,7 +113,7 @@ const List = ({course, setRefresh}: Props) => {
         data={course}
         renderItem={renderItem}
         keyExtractor={item => String(item.id)}
-        style={{maxHeight: 200}}
+        style={{maxHeight: 150}}
       />
     </View>
   );

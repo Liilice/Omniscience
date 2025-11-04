@@ -12,6 +12,7 @@ import {useContext, useEffect} from 'react';
 import {AuthContext} from '../../../../App';
 import {FetchUtils} from '../../../constants/fetchUtils';
 import {Topic} from '../../../interface/topic.interface';
+import { getApiPath } from '../../../constants/apiConstant';
 
 interface CourseIntroCardProps {
   topic: Topic;
@@ -30,8 +31,9 @@ const CourseIntroCard = ({topic}: CourseIntroCardProps) => {
           courseId: item,
           saved: true,
         };
+    
         const data = await FetchUtils({
-          url: 'courses',
+          url: `${getApiPath().urlNest}/courses`,
           method: 'POST',
           bearer: userToken,
           dataObject: bodyData,
