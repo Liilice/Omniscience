@@ -1,9 +1,11 @@
+import { History } from 'src/history/entities/history.entity';
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
   JoinColumn,
+  OneToMany,
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
@@ -32,6 +34,11 @@ export class User {
   })
   @JoinColumn()
   roadmap: Roadmap;
+
+  @OneToMany(() => History, (history) => history.user, {
+    cascade: false,
+  })
+  histories: History[];
 
   @CreateDateColumn()
   createdAt: Date;
