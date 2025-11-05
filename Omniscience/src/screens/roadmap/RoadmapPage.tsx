@@ -1,5 +1,5 @@
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, ScrollView, ActivityIndicator} from 'react-native';
+import {ActivityIndicator, ScrollView} from 'react-native';
 import {useCallback, useContext, useEffect, useState} from 'react';
 import {AuthContext} from '../../../App';
 import {FetchUtils} from '../../constants/fetchUtils';
@@ -10,6 +10,7 @@ import type {Course} from '../../type/CourseScreen';
 import {getApiPath} from '../../constants/apiConstant';
 import {useApi} from '../../hooks/isConnect';
 import NetworkDown from '../../components/networkDown';
+import AppBackground from '../../components/AppBackground';
 
 const RoadmapPage = () => {
   const {userToken} = useContext(AuthContext);
@@ -34,6 +35,7 @@ const RoadmapPage = () => {
       method: 'GET',
       bearer: userToken,
     });
+    console.log('data', data);
     if (data) {
       setTopics({status: 'success', data});
       setRefresh(false);
@@ -64,12 +66,12 @@ const RoadmapPage = () => {
   }
 
   return (
-    <SafeAreaView>
-      <ScrollView>
+    <AppBackground>
+      <SafeAreaView>
         <List course={topics.data} setRefresh={setRefresh} />
         <RoadmapMap course={topics.data} />
-      </ScrollView>
-    </SafeAreaView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

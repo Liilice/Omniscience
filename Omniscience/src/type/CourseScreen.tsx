@@ -12,6 +12,7 @@ export type Course = {
   courseTitle: string;
   lastUpdated: string;
   percent: number;
+  scoreObtained: number;
   position: number;
   registrationDate: string;
   saved: boolean;

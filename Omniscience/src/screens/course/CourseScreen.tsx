@@ -20,8 +20,9 @@ import {useApi} from '../../hooks/isConnect';
 import NetworkDown from '../../components/networkDown';
 import {readCourseJson} from '../profil/offline/storage';
 import {getApiPath} from '../../constants/apiConstant';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../../type/AppScreen';
+import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import {RootStackParamList} from '../../type/AppScreen';
+import AppBackground from '../../components/AppBackground';
 
 type RootNav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -97,78 +98,80 @@ const Course = () => {
   }
 
   return (
-    <SafeAreaView>
-      <View style={styles.tabsContainer}>
-        <GoBack
-          onPress={() => {
-            navigation.goBack();
-          }}
-          style={styles.close}
-        />
-        {!offline && (
-          <TouchableOpacity
-            onPress={async () => {
-              try {
-                if (!courseData.data) {
-                  Alert.alert('Download', 'No course found');
-                  return;
-                }
-
-                const entry = await saveCourseJson(
-                  courseId,
-                  courseData.data,
-                  courseData.data.title,
-                );
-                Alert.alert('Done', `« ${entry.title} » id avalable.`);
-              } catch (e: any) {
-                Alert.alert(
-                  'Erreur',
-                  e?.message ?? 'Cannot download this course',
-                );
-              }
+    <AppBackground>
+      <SafeAreaView>
+        <View style={styles.tabsContainer}>
+          <GoBack
+            onPress={() => {
+              navigation.goBack();
             }}
-            style={{paddingHorizontal: 12, paddingVertical: 6}}>
-            <Text style={[styles.fontMichroma]}>Download</Text>
-          </TouchableOpacity>
-        )}
-        <Text
-          style={[
-            styles.fontMichroma,
-            activeTabs === 'Course' && styles.activeTabs,
-          ]}
-          onPress={() => {
-            setActiveTabs('Course');
-          }}>
-          Course
-        </Text>
+            style={styles.close}
+          />
+          {!offline && (
+            <TouchableOpacity
+              onPress={async () => {
+                try {
+                  if (!courseData.data) {
+                    Alert.alert('Download', 'No course found');
+                    return;
+                  }
 
-        {!offline && (
+                  const entry = await saveCourseJson(
+                    courseId,
+                    courseData.data,
+                    courseData.data.title,
+                  );
+                  Alert.alert('Done', `« ${entry.title} » id avalable.`);
+                } catch (e: any) {
+                  Alert.alert(
+                    'Erreur',
+                    e?.message ?? 'Cannot download this course',
+                  );
+                }
+              }}
+              style={{paddingHorizontal: 12, paddingVertical: 6}}>
+              <Text style={[styles.fontMichroma]}>Download</Text>
+            </TouchableOpacity>
+          )}
           <Text
             style={[
               styles.fontMichroma,
-              activeTabs === 'Evaluation' && styles.activeTabs,
+              activeTabs === 'Course' && styles.activeTabs,
             ]}
             onPress={() => {
-              if (!userToken) {
-                navigation.navigate('Auth', { target: 'Course', courseId });
-              } else {
-                setActiveTabs('Evaluation');
-                setIsVisible(false);
-              }
+              setActiveTabs('Course');
             }}>
-            Evaluation
+            Course
           </Text>
-        )}
 
-        {activeTabs === 'Course' && (
-          <TouchableOpacity
-            onPress={() => setIsVisible(prevState => !prevState)}>
-            {!isVisible && <Menu />}
-          </TouchableOpacity>
-        )}
-      </View>
-      {component[activeTabs]}
-    </SafeAreaView>
+          {!offline && (
+            <Text
+              style={[
+                styles.fontMichroma,
+                activeTabs === 'Evaluation' && styles.activeTabs,
+              ]}
+              onPress={() => {
+                if (!userToken) {
+                  navigation.navigate('Auth', {target: 'Course', courseId});
+                } else {
+                  setActiveTabs('Evaluation');
+                  setIsVisible(false);
+                }
+              }}>
+              Evaluation
+            </Text>
+          )}
+
+          {activeTabs === 'Course' && (
+            <TouchableOpacity
+              onPress={() => setIsVisible(prevState => !prevState)}>
+              {!isVisible && <Menu />}
+            </TouchableOpacity>
+          )}
+        </View>
+        {component[activeTabs]}
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

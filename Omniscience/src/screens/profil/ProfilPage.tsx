@@ -10,6 +10,7 @@ import {getApiPath} from '../../constants/apiConstant';
 import NetInfo from '@react-native-community/netinfo';
 import {useApi} from '../../hooks/isConnect';
 import NetworkDown from '../../components/networkDown';
+import AppBackground from '../../components/AppBackground';
 
 const ProfilPage = () => {
   const {isConnectNeoApi, isConnectNestApi} = useApi();
@@ -66,12 +67,14 @@ const ProfilPage = () => {
   }
 
   return (
-    <SafeAreaView edges={['top']}>
-      <ScrollView>
-        <ProfilCard profilData={profilData} />
-        <Settings />
-      </ScrollView>
-    </SafeAreaView>
+    <AppBackground>
+      <SafeAreaView edges={['top']}>
+        <ScrollView>
+          <ProfilCard profilData={profilData} />
+          <Settings />
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

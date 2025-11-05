@@ -10,7 +10,8 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.Neutral_white,
     borderRadius: 10,
-    margin: 20,
+    marginHorizontal: 20,
+    marginBottom: 20,
     padding: 15,
     position: 'relative',
   },

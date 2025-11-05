@@ -1,11 +1,12 @@
 import {Text} from '@react-navigation/elements';
 import {View} from 'react-native';
+import AppBackground from '../../components/AppBackground';
 
 const History = () => {
   return (
-    <View>
+    <AppBackground>
       <Text>History</Text>
-    </View>
+    </AppBackground>
   );
 };
 

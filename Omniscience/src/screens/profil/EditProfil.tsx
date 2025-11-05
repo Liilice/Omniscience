@@ -21,7 +21,8 @@ import type {
 } from '../../type/ProfilScreen';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
-import { getApiPath } from '../../constants/apiConstant';
+import {getApiPath} from '../../constants/apiConstant';
+import AppBackground from '../../components/AppBackground';
 
 const isFilled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
 
@@ -124,109 +125,111 @@ const EditProfil = () => {
   };
 
   return (
-    <SafeAreaView edges={['top']}>
-      <ScrollView>
-        <View style={styles.container}>
-          <View style={{marginBottom: 20}}>
+    <AppBackground>
+      <SafeAreaView edges={['top']}>
+        <ScrollView>
+          <View style={styles.container}>
+            <View style={{marginBottom: 20}}>
               <GoBack screen={'profil'} />
-            <Text style={styles.title}>Edit</Text>
+              <Text style={styles.title}>Edit</Text>
+            </View>
+
+            <Formik
+              initialValues={initialValues}
+              enableReinitialize
+              validationSchema={validationSchema}
+              validateOnMount
+              onSubmit={onSubmitForm}>
+              {({
+                handleChange,
+                handleBlur,
+                values,
+                handleSubmit,
+                errors,
+                touched,
+                isSubmitting,
+              }) => (
+                <View>
+                  {/* firstname */}
+                  <Text style={styles.label}>Firstname: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('firstname')}
+                    onBlur={handleBlur('firstname')}
+                    value={values.firstname ?? ''}
+                    placeholder="Enter firstname"
+                  />
+                  {errors.firstname && touched.firstname && (
+                    <Text style={styles.error}>{errors.firstname}</Text>
+                  )}
+                  {/* lastname */}
+                  <Text style={styles.label}>Lastname: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('lastname')}
+                    onBlur={handleBlur('lastname')}
+                    value={values.lastname ?? ''}
+                    placeholder="Enter lastname"
+                  />
+                  {errors.lastname && touched.lastname && (
+                    <Text style={styles.error}>{errors.lastname}</Text>
+                  )}
+                  {/* email */}
+                  <Text style={styles.label}>Email: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('email')}
+                    onBlur={handleBlur('email')}
+                    value={values.email ?? ''}
+                    placeholder="Enter email"
+                    autoCapitalize="none"
+                    keyboardType="email-address"
+                  />
+                  {errors.email && touched.email && (
+                    <Text style={styles.error}>{errors.email}</Text>
+                  )}
+
+                  {/* password */}
+                  <Text style={styles.label}>Password: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('password')}
+                    onBlur={handleBlur('password')}
+                    value={values.password}
+                    placeholder="Entrer your password"
+                    secureTextEntry={true}
+                  />
+                  {errors.password && touched.password && (
+                    <Text style={styles.error}>{errors.password}</Text>
+                  )}
+
+                  {/* confirmPassword */}
+                  <Text style={styles.label}>Confirm Password: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('confirmPassword')}
+                    onBlur={handleBlur('confirmPassword')}
+                    value={values.confirmPassword}
+                    placeholder="Please confirm your new password"
+                    secureTextEntry={true}
+                  />
+                  {errors.confirmPassword && touched.confirmPassword && (
+                    <Text style={styles.error}>{errors.confirmPassword}</Text>
+                  )}
+
+                  <TouchableOpacity
+                    style={styles.buttonValid}
+                    onPress={() => handleSubmit()}
+                    disabled={isSubmitting}>
+                    <Text style={styles.buttonText}>EDIT</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </Formik>
           </View>
-
-          <Formik
-            initialValues={initialValues}
-            enableReinitialize
-            validationSchema={validationSchema}
-            validateOnMount
-            onSubmit={onSubmitForm}>
-            {({
-              handleChange,
-              handleBlur,
-              values,
-              handleSubmit,
-              errors,
-              touched,
-              isSubmitting,
-            }) => (
-              <View>
-                {/* firstname */}
-                <Text style={styles.label}>Firstname: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('firstname')}
-                  onBlur={handleBlur('firstname')}
-                  value={values.firstname ?? ''}
-                  placeholder="Enter firstname"
-                />
-                {errors.firstname && touched.firstname && (
-                  <Text style={styles.error}>{errors.firstname}</Text>
-                )}
-                {/* lastname */}
-                <Text style={styles.label}>Lastname: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('lastname')}
-                  onBlur={handleBlur('lastname')}
-                  value={values.lastname ?? ''}
-                  placeholder="Enter lastname"
-                />
-                {errors.lastname && touched.lastname && (
-                  <Text style={styles.error}>{errors.lastname}</Text>
-                )}
-                {/* email */}
-                <Text style={styles.label}>Email: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('email')}
-                  onBlur={handleBlur('email')}
-                  value={values.email ?? ''}
-                  placeholder="Enter email"
-                  autoCapitalize="none"
-                  keyboardType="email-address"
-                />
-                {errors.email && touched.email && (
-                  <Text style={styles.error}>{errors.email}</Text>
-                )}
-
-                {/* password */}
-                <Text style={styles.label}>Password: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('password')}
-                  onBlur={handleBlur('password')}
-                  value={values.password}
-                  placeholder="Entrer your password"
-                  secureTextEntry={true}
-                />
-                {errors.password && touched.password && (
-                  <Text style={styles.error}>{errors.password}</Text>
-                )}
-
-                {/* confirmPassword */}
-                <Text style={styles.label}>Confirm Password: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('confirmPassword')}
-                  onBlur={handleBlur('confirmPassword')}
-                  value={values.confirmPassword}
-                  placeholder="Please confirm your new password"
-                  secureTextEntry={true}
-                />
-                {errors.confirmPassword && touched.confirmPassword && (
-                  <Text style={styles.error}>{errors.confirmPassword}</Text>
-                )}
-
-                <TouchableOpacity
-                  style={styles.buttonValid}
-                  onPress={() => handleSubmit()}
-                  disabled={isSubmitting}>
-                  <Text style={styles.buttonText}>EDIT</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          </Formik>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 
