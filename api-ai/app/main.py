@@ -485,8 +485,8 @@ async def ai_generate_topic(payload: TopicGeneration):
             return {
                 "status": "path_not_found",
                 "message": (
-                    f'No match for Domain "{payload.parent_domain_title}" '
-                    f'with SubDomain "{payload.parent_subdomain_title}".'
+                    f'No match for Domain "{payload.domain_id}" '
+                    f'with SubDomain "{payload.subdomain_id}".'
                 ),
             }
         rec = records[0]
@@ -576,6 +576,48 @@ def get_course_by_id(course_id: str):
 
     except Exception as e:
         return {"status": "error", "message": str(e)}
+    
+@app.get("/domain/of/{id}")
+def get_domain_of_node(id: str):
+    """
+    Given any node id, return the Domain it belongs to.
+    Works for nodes up to 3 levels deep.
+    """
+    try:
+        cypher = """
+        MATCH (n {id: $id})
+        OPTIONAL MATCH (n)-[:BELONGS_TO*1..3]->(d:Domain)
+        RETURN n, d LIMIT 1
+        """
+
+        result = driver.execute_query(
+            cypher,
+            id=id,
+            database_=DB_NAME
+        )
+
+        records = getattr(result, "records", None) or result[0]
+
+        if not records:
+            return {"status": "not_found", "message": f"No node found with id '{id}'"}
+
+        rec = records[0]
+        domain = rec.get("d")
+
+        if not domain:
+            return {
+                "status": "not_found",
+                "message": f"No domain associated with node '{id}'"
+            }
+
+        return {
+            "status": "ok",
+            "domain": pack_node(domain)
+        }
+
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
 
 @app.get("/search")
 def search_courses(keyword: str):
@@ -620,34 +662,63 @@ def search_courses(keyword: str):
 @app.get("/breadcrumbs")
 def courses_breadcrumbs(id: str):
     """
-    Search by id, and return BELONGS_TO parent & children with labels+properties only.
+    Search by id, and return:
+      - node n
+      - parent (n -> p1) and parent2 (p1 -> p2)
+      - children (c1 -> n) and children2 (c2 -> c1)
+    Only labels+properties are returned via pack_node.
     """
     try:
         cypher = """
         MATCH (n {id: $id})
-        OPTIONAL MATCH (n)-[:BELONGS_TO]->(parent)
-        OPTIONAL MATCH (child)-[:BELONGS_TO]->(n)
-        RETURN n, parent, child
+
+        // Upward (parents)
+        OPTIONAL MATCH (n)-[:BELONGS_TO]->(p1)
+        OPTIONAL MATCH (p1)-[:BELONGS_TO]->(p2)
+
+        // Downward (children)
+        OPTIONAL MATCH (c1)-[:BELONGS_TO]->(n)
+        OPTIONAL MATCH (c2)-[:BELONGS_TO]->(c1)
+
+        RETURN n,
+               // assuming single parent chain, pick the single node if present
+               head(collect(DISTINCT p1)) AS parent,
+               head(collect(DISTINCT p2)) AS parent2,
+               collect(DISTINCT c1)       AS children,
+               collect(DISTINCT c2)       AS children2
         """
+
         result = driver.execute_query(
             cypher,
             id=id,
             database_=DB_NAME
         )
 
+        # Neo4j Python driver v5: result has .records; your fallback keeps compatibility
         records = getattr(result, "records", None) or result[0]
-        results = []
-        for rec in records:
-            results.append({
-                "n":      pack_node(rec.get("n")),
-                "parent": pack_node(rec.get("parent")),
-                "child":  pack_node(rec.get("child")),
-            })
+        if not records:
+            return {"status": "ok", "results": []}
 
-        return {"status": "ok", "results": results}
+        rec = records[0]
+
+        def pack_nodes(nodes):
+            return [pack_node(n) for n in (nodes or []) if n is not None]
+
+        payload = {
+            "n":        pack_node(rec.get("n")),
+            "parent":   pack_node(rec.get("parent")),
+            "parent2":  pack_node(rec.get("parent2")),
+            "children": pack_nodes(rec.get("children")),
+            "children2": pack_nodes(rec.get("children2")),
+        }
+        
+        print(payload)
+
+        return {"status": "ok", "results": [payload]}
 
     except Exception as e:
         return {"status": "error", "message": str(e)}
+
     
 @app.get("/domains")
 def get_all_domain():
