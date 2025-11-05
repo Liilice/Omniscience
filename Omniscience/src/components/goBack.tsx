@@ -43,7 +43,7 @@ const GoBack = ({screen, id}: GoBackProps) => {
 
   const handlePress = () => {
     const cfg = routes[screen] as
-      | { name: keyof RootStackParamList; requiresId: boolean; getParams?: any }
+      | {name: keyof RootStackParamList; requiresId: boolean; getParams?: any}
       | undefined;
 
     if (!cfg) return;
@@ -59,7 +59,6 @@ const GoBack = ({screen, id}: GoBackProps) => {
       navigation.navigate(cfg.name as any, cfg.getParams());
       return;
     }
-
     navigation.navigate(cfg.name as any);
   };
 

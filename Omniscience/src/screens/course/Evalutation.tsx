@@ -56,7 +56,7 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
     const scorePercent = Math.round((count / mcqLength) * 100);
     setScore(scorePercent);
     const scoreToSend = scorePercent * complexity ** 2;
-    
+
     const upsertCourse = {
       courseId: topicId,
       state:
@@ -73,6 +73,19 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
       method: `Patch`,
       bearer: userToken,
       dataObject: upsertCourse,
+    });
+
+    const historyPayload = {
+      topicId: topicId,
+      topicTitle: data.title,
+      scoreObtained: scoreToSend.toFixed(2),
+    };
+
+    await FetchUtils({
+      url: `${getApiPath().urlNest}/history`,
+      method: `POST`,
+      bearer: userToken,
+      dataObject: historyPayload,
     });
 
     setShowScoreModal(true);

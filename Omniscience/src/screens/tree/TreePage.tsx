@@ -4,13 +4,11 @@ import {
   View,
   Dimensions,
   ScrollView,
-  FlatList,
   TouchableOpacity,
+  ActivityIndicator,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import styles from '../home/styles/index.style';
-import GoBack from '../../components/goBack';
 import {Typo, Colors, TypoSize} from '../../constants/constant';
 import {useApi} from '../../hooks/isConnect';
 import {Topic} from '../../interface/topic.interface';
@@ -18,7 +16,7 @@ import {FetchUtils} from '../../constants/fetchUtils';
 import {getApiPath} from '../../constants/apiConstant';
 import AppBackground from '../../components/AppBackground';
 import CourseIntroCard from '../../components/cards/home/CourseIntroCard';
-import {ViewToken} from 'react-native';
+import NetworkDown from '../../components/networkDown';
 
 type Label = 'Domain' | 'SubDomain' | 'Topic';
 
@@ -49,7 +47,7 @@ function CarouselSection({title, data}: {title: string; data: Topic[]}) {
   return <ArrowCarousel title={title} data={data} />;
 }
 
-function ArrowCarousel({ title, data }: { title: string; data: Topic[] }) {
+function ArrowCarousel({title, data}: {title: string; data: Topic[]}) {
   const scrollRef = useRef<ScrollView>(null);
   const [index, setIndex] = useState(0);
 
@@ -58,7 +56,11 @@ function ArrowCarousel({ title, data }: { title: string; data: Topic[] }) {
 
   const goTo = (i: number) => {
     const clamped = Math.max(0, Math.min(i, data.length - 1));
-    scrollRef.current?.scrollTo({ x: clamped * SLIDE_WIDTH, y: 0, animated: true });
+    scrollRef.current?.scrollTo({
+      x: clamped * SLIDE_WIDTH,
+      y: 0,
+      animated: true,
+    });
     setIndex(clamped);
   };
 
@@ -72,7 +74,7 @@ function ArrowCarousel({ title, data }: { title: string; data: Topic[] }) {
   };
 
   return (
-    <View style={{ marginBottom: 24 }}>
+    <View style={{marginBottom: 24}}>
       <Text
         style={{
           fontFamily: Typo.Michroma_Regular,
@@ -90,13 +92,13 @@ function ArrowCarousel({ title, data }: { title: string; data: Topic[] }) {
           position: 'absolute',
           left: 0,
           top: '50%',
-          transform: [{ translateY: -24 }],
+          transform: [{translateY: -24}],
           paddingVertical: 12,
           paddingHorizontal: 4,
           zIndex: 2,
           opacity: canPrev ? 1 : 0.3,
         }}>
-        <Text style={{ fontSize: 28, color: Colors.Neutral_white }}>{'‹'}</Text>
+        <Text style={{fontSize: 28, color: Colors.Neutral_white}}>{'‹'}</Text>
       </TouchableOpacity>
 
       <ScrollView
@@ -108,9 +110,9 @@ function ArrowCarousel({ title, data }: { title: string; data: Topic[] }) {
         snapToInterval={SLIDE_WIDTH}
         snapToAlignment="start"
         onMomentumScrollEnd={onMomentumScrollEnd}
-        contentContainerStyle={{ paddingHorizontal: SLIDE_H_PADDING }}>
+        contentContainerStyle={{paddingHorizontal: SLIDE_H_PADDING}}>
         {data.map(item => (
-          <View key={String(item.id)} style={{ width: SLIDE_WIDTH }}>
+          <View key={String(item.id)} style={{width: SLIDE_WIDTH}}>
             <CourseIntroCard topic={item} />
           </View>
         ))}
@@ -123,16 +125,17 @@ function ArrowCarousel({ title, data }: { title: string; data: Topic[] }) {
           position: 'absolute',
           right: 0,
           top: '50%',
-          transform: [{ translateY: -24 }],
+          transform: [{translateY: -24}],
           paddingVertical: 12,
           paddingHorizontal: 4,
           zIndex: 2,
           opacity: canNext ? 1 : 0.3,
         }}>
-        <Text style={{ fontSize: 28, color: Colors.Neutral_white }}>{'›'}</Text>
+        <Text style={{fontSize: 28, color: Colors.Neutral_white}}>{'›'}</Text>
       </TouchableOpacity>
 
-      <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
+      <View
+        style={{flexDirection: 'row', justifyContent: 'center', marginTop: 8}}>
         {data.map((_, i) => (
           <View
             key={i}
@@ -189,23 +192,39 @@ const Tree = () => {
         Topic: [],
       };
 
+      const KEYS = [
+        'n',
+        'parent',
+        'child',
+        'parent2',
+        'children2',
+        'children',
+      ] as const;
+
+      function pushIfMatch(node: any) {
+        if (!node) return;
+
+        const label = (node.labels || []).find((l: string) =>
+          LABELS.includes(l as Label),
+        ) as Label | undefined;
+        if (!label) return;
+
+        const p = node.properties as Topic;
+        if (!p?.id) return;
+
+        if (!seen[label].has(p.id)) {
+          seen[label].add(p.id);
+          out[label].push(p);
+        }
+      }
+
       for (const row of response.results) {
-        for (const key of ['n', 'parent', 'child'] as const) {
-          const node = row?.[key];
-          if (!node) continue;
+        for (const key of KEYS) {
+          const value = (row as any)?.[key];
+          if (!value) continue;
 
-          const label = (node.labels || []).find((l: string) =>
-            LABELS.includes(l as Label),
-          ) as Label | undefined;
-          if (!label) continue;
-
-          const p = node.properties as Topic;
-          if (p?.id == null) continue;
-
-          if (!seen[label].has(p.id)) {
-            seen[label].add(p.id);
-            out[label].push(p);
-          }
+          const nodes = Array.isArray(value) ? value : [value];
+          for (const node of nodes) pushIfMatch(node);
         }
       }
 
@@ -215,6 +234,19 @@ const Tree = () => {
       setStatus('success');
     })();
   }, [topicId]);
+
+  if (status === 'loading') {
+    return (
+      <SafeAreaView
+        style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        <ActivityIndicator size="large" />
+      </SafeAreaView>
+    );
+  }
+
+  if (status === 'error') {
+    return <NetworkDown />;
+  }
 
   return (
     <AppBackground>

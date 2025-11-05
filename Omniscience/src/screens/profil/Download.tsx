@@ -13,6 +13,10 @@ import {useNavigation} from '@react-navigation/native';
 import type {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import AppBackground from '../../components/AppBackground';
+import styles from './styles/History.style';
+import {Colors} from 'react-native/Libraries/NewAppScreen';
+import {Typo} from '../../constants/constant';
+import XREDSVG from '../../assets/images/share/xred.svg'
 
 const Download = () => {
   const navigation =
@@ -46,74 +50,46 @@ const Download = () => {
     ]);
   };
 
+  const renderItem = (item: any) => {
+    return (
+      <View style={styles.renderItemContainer}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Course', {courseId: item.id})}
+          style={{flex: 1, paddingRight: 12}}>
+          <Text numberOfLines={1} style={styles.fontIBMPlexMono_Regular}>
+            {item.title}
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => deleteCourse(item.id)}>
+          <XREDSVG/>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
   return (
     <AppBackground>
-      <SafeAreaView edges={['top']} style={{marginHorizontal: 20}}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            marginBottom: 12,
-            justifyContent: 'space-between',
-          }}>
-          <GoBack screen="profil" />
-          <Text style={{fontSize: 20, fontWeight: '600', color: "white"}}>
-            Downloaded courses
-          </Text>
-
-          {items.length > 0 && (
-            <TouchableOpacity
-              onPress={() => {
-                Alert.alert('Delete all', 'Remove all downloaded courses ?', [
-                  {text: 'Cancel', style: 'cancel'},
-                  {
-                    text: 'Delete',
-                    style: 'destructive',
-                    onPress: async () => {
-                      for (const it of items) await removeCourse(it.id);
-                      await loadList();
-                    },
-                  },
-                ]);
-              }}>
-              <Text style={{color: 'red'}}>Delete All</Text>
-            </TouchableOpacity>
-          )}
+      <SafeAreaView edges={['top']}>
+        <View style={{marginBottom: 15}}>
+          <Text style={styles.screenTitle}>Download</Text>
+          <TouchableOpacity
+            style={styles.goBackStyle}
+            onPress={() => navigation.navigate('ProfilPage' as any)}>
+            <Text style={{fontSize: 28, color: 'white'}}>{'‹'}</Text>
+          </TouchableOpacity>
         </View>
-
         <FlatList
           data={items}
           keyExtractor={item => item.id}
           ItemSeparatorComponent={() => <View style={{height: 8}} />}
-          renderItem={({item}) => (
-            <View
-              style={{
-                padding: 12,
-                borderRadius: 12,
-                borderWidth: 1,
-                borderColor: '#ddd',
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}>
-              <TouchableOpacity
-                onPress={() =>
-                  navigation.navigate('Course', {courseId: item.id})
-                }
-                style={{flex: 1, paddingRight: 12}}>
-                <Text numberOfLines={1} style={{ color: "white"}}>{item.title}</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity onPress={() => deleteCourse(item.id)}>
-                <Text style={{color: 'red'}}>Delete</Text>
-              </TouchableOpacity>
-            </View>
-          )}
+          renderItem={({item}) => renderItem(item)}
           ListEmptyComponent={
-            <Text style={{opacity: 0.6, color: "white"}}>
+            <Text style={{opacity: 0.6, color: 'white'}}>
               No courses downloaded at the moment.
             </Text>
           }
+          style={styles.flatlistContainer}
         />
       </SafeAreaView>
     </AppBackground>
