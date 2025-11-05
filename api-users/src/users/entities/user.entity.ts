@@ -1,4 +1,5 @@
 import { History } from 'src/history/entities/history.entity';
+import { Performance } from 'src/performance/entities/performance.entity';
 import { Roadmap } from 'src/roadmaps/entities/roadmap.entity';
 import {
   Column,
@@ -39,6 +40,11 @@ export class User {
     cascade: false,
   })
   histories: History[];
+
+  @OneToMany(() => Performance, (performance) => performance.user, {
+    cascade: false,
+  })
+  performances: Performance[];
 
   @CreateDateColumn()
   createdAt: Date;

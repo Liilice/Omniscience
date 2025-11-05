@@ -16,6 +16,8 @@ import { Roadmap } from './roadmaps/entities/roadmap.entity';
 import { Course } from './courses/entities/course.entity';
 import { HistoryModule } from './history/history.module';
 import { History } from './history/entities/history.entity';
+import { PerformanceModule } from './performance/performance.module';
+import { Performance } from './performance/entities/performance.entity';
 
 @Module({
   imports: [
@@ -30,7 +32,7 @@ import { History } from './history/entities/history.entity';
       username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_DATABASE,
-      entities: [User, Roadmap, Course, History],
+      entities: [User, Roadmap, Course, History, Performance],
       synchronize: true,
     }),
 
@@ -40,6 +42,7 @@ import { History } from './history/entities/history.entity';
     CoursesModule,
     Neos4jModule,
     HistoryModule,
+    PerformanceModule,
   ],
   controllers: [AppController],
   providers: [AppService],
