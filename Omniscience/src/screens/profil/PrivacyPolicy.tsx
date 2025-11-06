@@ -1,9 +1,20 @@
 import React from 'react';
-import {ScrollView, Text, StyleSheet, View, Dimensions} from 'react-native';
+import {
+  ScrollView,
+  Text,
+  StyleSheet,
+  View,
+  Dimensions,
+  TouchableOpacity,
+  Platform,
+} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import GoBack from '../../components/goBack';
 import AppBackground from '../../components/AppBackground';
-import {Colors} from '../../constants/constant';
+import {Colors, Typo, TypoSize} from '../../constants/constant';
+import {useNavigation} from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../../type/AppScreen';
 
 const height = Dimensions.get('window').height;
 
@@ -22,20 +33,20 @@ function Li({children}: ChildrenProps) {
 }
 
 export default function PrivacyPolicy() {
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+  
   return (
     <AppBackground>
-      <SafeAreaView edges={['top']} style={{marginHorizontal: 20}}>
+      <SafeAreaView edges={['top']}>
+        <View style={{marginBottom: 15}}>
+          <Text style={styles.h1}>Privacy Policy</Text>
+          <TouchableOpacity
+            style={styles.goBackStyle}
+            onPress={() => navigation.navigate('ProfilPage' as any)}>
+            <Text style={{fontSize: 30, color: 'white'}}>{'‹'}</Text>
+          </TouchableOpacity>
+        </View>
         <View style={styles.container}>
-          <View
-            style={{
-              display: 'flex',
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}>
-            <Text style={styles.h1}>Privacy Policy</Text>
-            <GoBack screen="profil" />
-          </View>
           <Text style={styles.meta}>Last Updated: October 4, 2024</Text>
           <ScrollView showsVerticalScrollIndicator={false}>
             <SectionTitle>Introduction</SectionTitle>
@@ -138,9 +149,23 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: Colors.Neutral_white,
     borderRadius: 10,
-    height: height - 160,
+    height: Platform.OS === 'android' ? height - 150 : height - 200,
+    marginHorizontal: 20,
   },
-  h1: {fontSize: 24, fontWeight: '800', marginBottom: 6},
+  goBackStyle: {
+    position: 'absolute',
+    left: 15,
+    top: '50%',
+    transform: [{translateY: -24}],
+    paddingVertical: 12,
+    zIndex: 2,
+  },
+  h1: {
+    fontFamily: Typo.Michroma_Regular,
+    fontSize: TypoSize.Header_m,
+    color: 'white',
+    textAlign: 'center',
+  },
   meta: {fontSize: 13, color: '#666', marginBottom: 14},
   h2: {fontSize: 16, fontWeight: '700', marginTop: 16, marginBottom: 6},
   p: {fontSize: 15, lineHeight: 22, color: '#222', marginBottom: 8},

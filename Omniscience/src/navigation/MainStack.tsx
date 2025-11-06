@@ -6,6 +6,7 @@ import Course from '../screens/course/CourseScreen';
 import Tree from '../screens/tree/TreePage';
 import ResetPassword from '../screens/auth/ResetPassword';
 import type {RootStackParamList} from '../type/AppScreen';
+import Roadmap from './Roadmap';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 

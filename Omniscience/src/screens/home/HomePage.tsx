@@ -9,6 +9,7 @@ import {
   Text,
   ListRenderItem,
   Dimensions,
+  Platform,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import CourseIntroCard from '../../components/cards/home/CourseIntroCard';
@@ -26,6 +27,7 @@ import {useNavigation} from '@react-navigation/native';
 import {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import AppBackground from '../../components/AppBackground';
+import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 
 const width = Dimensions.get('window').width;
 
@@ -41,6 +43,7 @@ const Index = () => {
   const [filterData, setFilterData] = useState<Topic[]>([]);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [errorFilter, setErrorFilter] = useState<boolean>(false);
+  const tabBarHeight = useBottomTabBarHeight();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -128,7 +131,7 @@ const Index = () => {
   const renderItem: ListRenderItem<Topic> = ({item}) => {
     return (
       <View style={styles.renderItemView}>
-        <TouchableOpacity>
+        <TouchableOpacity style={{flex: 1, paddingRight: 12}}>
           <Text numberOfLines={1} style={styles.renderItemText}>
             {item.title}
           </Text>
@@ -145,7 +148,11 @@ const Index = () => {
 
   return (
     <AppBackground>
-      <SafeAreaView>
+      <SafeAreaView
+        style={{
+          marginBottom:
+            Platform.OS === 'android' ? tabBarHeight + 50 : tabBarHeight,
+        }}>
         <View style={{position: 'relative'}}>
           <View style={styles.searchContainer}>
             <TouchableOpacity onPress={() => onSubmit()}>
@@ -153,6 +160,7 @@ const Index = () => {
             </TouchableOpacity>
             <TextInput
               placeholder="Search a topic..."
+              placeholderTextColor="#B8A4BB"
               style={styles.searchInput}
               value={search}
               onChangeText={onChangeSearch}
@@ -204,7 +212,7 @@ const Index = () => {
             )}
           </View>
         </View>
-        <ScrollView style={{marginBottom: 50}}>
+        <ScrollView>
           {topics.data &&
             topics.data.length > 0 &&
             topics.data.map((topic: Topic) => (

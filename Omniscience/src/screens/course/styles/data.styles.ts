@@ -4,7 +4,6 @@ import {Colors, Typo, TypoSize} from '../../../constants/constant';
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 15,
-    marginBottom: 30,
   },
   title: {
     fontFamily: Typo.Michroma_Regular,

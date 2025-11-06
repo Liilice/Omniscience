@@ -12,7 +12,7 @@ import {useContext, useEffect} from 'react';
 import {AuthContext} from '../../../../App';
 import {FetchUtils} from '../../../constants/fetchUtils';
 import {Topic} from '../../../interface/topic.interface';
-import { getApiPath } from '../../../constants/apiConstant';
+import {getApiPath} from '../../../constants/apiConstant';
 
 interface CourseIntroCardProps {
   topic: Topic;
@@ -31,7 +31,7 @@ const CourseIntroCard = ({topic}: CourseIntroCardProps) => {
           courseId: item,
           saved: true,
         };
-    
+
         const data = await FetchUtils({
           url: `${getApiPath().urlNest}/courses`,
           method: 'POST',
@@ -39,7 +39,7 @@ const CourseIntroCard = ({topic}: CourseIntroCardProps) => {
           dataObject: bodyData,
         });
         if (data.data) {
-          navigation.navigate('Roadmap');
+          navigation.navigate('Tabs', {screen: 'Roadmap'});
         }
       } catch (e) {
         console.error('erreur', e);

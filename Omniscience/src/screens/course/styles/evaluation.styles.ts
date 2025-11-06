@@ -4,7 +4,6 @@ import {Colors, Typo, TypoSize} from '../../../constants/constant';
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 15,
-    marginBottom: 30,
     marginTop: 15,
   },
   text: {
@@ -21,7 +20,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingVertical: 10,
     paddingHorizontal: 15,
-    marginBottom: 30,
+    marginBottom: 15,
     backgroundColor : Colors.Secondary_light_brand,
   },
   submitText: {

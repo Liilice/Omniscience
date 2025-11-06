@@ -38,7 +38,7 @@ const Tabs = () => {
         tabBarShowLabel: false,
         tabBarStyle: {
           backgroundColor: Colors.Neutral_white,
-          height: 80,
+          height: 70,
         },
         tabBarIconStyle: {
           marginTop: 15, 

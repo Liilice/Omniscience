@@ -126,7 +126,7 @@ const EditProfil = () => {
 
   return (
     <AppBackground>
-      <SafeAreaView edges={['top']}>
+      <SafeAreaView edges={['top']} style={{marginTop: 20}}>
         <ScrollView>
           <View style={styles.container}>
             <View style={{marginBottom: 20}}>

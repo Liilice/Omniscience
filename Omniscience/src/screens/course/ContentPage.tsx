@@ -2,10 +2,8 @@ import {
   View,
   Text,
   ScrollView,
-  Pressable,
   TouchableOpacity,
 } from 'react-native';
-import X from '../../assets/images/share/x.svg';
 import styles from './styles/contentPage.styles';
 
 type TocItem = {
@@ -55,21 +53,6 @@ const ContentPage = ({
           </View>
         ))}
       </ScrollView>
-
-      <Pressable
-        onPress={() => setIsVisible(false)}
-        style={{
-          position: 'absolute',
-          top: 8,
-          right: 8,
-          padding: 8,
-          zIndex: 10,
-          elevation: 10,
-        }}
-        hitSlop={12}
-      >
-        <X width={20} height={20} />
-      </Pressable>
     </View>
   );
 };

@@ -29,7 +29,10 @@ const Auth = () => {
   const {signIn, userToken} = useContext(AuthContext);
   const navigation = useNavigation<AuthScreenNavigationProp>();
   const route = useRoute<RouteProp<RootStackParamList, 'Auth'>>();
-  const {screen: redirectTo, item}: any = route.params ?? {};
+  const {screen: redirectTo, item, courseId}: any = route.params ?? {};
+  console.log('route.params ', route.params);
+  console.log('item ', item);
+  console.log('route.courseId ', courseId);
 
   const [activeScreen, setActiveScreen] = useState<AuthScreen>('Login');
   const [errorForm, setErrorForm] = useState<string | null>(null);
@@ -179,7 +182,13 @@ const Auth = () => {
             <X
               style={styles.close}
               onPress={() => {
-                navigation.goBack();
+                // if (courseId) {
+                //   navigation.navigate('Course', {courseId: courseId});
+                // } else {
+                //   navigation.navigate('Tabs', {screen: "Home"});
+                // }
+                navigation.navigate('Tabs', {screen: "Home"});
+
               }}
             />
             <View style={styles.tabContainer}>

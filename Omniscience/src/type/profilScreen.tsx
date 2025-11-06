@@ -52,7 +52,7 @@ export type ProfilData = {
   id: string;
   lastname: string;
   password: string;
-  score: number;
+  score?: number;
   updatedAt: string;
 };
 
@@ -65,4 +65,14 @@ export type EditProfilForm = {
   firstname: string;
   lastname: string;
   password?: string;
+};
+
+export type HistoryProps = {
+  id: string;
+  registrationDate: string;
+  scoreObtained: number;
+  topicId: string;
+  topicTitle: string;
+  useer: ProfilData;
+  totalScore:number;
 };

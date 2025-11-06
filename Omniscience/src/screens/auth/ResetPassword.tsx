@@ -15,6 +15,7 @@ import {ResetPasssordData} from '../../interface/Formik.interface';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {RootStackParamList} from '../../type/AppScreen';
+import AppBackground from '../../components/AppBackground';
 
 const validationSchema = Yup.object().shape({
   email: Yup.string()
@@ -59,82 +60,95 @@ const ResetPassword = () => {
   };
 
   return (
-    <SafeAreaView edges={['top']}>
-      <ScrollView>
-        <View style={styles.container}>
-          <Text style={styles.tab}>Reset Password</Text>
+    <AppBackground>
+      <SafeAreaView edges={['top']}>
+        <ScrollView>
+          <View style={styles.container}>
+            <View style={{display: 'flex', flexDirection: 'row', alignItems: 'center', marginBottom: 15}}>
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate({
+                    name: 'Auth',
+                    params: {screen: 'Roadmap'},
+                  })
+                }>
+                <Text style={{fontSize: 35}}>{'‹'}</Text>
+              </TouchableOpacity>
+              <Text style={[styles.tab, {flex: 1}]}>Reset Password</Text>
+            </View>
 
-          <Formik
-            initialValues={values}
-            enableReinitialize
-            validationSchema={validationSchema}
-            validateOnMount
-            onSubmit={onSubmitForm}>
-            {({
-              handleChange,
-              handleBlur,
-              values,
-              handleSubmit,
-              errors,
-              touched,
-              isSubmitting,
-            }) => (
-              <View>
-                {/* email */}
-                <Text style={styles.label}>Email: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('email')}
-                  onBlur={handleBlur('email')}
-                  value={values.email ?? ''}
-                  placeholder="Enter email"
-                  autoCapitalize="none"
-                  keyboardType="email-address"
-                />
-                {errors.email && touched.email && (
-                  <Text style={styles.error}>{errors.email}</Text>
-                )}
+            <Formik
+              initialValues={values}
+              enableReinitialize
+              validationSchema={validationSchema}
+              validateOnMount
+              onSubmit={onSubmitForm}>
+              {({
+                handleChange,
+                handleBlur,
+                values,
+                handleSubmit,
+                errors,
+                touched,
+                isSubmitting,
+              }) => (
+                <View>
+                  {/* email */}
+                  <Text style={styles.label}>Email: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('email')}
+                    onBlur={handleBlur('email')}
+                    value={values.email ?? ''}
+                    placeholder="Enter email"
+                    autoCapitalize="none"
+                    keyboardType="email-address"
+                  />
+                  {errors.email && touched.email && (
+                    <Text style={styles.error}>{errors.email}</Text>
+                  )}
 
-                {/* password */}
-                <Text style={styles.label}>Password: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('password')}
-                  onBlur={handleBlur('password')}
-                  value={values.password}
-                  placeholder="Entrer your password"
-                  secureTextEntry={true}
-                />
-                {errors.password && touched.password && (
-                  <Text style={styles.error}>{errors.password}</Text>
-                )}
+                  {/* password */}
+                  <Text style={styles.label}>Password: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('password')}
+                    onBlur={handleBlur('password')}
+                    value={values.password}
+                    placeholder="Entrer your password"
+                    secureTextEntry={true}
+                  />
+                  {errors.password && touched.password && (
+                    <Text style={styles.error}>{errors.password}</Text>
+                  )}
 
-                {/* confirmPassword */}
-                <Text style={styles.label}>Confirm Password: </Text>
-                <TextInput
-                  style={styles.input}
-                  onChangeText={handleChange('confirmPassword')}
-                  onBlur={handleBlur('confirmPassword')}
-                  value={values.confirmPassword}
-                  placeholder="Please confirm your new password"
-                  secureTextEntry={true}
-                />
-                {errors.confirmPassword && touched.confirmPassword && (
-                  <Text style={styles.error}>{errors.confirmPassword}</Text>
-                )}
+                  {/* confirmPassword */}
+                  <Text style={styles.label}>Confirm Password: </Text>
+                  <TextInput
+                    style={styles.input}
+                    onChangeText={handleChange('confirmPassword')}
+                    onBlur={handleBlur('confirmPassword')}
+                    value={values.confirmPassword}
+                    placeholder="Please confirm your new password"
+                    secureTextEntry={true}
+                  />
+                  {errors.confirmPassword && touched.confirmPassword && (
+                    <Text style={styles.error}>{errors.confirmPassword}</Text>
+                  )}
 
-                <TouchableOpacity
-                  style={styles.buttonValid}
-                  onPress={() => handleSubmit()}
-                  disabled={isSubmitting}>
-                  <Text style={styles.buttonText}>RESET</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          </Formik>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+                  <TouchableOpacity
+                    style={styles.buttonValid}
+                    onPress={() => handleSubmit()}
+                    disabled={isSubmitting}>
+                    <Text style={styles.buttonText}>RESET</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </Formik>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
   );
 };
 

@@ -33,6 +33,7 @@ const styles = StyleSheet.create({
   renderItemText: {
     fontFamily: Typo.IBMPlexMono_Regular,
     fontSize: TypoSize.Paragraphe_s
+    
   }
 });
 

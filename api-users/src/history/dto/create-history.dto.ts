@@ -16,4 +16,10 @@ export class CreateHistoryDto {
   @IsNumber()
   @IsNotEmpty()
   readonly scoreObtained: number;
+
+  @ApiProperty({ description: 'Score Total', example: '0' })
+  @IsNumber()
+  @IsNotEmpty()
+  readonly totalScore: number;
+
 }
