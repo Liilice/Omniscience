@@ -35,6 +35,17 @@ export class History {
   })
   scoreObtained: number;
 
+  @Column({
+    type: 'decimal',
+    scale: 2,
+    default: 0,
+    transformer: {
+      to: (value: number) => value,
+      from: (value: string) => parseFloat(value),
+    },
+  })
+  totalScore: number;
+
   @CreateDateColumn()
   registrationDate: Date;
 }

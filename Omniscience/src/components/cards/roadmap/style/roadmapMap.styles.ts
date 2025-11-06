@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet, Platform} from 'react-native';
 import {Colors, Typo, TypoSize} from '../../../../constants/constant';
 import {Dimensions} from 'react-native';
 
@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginHorizontal: 20,
     padding: 15,
-    maxHeight: height - 400,
+    maxHeight: Platform.OS === "android" ? height - 365: height - 415,
   },
   fontMichroma: {
     fontFamily: Typo.Michroma_Regular,

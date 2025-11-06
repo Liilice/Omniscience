@@ -79,6 +79,7 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
       topicId: topicId,
       topicTitle: data.title,
       scoreObtained: scoreToSend.toFixed(2),
+      totalScore: 100 * complexity ** 2
     };
 
     await FetchUtils({

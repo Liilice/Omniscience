@@ -9,6 +9,7 @@ import {
   Text,
   ListRenderItem,
   Dimensions,
+  Platform,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import CourseIntroCard from '../../components/cards/home/CourseIntroCard';
@@ -147,7 +148,11 @@ const Index = () => {
 
   return (
     <AppBackground>
-      <SafeAreaView style={{marginBottom: tabBarHeight + 25}}>
+      <SafeAreaView
+        style={{
+          marginBottom:
+            Platform.OS === 'android' ? tabBarHeight + 50 : tabBarHeight,
+        }}>
         <View style={{position: 'relative'}}>
           <View style={styles.searchContainer}>
             <TouchableOpacity onPress={() => onSubmit()}>

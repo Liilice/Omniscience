@@ -74,4 +74,5 @@ export type HistoryProps = {
   topicId: string;
   topicTitle: string;
   useer: ProfilData;
+  totalScore:number;
 };

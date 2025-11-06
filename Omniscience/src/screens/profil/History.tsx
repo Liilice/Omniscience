@@ -43,7 +43,8 @@ const History = () => {
           {item.topicTitle}
         </Text>
         <Text style={styles.renderScore}>
-          {Math.round(item.scoreObtained / 10)}/10
+          {item.scoreObtained}/ {item.totalScore}
+          {/* {Math.round(item.scoreObtained / 10)}/10 */}
         </Text>
         <TouchableOpacity
           onPress={() =>

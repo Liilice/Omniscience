@@ -182,11 +182,13 @@ const Auth = () => {
             <X
               style={styles.close}
               onPress={() => {
-                if (courseId) {
-                  navigation.navigate('Course', {courseId: courseId});
-                } else {
-                  navigation.navigate('Tabs', {screen: redirectTo});
-                }
+                // if (courseId) {
+                //   navigation.navigate('Course', {courseId: courseId});
+                // } else {
+                //   navigation.navigate('Tabs', {screen: "Home"});
+                // }
+                navigation.navigate('Tabs', {screen: "Home"});
+
               }}
             />
             <View style={styles.tabContainer}>

@@ -6,6 +6,7 @@ import {
   View,
   Dimensions,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import GoBack from '../../components/goBack';
@@ -148,7 +149,7 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: Colors.Neutral_white,
     borderRadius: 10,
-    height: height - 200,
+    height: Platform.OS === 'android' ? height - 150 : height - 200,
     marginHorizontal: 20,
   },
   goBackStyle: {
