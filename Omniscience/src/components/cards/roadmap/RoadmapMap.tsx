@@ -18,10 +18,16 @@ const RoadmapMap = ({course}: RoadmapMapProps) => {
   }, [course]);
 
   return (
-    <ScrollView style={styles.container}>
-      <Text style={[styles.title, styles.fontMichroma]}>Roadmap</Text>
+    <ScrollView style={[styles.container]}>
+      <Text
+        style={[
+          styles.title,
+          styles.fontMichroma,
+        ]}>
+        Roadmap
+      </Text>
       {course.map((item: Course) => {
-        return <RoadmapCard course={item} total={courseTotal} key={item.id}/>;
+        return <RoadmapCard course={item} total={courseTotal} key={item.id} />;
       })}
     </ScrollView>
   );

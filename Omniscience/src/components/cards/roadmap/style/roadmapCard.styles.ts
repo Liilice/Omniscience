@@ -5,7 +5,6 @@ const {width} = Dimensions.get('window');
 const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.Neutral_light_gray,
-    marginBottom: 100,
     width: '75%',
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -26,6 +25,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    zIndex: 1000,
   },
   saveSvg: {
     position: 'absolute',
@@ -45,11 +45,13 @@ const styles = StyleSheet.create({
     borderColor: Colors.Secondary_light_brand,
     borderStyle: 'solid',
     width: '95%',
+    zIndex: 1000,
   },
   progressBar: {
     backgroundColor: Colors.Secondary_light_brand,
     height: '100%',
     borderRadius: 5,
+    zIndex: 1000,
   },
   percentText: {
     width: '95%',
@@ -63,7 +65,7 @@ const styles = StyleSheet.create({
     height: 5,
     backgroundColor: Colors.Neutral_light_gray,
     position: 'absolute',
-    bottom: -40,
+    bottom: -50,
   },
   diagonalleft: {transform: [{rotate: '30deg'}], left: 0},
   diagonalright: {transform: [{rotate: '-30deg'}], right: 0},

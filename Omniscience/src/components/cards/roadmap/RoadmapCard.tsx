@@ -29,6 +29,7 @@ const RoadmapCard = ({course, total}: props) => {
       style={[
         styles.container,
         course.position % 2 != 0 ? styles.left : styles.right,
+        {marginBottom: course.position != total ? 100 : 25},
       ]}
       key={course.courseTitle}>
       {/* <TouchableOpacity style={styles.saveSvg}>
@@ -42,9 +43,7 @@ const RoadmapCard = ({course, total}: props) => {
       </Text>
       <Text style={styles.percentText}>{course.percent} %</Text>
       <View style={[styles.barView]}>
-        <View
-          style={[styles.progressBar, {width: `${course.percent}%`}]}
-        />
+        <View style={[styles.progressBar, {width: `${course.percent}%`}]} />
       </View>
       <View style={[styles.positionBlock]}>
         <Text style={{fontFamily: Typo.IBMPlexMono_Regular, fontWeight: '700'}}>

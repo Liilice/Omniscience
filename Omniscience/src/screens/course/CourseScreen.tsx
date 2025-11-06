@@ -5,6 +5,7 @@ import {
   Alert,
   ActivityIndicator,
   Dimensions,
+  Platform,
 } from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -25,6 +26,7 @@ import AppBackground from '../../components/AppBackground';
 import ArrowLeftSVG from '../../assets/images/share/arrow-left.svg';
 import DownloadSVG from '../../assets/images/profil/download.svg';
 import MenuSVG from '../../assets/images/share/menuWhite.svg';
+import XwhiteSVG from '../../assets/images/share/xwhite.svg';
 import {Colors} from '../../constants/constant';
 
 const height = Dimensions.get('window').height;
@@ -104,7 +106,11 @@ const Course = () => {
 
   return (
     <AppBackground>
-      <SafeAreaView style={{margin: 10, maxHeight: height - 75}}>
+      <SafeAreaView
+        style={{
+          margin: 10,
+          maxHeight: Platform.OS === 'android' ? height - 100 : height - 75,
+        }}>
         {/* <View style={styles.tabsContainer}>
           {activeTabs === 'Course' && (
             <TouchableOpacity
@@ -163,7 +169,7 @@ const Course = () => {
 
           <TouchableOpacity
             onPress={() => setIsVisible(prevState => !prevState)}>
-            <MenuSVG />
+            {isVisible ? <XwhiteSVG /> : <MenuSVG />}
           </TouchableOpacity>
         </View>
         <View style={styles.contenteView}>{component[activeTabs]}</View>

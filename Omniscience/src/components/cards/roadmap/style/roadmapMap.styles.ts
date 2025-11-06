@@ -2,7 +2,7 @@ import {StyleSheet} from 'react-native';
 import {Colors, Typo, TypoSize} from '../../../../constants/constant';
 import {Dimensions} from 'react-native';
 
-const height = Dimensions.get('screen').height;
+const height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   container: {

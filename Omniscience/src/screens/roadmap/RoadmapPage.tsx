@@ -67,9 +67,9 @@ const RoadmapPage = () => {
 
   return (
     <AppBackground>
-      <SafeAreaView>
+      <SafeAreaView style={{marginTop: 20}}>
         <List course={topics.data} setRefresh={setRefresh} />
-        <RoadmapMap course={topics.data} />
+        <RoadmapMap course={topics.data}/>
       </SafeAreaView>
     </AppBackground>
   );

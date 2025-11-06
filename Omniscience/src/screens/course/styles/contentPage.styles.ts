@@ -9,10 +9,11 @@ const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 1000,
     left: 0,
-    maxHeight: height - 100,
+    maxHeight: height - 125,
     backgroundColor: Colors.Neutral_light_gray,
     paddingVertical: 5,
     paddingHorizontal: 5,
+    paddingBottom: 50
   },
   tableContainer: {
     width: '100%',
