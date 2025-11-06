@@ -113,7 +113,7 @@ const Evaluation = ({data, topicId}: EvaluationProps) => {
                     borderStyle: 'solid',
                     marginVertical: 5,
                     backgroundColor: selected
-                      ? Colors.Neutral_light_gray
+                      ? Colors.Neutral_white
                       : 'transparent',
                   }}>
                   <Text style={[styles.text, styles.sizeS, {marginLeft: 10}]}>

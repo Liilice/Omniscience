@@ -16,7 +16,7 @@ import AppBackground from '../../components/AppBackground';
 import styles from './styles/History.style';
 import {Colors} from 'react-native/Libraries/NewAppScreen';
 import {Typo} from '../../constants/constant';
-import XREDSVG from '../../assets/images/share/xred.svg'
+import XREDSVG from '../../assets/images/share/xred.svg';
 
 const Download = () => {
   const navigation =
@@ -62,7 +62,7 @@ const Download = () => {
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => deleteCourse(item.id)}>
-          <XREDSVG/>
+          <XREDSVG />
         </TouchableOpacity>
       </View>
     );
@@ -79,18 +79,20 @@ const Download = () => {
             <Text style={{fontSize: 28, color: 'white'}}>{'‹'}</Text>
           </TouchableOpacity>
         </View>
-        <FlatList
-          data={items}
-          keyExtractor={item => item.id}
-          ItemSeparatorComponent={() => <View style={{height: 8}} />}
-          renderItem={({item}) => renderItem(item)}
-          ListEmptyComponent={
-            <Text style={{opacity: 0.6, color: 'white'}}>
-              No courses downloaded at the moment.
-            </Text>
-          }
-          style={styles.flatlistContainer}
-        />
+        {items && items.length > 0 && (
+          <FlatList
+            data={items}
+            keyExtractor={item => item.id}
+            ItemSeparatorComponent={() => <View style={{height: 8}} />}
+            renderItem={({item}) => renderItem(item)}
+            ListEmptyComponent={
+              <Text style={{opacity: 0.6, color: 'white'}}>
+                No courses downloaded at the moment.
+              </Text>
+            }
+            style={styles.flatlistContainer}
+          />
+        )}
       </SafeAreaView>
     </AppBackground>
   );

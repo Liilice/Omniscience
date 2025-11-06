@@ -4,9 +4,8 @@ import {
   TouchableOpacity,
   Alert,
   ActivityIndicator,
+  Dimensions,
 } from 'react-native';
-import Menu from '../../assets/images/share/menu.svg';
-import GoBack from '../../assets/images/share/goBack.svg';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useContext, useEffect, useState} from 'react';
@@ -23,6 +22,12 @@ import {getApiPath} from '../../constants/apiConstant';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {RootStackParamList} from '../../type/AppScreen';
 import AppBackground from '../../components/AppBackground';
+import ArrowLeftSVG from '../../assets/images/share/arrow-left.svg';
+import DownloadSVG from '../../assets/images/profil/download.svg';
+import MenuSVG from '../../assets/images/share/menuWhite.svg';
+import {Colors} from '../../constants/constant';
+
+const height = Dimensions.get('window').height;
 
 type RootNav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -99,23 +104,80 @@ const Course = () => {
 
   return (
     <AppBackground>
-      <SafeAreaView>
-        <View style={styles.tabsContainer}>
-          <GoBack
+      <SafeAreaView style={{margin: 10, maxHeight: height - 75}}>
+        {/* <View style={styles.tabsContainer}>
+          {activeTabs === 'Course' && (
+            <TouchableOpacity
+              onPress={() => setIsVisible(prevState => !prevState)}>
+              {!isVisible && <Menu />}
+            </TouchableOpacity>
+          )}
+        </View> */}
+        <View style={styles.container}>
+          <TouchableOpacity
             onPress={() => {
               navigation.goBack();
-            }}
-            style={styles.close}
-          />
-          {!offline && (
+            }}>
+            <ArrowLeftSVG />
+          </TouchableOpacity>
+          <View style={styles.tabsContainer}>
+            <Text
+              style={[
+                styles.tabText,
+                {
+                  backgroundColor:
+                    activeTabs === 'Course'
+                      ? Colors.Neutral_light_gray
+                      : Colors.Neutral_white,
+                },
+              ]}
+              onPress={() => {
+                setActiveTabs('Course');
+              }}>
+              Course
+            </Text>
+
+            {!offline && (
+              <Text
+                style={[
+                  styles.tabText,
+                  {
+                    backgroundColor:
+                      activeTabs === 'Evaluation'
+                        ? Colors.Neutral_light_gray
+                        : Colors.Neutral_white,
+                  },
+                ]}
+                onPress={() => {
+                  if (!userToken) {
+                    navigation.navigate('Auth', {target: 'Course', courseId});
+                  } else {
+                    setActiveTabs('Evaluation');
+                    setIsVisible(false);
+                  }
+                }}>
+                Evaluation
+              </Text>
+            )}
+          </View>
+
+          <TouchableOpacity
+            onPress={() => setIsVisible(prevState => !prevState)}>
+            <MenuSVG />
+          </TouchableOpacity>
+        </View>
+        <View style={styles.contenteView}>{component[activeTabs]}</View>
+
+        {!offline && (
+          <View style={styles.downloadContainer}>
             <TouchableOpacity
+              style={styles.download}
               onPress={async () => {
                 try {
                   if (!courseData.data) {
                     Alert.alert('Download', 'No course found');
                     return;
                   }
-
                   const entry = await saveCourseJson(
                     courseId,
                     courseData.data,
@@ -128,48 +190,12 @@ const Course = () => {
                     e?.message ?? 'Cannot download this course',
                   );
                 }
-              }}
-              style={{paddingHorizontal: 12, paddingVertical: 6}}>
-              <Text style={[styles.fontMichroma]}>Download</Text>
-            </TouchableOpacity>
-          )}
-          <Text
-            style={[
-              styles.fontMichroma,
-              activeTabs === 'Course' && styles.activeTabs,
-            ]}
-            onPress={() => {
-              setActiveTabs('Course');
-            }}>
-            Course
-          </Text>
-
-          {!offline && (
-            <Text
-              style={[
-                styles.fontMichroma,
-                activeTabs === 'Evaluation' && styles.activeTabs,
-              ]}
-              onPress={() => {
-                if (!userToken) {
-                  navigation.navigate('Auth', {target: 'Course', courseId});
-                } else {
-                  setActiveTabs('Evaluation');
-                  setIsVisible(false);
-                }
               }}>
-              Evaluation
-            </Text>
-          )}
-
-          {activeTabs === 'Course' && (
-            <TouchableOpacity
-              onPress={() => setIsVisible(prevState => !prevState)}>
-              {!isVisible && <Menu />}
+              <DownloadSVG />
+              <Text style={styles.fontMichroma}>Download</Text>
             </TouchableOpacity>
-          )}
-        </View>
-        {component[activeTabs]}
+          </View>
+        )}
       </SafeAreaView>
     </AppBackground>
   );

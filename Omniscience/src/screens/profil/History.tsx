@@ -63,17 +63,17 @@ const History = () => {
           <TouchableOpacity
             style={styles.goBackStyle}
             onPress={() => navigation.navigate('ProfilPage' as any)}>
-            <Text style={{fontSize: 28, color: "white"}}>
-              {'‹'}
-            </Text>
+            <Text style={{fontSize: 28, color: 'white'}}>{'‹'}</Text>
           </TouchableOpacity>
         </View>
-        <FlatList<HistoryProps>
-          data={histories}
-          renderItem={({item}) => renderItem(item)}
-          keyExtractor={item => String(item.id)}
-          style={styles.flatlistContainer}
-        />
+        {histories && histories.length > 0 && (
+          <FlatList<HistoryProps>
+            data={histories}
+            renderItem={({item}) => renderItem(item)}
+            keyExtractor={item => String(item.id)}
+            style={styles.flatlistContainer}
+          />
+        )}
       </SafeAreaView>
     </AppBackground>
   );
