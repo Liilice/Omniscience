@@ -8,6 +8,11 @@ export class UpdatePerformanceDto extends PartialType(CreatePerformanceDto) {
   @IsOptional()
   domainName: string;
 
+  @ApiProperty({ description: 'domain id', example: 'uuid' })
+  @IsString()
+  @IsOptional()
+  domainId: string;
+
   @ApiProperty({ description: 'Score Obtained', example: '0' })
   @IsNumber()
   @IsOptional()
