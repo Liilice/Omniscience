@@ -35,7 +35,6 @@ const RoadmapPage = () => {
       method: 'GET',
       bearer: userToken,
     });
-    console.log('data', data);
     if (data) {
       setTopics({status: 'success', data});
       setRefresh(false);

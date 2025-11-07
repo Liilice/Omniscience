@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     fontFamily: Typo.Michroma_Regular,
   },
   contenteView: {
-    backgroundColor: Colors.Neutral_light_gray,
+    backgroundColor: Colors.Neutral_white,
     borderRadius: 10,
   },
   downloadContainer: {

@@ -65,7 +65,7 @@ export async function readCourseJson(courseId: number | string) {
     return JSON.parse(content);
   } catch (e) {
     throw e;
-  } 
+  }
 }
 
 export async function removeCourse(courseId: number | string) {

@@ -1,3 +1,4 @@
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {
   Text,
   View,
@@ -9,35 +10,32 @@ import {
 } from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {useContext, useEffect, useState} from 'react';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {AuthContext} from '../../../App';
 import styles from './styles/courseScreen.styles';
 import DataBlock from './Data';
 import Evaluation from './Evalutation';
-import {saveCourseJson} from '../profil/offline/storage';
+import type {EvaluationHandle, EvaluationResult} from './Evalutation';
+import {saveCourseJson, readCourseJson} from '../profil/offline/storage';
 import {useApi} from '../../hooks/isConnect';
 import NetworkDown from '../../components/networkDown';
-import {readCourseJson} from '../profil/offline/storage';
 import {getApiPath} from '../../constants/apiConstant';
-import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {RootStackParamList} from '../../type/AppScreen';
 import AppBackground from '../../components/AppBackground';
 import ArrowLeftSVG from '../../assets/images/share/arrow-left.svg';
 import DownloadSVG from '../../assets/images/profil/download.svg';
 import MenuSVG from '../../assets/images/share/menuWhite.svg';
 import XwhiteSVG from '../../assets/images/share/xwhite.svg';
 import {Colors} from '../../constants/constant';
+import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import {RootStackParamList} from '../../type/AppScreen';
+import NetInfo from '@react-native-community/netinfo';
 
 const height = Dimensions.get('window').height;
-
 type RootNav = NativeStackNavigationProp<RootStackParamList>;
-
 type Tab = 'Course' | 'Evaluation';
 
 const Course = () => {
   const navigation = useNavigation<RootNav>();
-
   const route = useRoute();
   const {courseId} = route.params as {courseId: string};
   const [courseData, setCourseData] = useState<{
@@ -50,6 +48,9 @@ const Course = () => {
   const {isConnectNeoApi, isConnectNestApi} = useApi();
   const [offline, setOffline] = useState(false);
 
+  const evalRef = useRef<EvaluationHandle>(null);
+  const [showScoreModal, setShowScoreModal] = useState(false);
+
   useEffect(() => {
     const fetchData = async () => {
       const pingNest = await isConnectNestApi();
@@ -59,24 +60,52 @@ const Course = () => {
         const saveCourse = await readCourseJson(courseId);
 
         if (saveCourse) {
-          setCourseData({status: 'success', data: saveCourse});
-          return;
+          return setCourseData({status: 'success', data: saveCourse});
         }
-        setCourseData({status: 'error'});
-        return;
+        return setCourseData({status: 'error'});
       }
 
       const data = await FetchUtils({
         url: `${getApiPath().urlNeo}/course/${courseId}`,
         method: 'GET',
       });
-      if (data) {
-        setCourseData({status: 'success', data});
-      }
+      if (data) setCourseData({status: 'success', data});
     };
-
     fetchData();
   }, [isVisible]);
+
+  const handleRevealScore = async () => {
+    const res: EvaluationResult | null = evalRef.current?.evaluate() ?? null;
+    if (!res) return;
+
+    const upsertCourse = {
+      courseId,
+      state: res.state,
+      percent: res.scorePercent,
+      scoreObtained: res.scoreToSend.toFixed(2),
+      saved: true,
+    };
+
+    try {
+      await FetchUtils({
+        url: `${getApiPath().urlNest}/roadmaps/users`,
+        method: `Patch`,
+        bearer: userToken,
+        dataObject: upsertCourse,
+      });
+
+      await FetchUtils({
+        url: `${getApiPath().urlNest}/history`,
+        method: `POST`,
+        bearer: userToken,
+        dataObject: res.historyPayload,
+      });
+
+      setShowScoreModal(true);
+    } catch (e: any) {
+      Alert.alert('Error', e?.message ?? 'Impossible to save score');
+    }
+  };
 
   const component = {
     Course: (
@@ -87,7 +116,13 @@ const Course = () => {
       />
     ),
     Evaluation: (
-      <Evaluation data={courseData.data?.content} topicId={courseId} />
+      <Evaluation
+        ref={evalRef}
+        data={courseData.data?.content}
+        topicId={courseId}
+        showScoreModal={showScoreModal}
+        onCloseScoreModal={() => setShowScoreModal(false)}
+      />
     ),
   };
 
@@ -99,10 +134,7 @@ const Course = () => {
       </SafeAreaView>
     );
   }
-
-  if (courseData.status === 'error') {
-    return <NetworkDown />;
-  }
+  if (courseData.status === 'error') return <NetworkDown />;
 
   return (
     <AppBackground>
@@ -111,21 +143,11 @@ const Course = () => {
           margin: 10,
           maxHeight: Platform.OS === 'android' ? height - 100 : height - 75,
         }}>
-        {/* <View style={styles.tabsContainer}>
-          {activeTabs === 'Course' && (
-            <TouchableOpacity
-              onPress={() => setIsVisible(prevState => !prevState)}>
-              {!isVisible && <Menu />}
-            </TouchableOpacity>
-          )}
-        </View> */}
         <View style={styles.container}>
-          <TouchableOpacity
-            onPress={() => {
-              navigation.goBack();
-            }}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
             <ArrowLeftSVG />
           </TouchableOpacity>
+
           <View style={styles.tabsContainer}>
             <Text
               style={[
@@ -133,13 +155,14 @@ const Course = () => {
                 {
                   backgroundColor:
                     activeTabs === 'Course'
-                      ? Colors.Neutral_light_gray
-                      : Colors.Neutral_white,
+                      ? Colors.Neutral_white
+                      : Colors.Neutral_light_gray,
+                  textDecorationLine:
+                    activeTabs === 'Course' ? 'underline' : 'none',
+                  fontWeight: activeTabs === 'Course' ? 700 : 400,
                 },
               ]}
-              onPress={() => {
-                setActiveTabs('Course');
-              }}>
+              onPress={() => setActiveTabs('Course')}>
               Course
             </Text>
 
@@ -150,14 +173,17 @@ const Course = () => {
                   {
                     backgroundColor:
                       activeTabs === 'Evaluation'
-                        ? Colors.Neutral_light_gray
-                        : Colors.Neutral_white,
+                        ? Colors.Neutral_white
+                        : Colors.Neutral_light_gray,
+                    textDecorationLine:
+                      activeTabs === 'Evaluation' ? 'underline' : 'none',
+                    fontWeight: activeTabs === 'Evaluation' ? 700 : 400,
                   },
                 ]}
                 onPress={() => {
-                  if (!userToken) {
+                  if (!userToken)
                     navigation.navigate('Auth', {target: 'Course', courseId});
-                  } else {
+                  else {
                     setActiveTabs('Evaluation');
                     setIsVisible(false);
                   }
@@ -167,12 +193,22 @@ const Course = () => {
             )}
           </View>
 
-          <TouchableOpacity
-            onPress={() => setIsVisible(prevState => !prevState)}>
+          <TouchableOpacity onPress={() => setIsVisible(prev => !prev)}>
             {isVisible ? <XwhiteSVG /> : <MenuSVG />}
           </TouchableOpacity>
         </View>
+
         <View style={styles.contenteView}>{component[activeTabs]}</View>
+
+        {activeTabs === 'Evaluation' && !offline && (
+          <View style={styles.downloadContainer}>
+            <TouchableOpacity
+              style={styles.download}
+              onPress={handleRevealScore}>
+              <Text style={styles.fontMichroma}>Reveal my score</Text>
+            </TouchableOpacity>
+          </View>
+        )}
 
         {!offline && (
           <View style={styles.downloadContainer}>
@@ -180,10 +216,8 @@ const Course = () => {
               style={styles.download}
               onPress={async () => {
                 try {
-                  if (!courseData.data) {
-                    Alert.alert('Download', 'No course found');
-                    return;
-                  }
+                  if (!courseData.data)
+                    return Alert.alert('Download', 'No course found');
                   const entry = await saveCourseJson(
                     courseId,
                     courseData.data,

@@ -6,8 +6,7 @@ import {useContext, useEffect, useState} from 'react';
 import {FetchUtils} from '../../constants/fetchUtils';
 import {AuthContext} from '../../../App';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Colors, Typo, TypoSize} from '../../constants/constant';
-import {HistoryProps, ProfilStackParamList} from '../../type/ProfilScreen';
+import {HistoryProps} from '../../type/ProfilScreen';
 import styles from './styles/History.style';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
@@ -44,7 +43,6 @@ const History = () => {
         </Text>
         <Text style={styles.renderScore}>
           {item.scoreObtained}/ {item.totalScore}
-          {/* {Math.round(item.scoreObtained / 10)}/10 */}
         </Text>
         <TouchableOpacity
           onPress={() =>
