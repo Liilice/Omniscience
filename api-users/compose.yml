@@ -1,0 +1,19 @@
+networks:
+  postgres-network:
+    external: true
+
+services:
+  api:
+    build: .
+    container_name: omniscience-api-users
+    ports:
+      - "127.0.0.1:3000:3333"
+    environment:
+      DB_HOST: postgres          
+      DB_PORT: "5432"
+      DB_USERNAME: lilice        
+      DB_PASSWORD: alice         
+      DB_DATABASE: omniscience    
+    networks:
+      - postgres-network
+    restart: unless-stopped
