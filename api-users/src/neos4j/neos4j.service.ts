@@ -22,4 +22,10 @@ export class Neos4jService {
     const courses = await responses.json();
     return courses;
   }
+
+  async findDomainById(id: string) {
+    const response = await fetch(`${this.aiApi}/domain/of/${id}`);
+    const courses = await response.json();
+    return courses;
+  }
 }

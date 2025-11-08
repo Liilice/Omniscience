@@ -1,5 +1,7 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
 import {Typo, TypoSize, Colors} from '../../../constants/constant';
+
+const height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   screenTitle: {
@@ -21,6 +23,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.Neutral_white,
     borderRadius: 10,
     marginHorizontal: 20,
+    maxHeight: Platform.OS ==="android" ? height - 150 :height - 200
   },
   renderItemContainer: {
     display: 'flex',

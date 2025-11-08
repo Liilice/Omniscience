@@ -22,6 +22,9 @@ export class Performance {
   @Column()
   domainName: string;
 
+  @Column()
+  domainId: string;
+
   @Column({
     type: 'decimal',
     scale: 2,

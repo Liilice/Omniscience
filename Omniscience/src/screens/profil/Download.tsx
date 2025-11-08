@@ -8,14 +8,11 @@ import {
   CourseIndexEntry,
 } from './offline/storage';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import GoBack from '../../components/goBack';
 import {useNavigation} from '@react-navigation/native';
 import type {RootStackParamList} from '../../type/AppScreen';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import AppBackground from '../../components/AppBackground';
 import styles from './styles/History.style';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
-import {Typo} from '../../constants/constant';
 import XREDSVG from '../../assets/images/share/xred.svg';
 
 const Download = () => {
