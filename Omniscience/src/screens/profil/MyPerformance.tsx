@@ -1,4 +1,12 @@
-import {TouchableOpacity, View, Text, ActivityIndicator} from 'react-native';
+import {
+  TouchableOpacity,
+  View,
+  Text,
+  ActivityIndicator,
+  Platform,
+  Dimensions,
+  ScrollView,
+} from 'react-native';
 import AppBackground from '../../components/AppBackground';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import styles from './styles/History.style';
@@ -12,6 +20,7 @@ import {getApiPath} from '../../constants/apiConstant';
 import {RadarChart} from 'react-native-gifted-charts';
 import React from 'react';
 import {Colors, Typo, TypoSize} from '../../constants/constant';
+const height = Dimensions.get('window').height;
 
 type UserPerf = {
   createdAt: string;
@@ -117,9 +126,15 @@ const MyPerformance = () => {
         </View>
 
         {/* Contenu */}
-        <View style={{paddingHorizontal: 10, paddingBottom: 24}}>
+        <ScrollView
+          style={{
+            paddingHorizontal: 10,
+            paddingBottom: 24,
+            maxHeight: Platform.OS === 'android' ? height - 150 : height - 200,
+          }}>
           {loading ? (
-            <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+            <View
+              style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
               <Text style={{color: 'white'}}>Loading…</Text>
               <ActivityIndicator />
             </View>
@@ -183,7 +198,7 @@ const MyPerformance = () => {
               </View>
             </>
           )}
-        </View>
+        </ScrollView>
       </SafeAreaView>
     </AppBackground>
   );
