@@ -4,6 +4,8 @@ import {NavigationContainer} from '@react-navigation/native';
 import MainStack from './src/navigation/MainStack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {ImageBackground, StyleSheet} from 'react-native';
+import {getApiPath} from './src/constants/apiConstant';
+import {FetchUtils} from './src/constants/fetchUtils';
 
 type State = {
   isLoading: boolean;
@@ -45,14 +47,23 @@ const App = (): React.JSX.Element => {
   useEffect(() => {
     const restoreToken = async () => {
       let token: string | null = null;
-
       try {
         token = await AsyncStorage.getItem('token');
       } catch (e) {
         console.warn('Erreur lecture token', e);
       }
+      if (!token) return;
 
-      dispatch({type: 'RESTORE_TOKEN', token});
+      const response = await FetchUtils({
+        url: `${getApiPath().urlNest}/users/ownData`,
+        method: 'GET',
+        bearer: token,
+      });
+
+      if (response.statusCode === 401) {
+        return dispatch({type: 'SIGN_OUT'});
+      }
+      return dispatch({type: 'RESTORE_TOKEN', token});
     };
 
     restoreToken();

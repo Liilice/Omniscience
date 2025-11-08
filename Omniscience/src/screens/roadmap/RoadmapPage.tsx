@@ -13,7 +13,7 @@ import NetworkDown from '../../components/networkDown';
 import AppBackground from '../../components/AppBackground';
 
 const RoadmapPage = () => {
-  const {userToken} = useContext(AuthContext);
+  const {userToken, signOut} = useContext(AuthContext);
   const [topics, setTopics] = useState<{
     status: 'loading' | 'error' | 'success';
     data: Course[];
@@ -35,6 +35,9 @@ const RoadmapPage = () => {
       method: 'GET',
       bearer: userToken,
     });
+    if (data.statusCode === 401) {
+      return signOut();
+    }
     if (data) {
       setTopics({status: 'success', data});
       setRefresh(false);

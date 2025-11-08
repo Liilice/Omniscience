@@ -14,18 +14,31 @@ import ProfilFocusSVG from '../assets/images/tabs/profilFocus.svg';
 import RoadmapSVG from '../assets/images/tabs/roadmap.svg';
 import RoadmapFocusSVG from '../assets/images/tabs/roadmapFocus.svg';
 import {Colors} from '../constants/constant';
+import {FetchUtils} from '../constants/fetchUtils';
+import {getApiPath} from '../constants/apiConstant';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
 const Tabs = () => {
-  const {userToken} = useContext(AuthContext);
+  const {userToken, signOut} = useContext(AuthContext);
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const protect = (screen: keyof TabParamList) => ({
-    tabPress: (e: any) => {
+    tabPress: async (e: any) => {
       if (!userToken) {
         e.preventDefault();
+        navigation.navigate('Auth', {screen: screen});
+      }
+
+      const response = await FetchUtils({
+        url: `${getApiPath().urlNest}/users/ownData`,
+        method: 'GET',
+        bearer: userToken,
+      });
+
+      if (response.statusCode === 401) {
+        signOut();
         navigation.navigate('Auth', {screen: screen});
       }
     },
@@ -41,7 +54,7 @@ const Tabs = () => {
           height: 70,
         },
         tabBarIconStyle: {
-          marginTop: 15, 
+          marginTop: 15,
         },
       }}>
       <Tab.Screen
