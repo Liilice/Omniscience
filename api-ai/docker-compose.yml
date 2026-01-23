@@ -1,9 +1,10 @@
 services:
   api:
     build: .
-    image: omniscience-ai
+    container_name: omniscience-api-ai
+    image: omniscience-api-ai
     restart: unless-stopped
     env_file: .env
     # Bind only to localhost so only Nginx can access it
     ports:
-      - "127.0.0.1:8002:8000"
+      - "127.0.0.1:4002:8000"
